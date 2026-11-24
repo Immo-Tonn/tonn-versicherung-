@@ -32,11 +32,12 @@ export default function Hero() {
             </Fragment>
           ))}
         </h1>
-        <p className={styles.subtitle}>
+        {/* div statt p: Der erste Absatz (p) unter der H1 ist der Text mit Status, Ort und Schwerpunkt */}
+        <div className={styles.subtitle}>
           {hero.subtitle.map((line) => (
             <span key={line}>{line}</span>
           ))}
-        </p>
+        </div>
         <p className={styles.text}>{hero.text}</p>
         <div className={styles.actions}>
           <Button href={hero.primaryCta.href} size="lg" className={`${styles.primary} ${shine.host}`}>

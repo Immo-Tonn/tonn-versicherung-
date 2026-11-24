@@ -2,9 +2,9 @@ import { siteConfig } from "@/data/site";
 
 export const hero = {
   eyebrow: "Persönlich. Individuell. An Ihrer Seite.",
-  title: "Private Krankenversicherung",
+  title: "Versicherungsbüro Tonn Münster",
   subtitle: ["Klar beraten.", "Für das, was Ihnen", "wirklich wichtig ist."],
-  text: "Individuelle Beratung, Vergleich verschiedener Versicherungsangebote und langfristige Betreuung – transparent, persönlich und auf Ihre Lebenssituation abgestimmt.",
+  text: "Andreas Tonn ist Versicherungsmehrfachagent nach § 34d GewO in Münster und berät persönlich und deutschlandweit per Video. Schwerpunkt ist die private Krankenversicherung, dazu kommen Berufsunfähigkeit, Kapitalanlage und weitere Absicherungen.",
   primaryCta: { label: "Kostenloses Erstgespräch", href: "/kontakt" },
   secondaryCta: { label: "So läuft die Beratung ab", href: "#ablauf" },
   image: "/images/home/hero-muenster.webp",

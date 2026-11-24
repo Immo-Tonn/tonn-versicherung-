@@ -9,7 +9,7 @@ import SituationSection from "@/components/home/SituationSection/SituationSectio
 import PageJsonLd from "@/components/seo/PageJsonLd";
 import { pageMetadata } from "@/lib/seo";
 
-const title = "Versicherungsvermittler Münster | PKV, BU, Kapitalanlage | TONN";
+const title = "Versicherungsbüro Tonn Münster: PKV, BU, Beratung";
 const description =
   "Persönliche Beratung in Münster und deutschlandweit: PKV, Berufsunfähigkeit, Kapitalanlage und weitere Versicherungen. Jetzt Erstgespräch vereinbaren.";
 
