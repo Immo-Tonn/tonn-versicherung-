@@ -47,7 +47,7 @@ export const pkvEn: PkvContent = {
     steps: [
       { title: "Short conversation", text: "By phone, video call or in person, we discuss your situation and goals." },
       { title: "Anonymous preliminary risk assessment", text: "With your consent, we make enquiries with several insurers." },
-      { title: "Comparing results", text: "We compare tariffs and benefits based on your situation." },
+      { title: "Comparing results", text: "We compare tariffs and benefits based on your situation. The tariffs compared are those of the insurers we work with." },
       { title: "Deciding together", text: "Calmly and without pressure." },
     ],
     cta: "Arrange an initial consultation",

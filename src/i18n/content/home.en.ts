@@ -58,7 +58,7 @@ export const homeEn: HomeContent = {
     cta: "More about me",
     imageAlt: "Andreas Tonn, insurance agent working with multiple insurers in Münster",
     features: [
-      { title: "Comparison", text: "Cooperation with several insurers" },
+      { title: "Comparison", text: "Cooperation with several insurers. The tariffs compared are those of the insurers we work with." },
       { title: "Personal", text: "Individual advice instead of standard solutions" },
       { title: "Long-term", text: "At your side even after the contract is concluded" },
       { title: "Digital & flexible", text: "Advice on site in Münster or nationwide by video" },

@@ -37,7 +37,7 @@ export const process = {
   steps: [
     { icon: "chat" as const, title: "Kurzes Gespräch", text: "Telefonisch, per Video oder persönlich klären wir Ihre Situation und Ziele." },
     { icon: "document" as const, title: "Anonyme Risikovoranfrage", text: "Mit Ihrer Zustimmung fragen wir bei mehreren Versicherern an." },
-    { icon: "chart" as const, title: "Ergebnisse vergleichen", text: "Wir vergleichen Tarife und Leistungen passend zu Ihrer Situation." },
+    { icon: "chart" as const, title: "Ergebnisse vergleichen", text: "Wir vergleichen Tarife und Leistungen passend zu Ihrer Situation. Verglichen werden die Tarife der Versicherer, mit denen wir zusammenarbeiten." },
     { icon: "check" as const, title: "Gemeinsam entscheiden", text: "In Ruhe und ohne Druck." },
   ],
   cta: { label: "Erstgespräch vereinbaren", href: "/kontakt" },
