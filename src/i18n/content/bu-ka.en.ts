@@ -15,7 +15,7 @@ export const buEn: BuContent = {
     eyebrow: "Occupational disability insurance",
     title: "What if your income suddenly stops",
     text: "Occupational disability insurance (Berufsunfähigkeitsversicherung, BU) protects your income if you can no longer practise your profession for health reasons. BU stands for Berufsunfähigkeit: the loss of your professional ability to work.",
-    primary: "Free initial consultation",
+    primary: "Arrange an initial consultation",
     secondary: "Have your BU reviewed",
     imageAlt: "Bright office with a desk, a laptop and a view over the city",
   },
@@ -142,7 +142,7 @@ export const buEn: BuContent = {
     eyebrow: "Get advice now",
     title: "Let's talk about your cover",
     text: "In a non-binding initial consultation we analyse your situation and together find the right solution.",
-    cta: "Arrange a free initial consultation",
+    cta: "Arrange an initial consultation",
     checks: ["Non-binding", "Personal", "Also possible by video"],
   },
 };
@@ -160,7 +160,7 @@ export const kaEn: KaContent = {
     eyebrow: "Investment in Münster",
     title: ["Your capital.", "Your future.", "A clear plan"],
     text: "Personal advice for your goals, your time horizon and your financial situation.",
-    cta: "Free initial consultation",
+    cta: "Arrange an initial consultation",
     imageAlt: "Light natural-stone façade of a building in the sunlight",
   },
   goals: {

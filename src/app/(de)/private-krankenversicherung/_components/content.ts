@@ -5,7 +5,7 @@ export const hero = {
   title: ["Private", "Krankenversicherung"], // roter Punkt (Hero) ersetzt den Satzpunkt
   soft: "Die zu Ihrem Leben passt",
   subtitle: ["Für Angestellte, Selbstständige und Beamte.", "Gemeinsam klären wir, ob die private Krankenversicherung zu Ihrer Situation passt."],
-  primary: { label: "Kostenloses Erstgespräch", href: "/kontakt" },
+  primary: { label: "Erstgespräch vereinbaren", href: "/kontakt" },
   secondary: { label: "Termin anfragen", href: "/kontakt#formular" },
   image: "/images/pkv/andreas-hero.webp",
   imageAlt: "Andreas Tonn im Beratungsgespräch",
@@ -40,7 +40,7 @@ export const process = {
     { icon: "chart" as const, title: "Ergebnisse vergleichen", text: "Wir vergleichen Tarife und Leistungen passend zu Ihrer Situation." },
     { icon: "check" as const, title: "Gemeinsam entscheiden", text: "In Ruhe und ohne Druck." },
   ],
-  cta: { label: "Kostenloses Erstgespräch", href: "/kontakt" },
+  cta: { label: "Erstgespräch vereinbaren", href: "/kontakt" },
 };
 
 export const risk = {
@@ -136,7 +136,7 @@ export const finalCta = {
   eyebrow: "Jetzt beraten lassen",
   title: ["Noch unsicher, ob die PKV", "zu Ihnen passt?"],
   text: "Persönliches und unverbindliches Erstgespräch.",
-  cta: { label: "Kostenloses Erstgespräch", href: "/kontakt" },
+  cta: { label: "Erstgespräch vereinbaren", href: "/kontakt" },
   checks: [
     { icon: "shield" as const, label: "Unverbindlich" },
     { icon: "people" as const, label: "Persönlich" },

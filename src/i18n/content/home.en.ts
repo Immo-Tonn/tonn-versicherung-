@@ -13,7 +13,7 @@ export const homeEn: HomeContent = {
     title: "Private health insurance",
     subtitle: ["Clear advice.", "For what truly", "matters to you."],
     text: "Individual advice, a comparison of different insurance offers and long-term support – transparent, personal and tailored to your life situation.",
-    primaryCta: "Free initial consultation",
+    primaryCta: "Arrange an initial consultation",
     secondaryCta: "How the consultation works",
     mobileCta: "Book an online appointment",
     imageAlt: "Historic gabled houses at the Prinzipalmarkt in Münster",
@@ -102,7 +102,7 @@ export const homeEn: HomeContent = {
     eyebrow: "Your next step",
     title: ["Let's discuss your", "options together."],
     text: "Non-binding. Personal. Online or on site in Münster.",
-    cta: "Arrange a free initial consultation",
-    checks: ["Free of charge", "Non-binding", "Personal"],
+    cta: "Arrange an initial consultation",
+    checks: ["Also possible by video", "Non-binding", "Personal"],
   },
 };

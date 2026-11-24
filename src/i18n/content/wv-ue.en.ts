@@ -15,7 +15,7 @@ export const wvEn: WvContent = {
     eyebrow: "Other insurance",
     title: ["Other insurance.", "For the life you lead"],
     text: "For your home, your everyday life and your personal plans. Together we discuss which insurance cover fits your situation.",
-    cta: "Free initial consultation",
+    cta: "Arrange an initial consultation",
     imageAlt: "Bright, modern apartment with neutral furnishings in daylight",
   },
   overview: {
@@ -226,7 +226,7 @@ export const ueEn: UeContent = {
   cta: {
     title: "Time for your questions",
     text: "Whether private health insurance, occupational disability or questions about existing contracts: let's discuss your situation and the next steps in person.",
-    button: "Free initial consultation",
+    button: "Arrange an initial consultation",
     imageAlt: "Bright office with a desk and a view of the city (illustration)",
   },
 };

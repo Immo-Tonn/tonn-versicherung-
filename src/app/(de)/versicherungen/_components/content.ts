@@ -5,7 +5,7 @@ export const hero = {
   eyebrow: "Weitere Versicherungen",
   title: ["Weitere Versicherungen.", "Für das Leben, das Sie führen"],
   text: "Für Ihr Zuhause, Ihren Alltag und Ihre persönlichen Pläne. Gemeinsam besprechen wir, welcher Versicherungsschutz zu Ihrer Situation passt.",
-  cta: { label: "Kostenloses Erstgespräch", href: "/kontakt" },
+  cta: { label: "Erstgespräch vereinbaren", href: "/kontakt" },
   image: "/images/home/weitere-versicherungen.webp",
   imageAlt: "Helle, moderne Wohnung mit neutraler Einrichtung im Tageslicht",
 };

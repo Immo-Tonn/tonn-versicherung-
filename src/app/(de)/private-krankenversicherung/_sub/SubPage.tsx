@@ -127,7 +127,7 @@ export default function SubPage({ content, description }: Props) {
             <h2 className={styles.h2}>Wie passt die private Krankenversicherung zu Ihrer Situation?</h2>
             <p>Wir besprechen Ihre Situation persönlich und vergleichen gemeinsam passende Tarife unserer Versicherungspartner.</p>
             <Button href="/kontakt" size="lg">
-              Kostenloses Erstgespräch vereinbaren
+              Erstgespräch vereinbaren
             </Button>
           </div>
 

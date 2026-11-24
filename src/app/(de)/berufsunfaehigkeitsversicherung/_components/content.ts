@@ -5,7 +5,7 @@ export const hero = {
   eyebrow: "Berufsunfähigkeitsversicherung",
   title: "Was, wenn Ihr Einkommen plötzlich wegfällt",
   text: "Eine Berufsunfähigkeitsversicherung schützt Ihr Einkommen, wenn Sie Ihren Beruf aus gesundheitlichen Gründen nicht mehr ausüben können.",
-  primary: { label: "Kostenloses Erstgespräch", href: "/kontakt" },
+  primary: { label: "Erstgespräch vereinbaren", href: "/kontakt" },
   secondary: { label: "BU prüfen lassen", href: "/kontakt" },
   image: "/images/pkv/bu-hero-office.webp",
   imageAlt: "Helles Büro mit Schreibtisch, Laptop und Blick über die Stadt",
@@ -158,7 +158,7 @@ export const finalCta = {
   eyebrow: "Jetzt beraten lassen",
   title: "Lassen Sie uns über Ihre Absicherung sprechen",
   text: "In einem unverbindlichen Erstgespräch analysieren wir Ihre Situation und finden gemeinsam die passende Lösung.",
-  cta: { label: "Kostenloses Erstgespräch vereinbaren", href: "/kontakt" },
+  cta: { label: "Erstgespräch vereinbaren", href: "/kontakt" },
   checks: [
     { icon: "shield" as BuIconName, label: "Unverbindlich" },
     { icon: "people" as BuIconName, label: "Persönlich" },

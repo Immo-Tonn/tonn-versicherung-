@@ -109,7 +109,7 @@ export const finalCta = {
   title: ["Lassen Sie uns gemeinsam", "Ihre Möglichkeiten besprechen."],
   text: "Unverbindlich. Persönlich. Online oder vor Ort in Münster.",
   cta: { label: "Erstgespräch vereinbaren", href: "/kontakt" },
-  checks: ["Kostenlos", "Unverbindlich", "Persönlich"],
+  checks: ["Auch per Video möglich", "Unverbindlich", "Persönlich"],
 };
 
 export const location = {
