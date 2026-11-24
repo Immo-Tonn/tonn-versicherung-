@@ -29,7 +29,7 @@ function consentOpen(): boolean {
 /** Runder Privatsphäre-Button von Usercentrics (unten links): die Schaltfläche "Anrufen" rückt dann nach rechts, statt ihn zu verdecken. */
 const ucPrivacyButton = () => shown(ucShadow()?.querySelector("#uc-privacy-button"));
 
-/** Hero-Button im ersten Abschnitt ("Kostenloses Erstgespräch" u. ä.): erster sichtbarer Link dort, der auf die Kontaktseite führt. */
+/** Hero-Button im ersten Abschnitt ("Erstgespräch vereinbaren" u. ä.): erster sichtbarer Link dort, der auf die Kontaktseite führt. */
 function heroCta(): HTMLElement | null {
   const links = document.querySelectorAll<HTMLAnchorElement>("main > section:first-of-type a[href]");
   for (const a of links) {
