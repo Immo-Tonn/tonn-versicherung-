@@ -3,7 +3,8 @@
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  min-height: clamp(680px, 50vw, 740px);
+  /* Desktop: mindestens so hoch wie der Bildschirm (Foto reicht bis zum unteren Fensterrand), nie niedriger als bisher */
+  min-height: max(clamp(680px, 50vw, 740px), 100svh);
   padding-top: var(--header-h);
   overflow: hidden;
   background: #8fb4dc;
@@ -31,7 +32,8 @@
   flex: 1;
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  /* oben ausgerichtet: Anfang des Textblocks (Eyebrow, H1) bleibt bei jeder Fensterhöhe an derselben Stelle; zusätzlicher Platz liegt unter den Schaltflächen */
+  justify-content: flex-start;
   padding-block: 40px 56px;
 }
 
