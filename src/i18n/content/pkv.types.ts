@@ -9,13 +9,13 @@ type Card = { title: string; text: string };
 
 export type PkvContent = {
   meta: { title: string; description: string; name: string; crumb: string; serviceName: string; serviceType: string };
-  hero: { eyebrow: string; title: string[]; soft: string; subtitle: Pair; primary: string; secondary: string; imageAlt: string };
+  hero: { eyebrow: string; title: string; intro: string; primary: string; secondary: string; imageAlt: string };
   trust: { ariaLabel: string; items: [Card, Card, Card] };
   targets: {
     eyebrow: string;
-    title: Pair;
+    title: string;
     text: string;
-    cards: [Card & { alt: string }, Card & { alt: string }, Card & { alt: string }];
+    cards: [Card & { alt: string; link: string }, Card & { alt: string; link: string }, Card & { alt: string; link: string }];
     /** Zeile unter den Karten: Frage (Text) + Link */
     existing: { question: string; link: string };
     cta: string;
@@ -35,7 +35,7 @@ export type PkvContent = {
   };
   compare: {
     eyebrow: string;
-    title: Pair;
+    title: string;
     imageAlt: string;
     caption: string;
     criterion: string;
@@ -46,7 +46,7 @@ export type PkvContent = {
     noteText: string;
     link: string;
   };
-  about: { eyebrow: string; title: string; text: string; cta: string; imageAlt: string };
+  about: { eyebrow: string; title: string; text: string; consult: string; insurers: { text: string; link: string }; cta: string; imageAlt: string };
   secondOpinion: { eyebrow: string; title: string; text: string; cta: string; imageAlt: string };
   faq: { eyebrow: string; title: Pair; items: [{ q: string; a: string }, { q: string; a: string }, { q: string; a: string }, { q: string; a: string }]; more: string };
   finalCta: { eyebrow: string; title: Pair; text: string; cta: string; checks: [string, string, string] };

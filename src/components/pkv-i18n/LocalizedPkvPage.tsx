@@ -65,22 +65,12 @@ export default function LocalizedPkvPage({ locale }: { locale: L }) {
         <div className={styles.heroCopy}>
           <SectionLabel>{t.hero.eyebrow}</SectionLabel>
           <h1 id="pkv-title" className={styles.heroTitle}>
-            {t.hero.title.map((l, i, all) => (
-              <Fragment key={l}>
-                <span className={styles.line}>
-                  {l}
-                  {i === all.length - 1 && <Dot />}
-                </span>{" "}
-              </Fragment>
-            ))}
-            <span className={`${styles.line} ${styles.soft}`}>
-              {t.hero.soft}
+            <span className={styles.line}>
+              {t.hero.title}
               <Dot />
             </span>
           </h1>
-          <p className={styles.heroSub}>
-            <Lines lines={t.hero.subtitle} />
-          </p>
+          <p className={styles.heroSub}>{t.hero.intro}</p>
           <div className={styles.heroActions}>
             <Button href={lk(hero.primary.href).href} className={shine.host}>
               {t.hero.primary}
@@ -107,7 +97,7 @@ export default function LocalizedPkvPage({ locale }: { locale: L }) {
                   <PkvIcon name={item.icon === "shield" ? "shield" : item.icon === "document" ? "document" : "people"} size={24} />
                 </span>
                 <div>
-                  <h2 className={styles.trustTitle}>{t.trust.items[i].title}</h2>
+                  <h3 className={styles.trustTitle}>{t.trust.items[i].title}</h3>
                   <p>{t.trust.items[i].text}</p>
                   <span className={styles.accent} aria-hidden="true" />
                 </div>
@@ -124,7 +114,8 @@ export default function LocalizedPkvPage({ locale }: { locale: L }) {
             <div>
               <SectionLabel>{t.targets.eyebrow}</SectionLabel>
               <h2 id="pkv-targets" className={`h2 ${styles.h2}`}>
-                <Lines lines={t.targets.title} dotOnLast dotOnAll />
+                {t.targets.title}
+                <Dot />
               </h2>
             </div>
             <p className={styles.intro}>{t.targets.text}</p>
@@ -137,7 +128,7 @@ export default function LocalizedPkvPage({ locale }: { locale: L }) {
                   <h3>{t.targets.cards[i].title}</h3>
                   <p>{t.targets.cards[i].text}</p>
                   <Link href={lk(card.href).href} className={styles.more}>
-                    {t.targets.cta}
+                    {t.targets.cards[i].link}
                     {tag(card.href)}
                     <Icon name="arrow" size={16} />
                     <span className="sr-only">{t.targets.srSuffix.replace("{title}", t.targets.cards[i].title)}</span>
@@ -205,9 +196,9 @@ export default function LocalizedPkvPage({ locale }: { locale: L }) {
         <Container className={styles.riskGrid}>
           <div>
             <SectionLabel>{t.risk.eyebrow}</SectionLabel>
-            <h2 id="pkv-risk" className={`h2 ${styles.h2}`}>
+            <h3 id="pkv-risk" className={`h2 ${styles.h2}`}>
               <Lines lines={t.risk.title} dotOnLast />
-            </h2>
+            </h3>
             <p className={styles.body}>{t.risk.text}</p>
             <Button href={lk(risk.cta.href).href}>
               {t.risk.cta}
@@ -254,7 +245,8 @@ export default function LocalizedPkvPage({ locale }: { locale: L }) {
           <div className={styles.bleedCopy}>
             <SectionLabel>{t.compare.eyebrow}</SectionLabel>
             <h2 id="pkv-compare" className={`h2 ${styles.h2}`}>
-              <Lines lines={t.compare.title} />
+              {t.compare.title}
+              <Dot />
             </h2>
             <table className={styles.table}>
               <caption className="sr-only">{t.compare.caption}</caption>
@@ -305,6 +297,14 @@ export default function LocalizedPkvPage({ locale }: { locale: L }) {
               {t.about.title}
               <Dot />
             </h2>
+            <p className={styles.body}>{t.about.consult}</p>
+            <p className={styles.body}>
+              {t.about.insurers.text}{" "}
+              <Link href={lk(about.insurers.href).href} className={styles.inlineLink}>
+                {t.about.insurers.link}
+              </Link>
+              {tag(about.insurers.href)}
+            </p>
             <p className={styles.body}>{t.about.text}</p>
             <Button href={lk(about.cta.href).href}>
               {t.about.cta}
@@ -321,10 +321,10 @@ export default function LocalizedPkvPage({ locale }: { locale: L }) {
           <Photo src={secondOpinion.image} alt={t.secondOpinion.imageAlt} ratio="2.3 / 1" position="50% 60%" sizes="(max-width: 767px) 90vw, 45vw" className={styles.secondPhoto} />
           <div>
             <SectionLabel>{t.secondOpinion.eyebrow}</SectionLabel>
-            <h2 id="pkv-second" className={`h2 ${styles.h2}`}>
+            <h3 id="pkv-second" className={`h2 ${styles.h2}`}>
               {t.secondOpinion.title}
               <Dot />
-            </h2>
+            </h3>
             <p className={styles.body}>{t.secondOpinion.text}</p>
             <Button href={lk(secondOpinion.cta.href).href}>
               {t.secondOpinion.cta}
@@ -371,9 +371,9 @@ export default function LocalizedPkvPage({ locale }: { locale: L }) {
         <Container className={styles.finalInner}>
           <div>
             <SectionLabel>{t.finalCta.eyebrow}</SectionLabel>
-            <h2 id="pkv-final" className={`h2 ${styles.h2}`}>
+            <h3 id="pkv-final" className={`h2 ${styles.h2}`}>
               <Lines lines={t.finalCta.title} />
-            </h2>
+            </h3>
             <p className={styles.finalText}>{t.finalCta.text}</p>
             <Button href={lk(finalCta.cta.href).href}>
               {t.finalCta.cta}

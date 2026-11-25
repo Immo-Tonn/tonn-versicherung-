@@ -58,9 +58,9 @@ export default function PkvTerms({
       aria-labelledby="pkv-terms-title"
     >
       <Container>
-        <h2 id="pkv-terms-title" className={`h2 ${styles.title}`}>
+        <h3 id="pkv-terms-title" className={`h2 ${styles.title}`}>
           {terms.title}
-        </h2>
+        </h3>
         <ol className={styles.list}>
           {terms.items.map(([term, text], i) => {
             const cut = text.lastIndexOf(" ") + 1;

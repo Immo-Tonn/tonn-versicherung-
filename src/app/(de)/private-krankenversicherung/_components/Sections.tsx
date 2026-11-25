@@ -34,19 +34,12 @@ export function PkvHero() {
       <div className={styles.heroCopy}>
         <SectionLabel>{hero.eyebrow}</SectionLabel>
         <h1 id="pkv-title" className={styles.heroTitle}>
-          <span className={styles.line}>{hero.title[0]}</span>{" "}
           <span className={styles.line}>
-            {hero.title[1]}
-            <Dot />
-          </span>{" "}
-          <span className={`${styles.line} ${styles.soft}`}>
-            {hero.soft}
+            {hero.title}
             <Dot />
           </span>
         </h1>
-        <p className={styles.heroSub}>
-          <Lines lines={hero.subtitle} />
-        </p>
+        <p className={styles.heroSub}>{hero.intro}</p>
         <div className={styles.heroActions}>
           <Button href={hero.primary.href} className={shine.host}>
             {hero.primary.label}
@@ -74,7 +67,7 @@ export function PkvTrust() {
                 <PkvIcon name={t.icon === "shield" ? "shield" : t.icon === "document" ? "document" : "people"} size={24} />
               </span>
               <div>
-                <h2 className={styles.trustTitle}>{t.title}</h2>
+                <h3 className={styles.trustTitle}>{t.title}</h3>
                 <p>{t.text}</p>
                 <span className={styles.accent} aria-hidden="true" />
               </div>
@@ -94,7 +87,8 @@ export function PkvTargets() {
           <div>
             <SectionLabel>{targets.eyebrow}</SectionLabel>
             <h2 id="pkv-targets" className={`h2 ${styles.h2}`}>
-              <Lines lines={targets.title} dotOnLast dotOnAll />
+              {targets.title}
+              <Dot />
             </h2>
           </div>
           <p className={styles.intro}>{targets.text}</p>
@@ -107,7 +101,7 @@ export function PkvTargets() {
                 title={c.title}
                 text={c.text}
                 href={c.href}
-                linkLabel={targets.cta}
+                linkLabel={c.link}
               />
             </li>
           ))}
@@ -176,9 +170,9 @@ export function PkvRisk() {
       <Container className={styles.riskGrid}>
         <div>
           <SectionLabel>{risk.eyebrow}</SectionLabel>
-          <h2 id="pkv-risk" className={`h2 ${styles.h2}`}>
+          <h3 id="pkv-risk" className={`h2 ${styles.h2}`}>
             <Lines lines={risk.title} dotOnLast />
-          </h2>
+          </h3>
           <p className={styles.body}>{risk.text}</p>
           <Button href={risk.cta.href}>{risk.cta.label}</Button>
         </div>
@@ -225,7 +219,8 @@ export function PkvCompare() {
       <div className={styles.bleedCopy}>
         <SectionLabel>{compare.eyebrow}</SectionLabel>
         <h2 id="pkv-compare" className={`h2 ${styles.h2}`}>
-          <Lines lines={compare.title} />
+          {compare.title}
+          <Dot />
         </h2>
         <table className={styles.table}>
           <caption className="sr-only">Unterschiede zwischen GKV und PKV</caption>
@@ -278,6 +273,13 @@ export function PkvAbout() {
           {about.title}
           <Dot />
         </h2>
+        <p className={styles.body}>{about.consult}</p>
+        <p className={styles.body}>
+          {about.insurers.text}{" "}
+          <Link href={about.insurers.href} className={styles.inlineLink}>
+            {about.insurers.link}
+          </Link>
+        </p>
         <p className={styles.body}>{about.text}</p>
         <Button href={about.cta.href}>{about.cta.label}</Button>
       </div>
@@ -294,10 +296,10 @@ export function PkvSecondOpinion() {
         <Photo src={secondOpinion.image} alt={secondOpinion.imageAlt} ratio="2.3 / 1" position="50% 60%" sizes="(max-width: 767px) 90vw, 45vw" className={styles.secondPhoto} />
         <div>
           <SectionLabel>{secondOpinion.eyebrow}</SectionLabel>
-          <h2 id="pkv-second" className={`h2 ${styles.h2}`}>
+          <h3 id="pkv-second" className={`h2 ${styles.h2}`}>
             {secondOpinion.title}
             <Dot />
-          </h2>
+          </h3>
           <p className={styles.body}>{secondOpinion.text}</p>
           <Button href={secondOpinion.cta.href}>{secondOpinion.cta.label}</Button>
         </div>
@@ -346,9 +348,9 @@ export function PkvFinalCta() {
       <Container className={styles.finalInner}>
         <div>
           <SectionLabel>{finalCta.eyebrow}</SectionLabel>
-          <h2 id="pkv-final" className={`h2 ${styles.h2}`}>
+          <h3 id="pkv-final" className={`h2 ${styles.h2}`}>
             <Lines lines={finalCta.title} />
-          </h2>
+          </h3>
           <p className={styles.finalText}>{finalCta.text}</p>
           <Button href={finalCta.cta.href}>{finalCta.cta.label}</Button>
         </div>
