@@ -101,28 +101,39 @@ export const pkvEn: PkvContent = {
     imageAlt: "Consultation table with a view of Münster's old town",
   },
   faq: {
-    eyebrow: "Frequently asked questions",
-    title: ["Answers to", "the most important questions"],
+    eyebrow: "Answers to the most important questions",
+    title: "Frequently asked questions",
     items: [
       {
-        q: "From what income can I switch to PKV?",
-        a: "Employees can switch to PKV if their regular annual income exceeds the compulsory insurance threshold (Versicherungspflichtgrenze). This threshold is adjusted every year. Different requirements apply to self-employed people and civil servants. We will gladly clarify what this means in your case during the initial consultation.",
+        q: "When can I switch to PKV as an employee?",
+        a: "Employees can switch to private health insurance if their regular annual income exceeds the Jahresarbeitsentgeltgrenze (annual income threshold). The legislator sets this threshold anew every year, which is why we do not give a figure here. We are happy to explain the requirements and the current values in a conversation.",
+        link: "PKV for employees",
       },
       {
-        q: "What does private health insurance cost?",
-        a: "The contribution depends, among other things, on age, state of health at entry, the chosen tariff, the scope of benefits and a possible deductible. A flat figure would not be reputable – in the initial consultation you will receive an individual assessment.",
+        q: "How much does PKV cost?",
+        a: "The premium depends on your age at entry, your state of health at the start of the contract, the chosen tariff and scope of benefits, and a possible deductible. Unlike in statutory health insurance, it does not depend on income. We do not give flat prices; in the initial consultation we discuss the factors that matter in your case.",
       },
       {
-        q: "What happens to my contribution in old age?",
-        a: "Contributions in PKV can change over time, for example because of rising healthcare costs. The contribution calculation includes ageing reserves (Alterungsrückstellungen), which are built up for exactly this purpose. We will discuss with you what to look out for when choosing a tariff.",
+        q: "Can I return from PKV to statutory health insurance (GKV)?",
+        a: "A return to statutory health insurance is only possible under certain conditions, for example when compulsory insurance newly arises. With increasing age, the options are severely restricted. The switch to PKV should therefore be carefully considered. Which routes exist in your case, we clarify during the consultation.",
       },
       {
-        q: "What is an anonymous preliminary risk assessment?",
-        a: "In an anonymous preliminary risk assessment, your health information is submitted to several insurers without your name – before an application is made. This shows you how the insurers are likely to assess your risk.",
+        q: "How is the consultation remunerated?",
+        a: "For our work as an insurance intermediary we receive a commission from the respective insurance company, which is included in the insurance premium. We do not receive any other benefits beyond this. We advise on tariffs of the insurers we work with. The information required by law is available in our Erstinformation.",
+        link: "Erstinformation",
+      },
+      {
+        q: "How does the initial consultation work?",
+        a: "In the initial consultation we clarify your situation and goals by phone, online or in person and answer your questions about private health insurance. If you wish, an anonymous preliminary risk assessment with several insurers follows, only with your consent. After that, you decide calmly and without pressure how to proceed.",
+      },
+      {
+        q: "Do you also advise online and in other languages?",
+        a: "Yes. Advice is available by phone, by video or in person, in Münster and across Germany. Andreas Tonn advises in German, English and Russian. This website is also available in these three languages; legally binding texts such as the legal notice, privacy policy and Erstinformation are only available in German.",
       },
     ],
     more: "More questions in our guide",
   },
+  pay: { eyebrow: "Transparency", title: "How is the consultation remunerated?" },
   finalCta: {
     eyebrow: "Get advice now",
     title: ["Still unsure whether PKV", "is right for you?"],

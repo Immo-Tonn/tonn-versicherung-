@@ -9,7 +9,7 @@ import SectionLabel from "@/components/ui/SectionLabel/SectionLabel";
 import ExistingSweep from "./ExistingSweep";
 import PkvIcon from "./PkvIcon";
 import TargetCard from "./TargetCard";
-import { about, compare, faq, finalCta, hero, process, risk, secondOpinion, targets, terms, trust } from "./content";
+import { about, compare, faq, finalCta, hero, pay, process, risk, secondOpinion, targets, terms, trust } from "./content";
 import { PkvResultRef } from "./PkvTerms";
 import styles from "./Pkv.module.css";
 
@@ -211,6 +211,34 @@ export function PkvRisk() {
   );
 }
 
+export function PkvPay() {
+  return (
+    <section className={`${styles.section} ${styles.bgOff} ${styles.tight}`} aria-labelledby="pkv-pay">
+      <Container>
+        <div className={styles.split}>
+          <div>
+            <SectionLabel>{pay.eyebrow}</SectionLabel>
+            <h2 id="pkv-pay" className={`h2 ${styles.h2}`}>
+              {pay.title}
+              <Dot />
+            </h2>
+          </div>
+          <div>
+            <p className={styles.intro}>{pay.text}</p>
+            <p className={styles.intro}>
+              {pay.erstinfo.lead}{" "}
+              <Link href={pay.erstinfo.href} className={styles.inlineLink}>
+                {pay.erstinfo.label}
+              </Link>
+              .
+            </p>
+          </div>
+        </div>
+      </Container>
+    </section>
+  );
+}
+
 export function PkvCompare() {
   return (
     <section className={`${styles.bleed} ${styles.bgOff}`} aria-labelledby="pkv-compare">
@@ -315,7 +343,8 @@ export function PkvFaq() {
         <div>
           <SectionLabel>{faq.eyebrow}</SectionLabel>
           <h2 id="pkv-faq" className={`h2 ${styles.h2}`}>
-            <Lines lines={faq.title} dotOnLast />
+            {faq.title}
+            <Dot />
           </h2>
         </div>
         <div>
@@ -327,6 +356,13 @@ export function PkvFaq() {
                   <span className={styles.plus} aria-hidden="true" />
                 </summary>
                 <p>{item.a}</p>
+                {item.link && (
+                  <p>
+                    <Link href={item.link.href} className={styles.inlineLink}>
+                      {item.link.label}
+                    </Link>
+                  </p>
+                )}
               </details>
             ))}
           </div>

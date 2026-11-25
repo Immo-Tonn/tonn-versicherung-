@@ -4,7 +4,7 @@ import styles from "@/app/(de)/private-krankenversicherung/_components/Pkv.modul
 import ExistingSweep from "@/app/(de)/private-krankenversicherung/_components/ExistingSweep";
 import PkvIcon from "@/app/(de)/private-krankenversicherung/_components/PkvIcon";
 import PkvTerms, { PkvResultRef } from "@/app/(de)/private-krankenversicherung/_components/PkvTerms";
-import { about, compare, faq, finalCta, hero, process, risk, secondOpinion, targets, trust } from "@/app/(de)/private-krankenversicherung/_components/content";
+import { about, compare, faq, finalCta, hero, pay, process, risk, secondOpinion, targets, trust } from "@/app/(de)/private-krankenversicherung/_components/content";
 import DeTag from "@/components/layout-i18n/DeTag";
 import LocalizedPageJsonLd from "@/components/seo/LocalizedPageJsonLd";
 import Button from "@/components/ui/Button/Button";
@@ -16,6 +16,7 @@ import Photo from "@/components/ui/Photo/Photo";
 import SectionLabel from "@/components/ui/SectionLabel/SectionLabel";
 import type { Locale } from "@/i18n/config";
 import { pkvContent } from "@/i18n/content";
+import { ueTransparenz } from "@/i18n/content/ueber-transparenz";
 import { getDictionary } from "@/i18n/dictionaries";
 import { localizedHref } from "@/i18n/links";
 
@@ -238,6 +239,31 @@ export default function LocalizedPkvPage({ locale }: { locale: L }) {
         </Container>
       </section>
 
+      {/* Vergütung */}
+      <section className={`${styles.section} ${styles.bgOff} ${styles.tight}`} aria-labelledby="pkv-pay">
+        <Container>
+          <div className={styles.split}>
+            <div>
+              <SectionLabel>{t.pay.eyebrow}</SectionLabel>
+              <h2 id="pkv-pay" className={`h2 ${styles.h2}`}>
+                {t.pay.title}
+                <Dot />
+              </h2>
+            </div>
+            <div>
+              <p className={styles.intro}>{ueTransparenz[locale].how.pay.text}</p>
+              <p className={styles.intro}>
+                {ueTransparenz[locale].how.status.erstinfo.text}{" "}
+                <Link href={lk(pay.erstinfo.href).href} className={styles.inlineLink}>
+                  {ueTransparenz[locale].how.status.erstinfo.label}
+                </Link>
+                {tag(pay.erstinfo.href)}.
+              </p>
+            </div>
+          </div>
+        </Container>
+      </section>
+
       {/* PKV oder GKV */}
       <section className={`${styles.bleed} ${styles.bgOff}`} aria-labelledby="pkv-compare">
         <Container className={styles.bleedGrid}>
@@ -340,18 +366,27 @@ export default function LocalizedPkvPage({ locale }: { locale: L }) {
           <div>
             <SectionLabel>{t.faq.eyebrow}</SectionLabel>
             <h2 id="pkv-faq" className={`h2 ${styles.h2}`}>
-              <Lines lines={t.faq.title} dotOnLast />
+              {t.faq.title}
+              <Dot />
             </h2>
           </div>
           <div>
             <div className={styles.faqList}>
-              {t.faq.items.map((item) => (
+              {t.faq.items.map((item, idx) => (
                 <details key={item.q} className={styles.faqItem}>
                   <summary>
                     <span>{item.q}</span>
                     <span className={styles.plus} aria-hidden="true" />
                   </summary>
                   <p>{item.a}</p>
+                  {item.link && faq.items[idx]?.link && (
+                    <p>
+                      <Link href={lk(faq.items[idx].link.href).href} className={styles.inlineLink}>
+                        {item.link}
+                      </Link>
+                      {tag(faq.items[idx].link.href)}
+                    </p>
+                  )}
                 </details>
               ))}
             </div>

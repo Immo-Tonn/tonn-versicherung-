@@ -1,5 +1,5 @@
 /** Inhalte der Seite „Private Krankenversicherung“ (seitenspezifisch). */
-import { kranken } from "@/i18n/content/ueber-transparenz";
+import { kranken, ueTransparenz } from "@/i18n/content/ueber-transparenz";
 
 export const hero = {
   eyebrow: "PKV-Beratung in Münster und deutschlandweit",
@@ -102,28 +102,46 @@ export const secondOpinion = {
 
 /** Antworttexte bewusst vorsichtig formuliert – vor Livegang fachlich prüfen lassen. */
 export const faq = {
-  eyebrow: "Häufige Fragen",
-  title: ["Antworten auf", "die wichtigsten Fragen"],
+  eyebrow: "Antworten auf die wichtigsten Fragen",
+  title: "Häufige Fragen",
   items: [
     {
-      q: "Ab welchem Einkommen kann ich in die PKV wechseln?",
-      a: "Angestellte können in die PKV wechseln, wenn ihr regelmäßiges Jahreseinkommen die Versicherungspflichtgrenze übersteigt. Diese Grenze wird jährlich angepasst. Für Selbstständige und Beamte gelten andere Voraussetzungen. Wie das in Ihrem Fall aussieht, klären wir gern im Erstgespräch.",
+      q: "Ab wann kann ich als Angestellter in die PKV wechseln?",
+      a: "Angestellte können in die private Krankenversicherung wechseln, wenn ihr regelmäßiges Jahreseinkommen die Jahresarbeitsentgeltgrenze übersteigt. Diese Grenze legt der Gesetzgeber jedes Jahr neu fest, deshalb nennen wir hier keine Summe. Die Voraussetzungen und die aktuellen Werte erläutern wir Ihnen gern im Gespräch.",
+      link: { label: "PKV für Angestellte", href: "/private-krankenversicherung/angestellte" },
     },
     {
-      q: "Was kostet eine private Krankenversicherung?",
-      a: "Der Beitrag hängt unter anderem von Alter, Gesundheitszustand beim Eintritt, gewähltem Tarif, Leistungsumfang und einer möglichen Selbstbeteiligung ab. Eine pauschale Zahl wäre unseriös – im Erstgespräch erhalten Sie eine individuelle Einschätzung.",
+      q: "Wie viel kostet die PKV?",
+      a: "Der Beitrag hängt vom Eintrittsalter, vom Gesundheitszustand bei Vertragsbeginn, vom gewählten Tarif und Leistungsumfang sowie von einem möglichen Selbstbehalt ab. Anders als in der gesetzlichen Krankenversicherung richtet er sich nicht nach dem Einkommen. Konkrete Preise nennen wir nicht pauschal; im Erstgespräch besprechen wir die Faktoren, die in Ihrem Fall eine Rolle spielen.",
     },
     {
-      q: "Was passiert mit meinem Beitrag im Alter?",
-      a: "Beiträge in der PKV können sich im Laufe der Zeit verändern, zum Beispiel durch steigende Gesundheitskosten. In die Beitragsberechnung fließen Alterungsrückstellungen ein, die genau dafür aufgebaut werden. Wir besprechen mit Ihnen, worauf Sie bei der Tarifwahl achten sollten.",
+      q: "Kann ich aus der PKV zurück in die GKV?",
+      a: "Eine Rückkehr in die gesetzliche Krankenversicherung ist nur unter bestimmten Voraussetzungen möglich, zum Beispiel wenn eine neue Versicherungspflicht entsteht. Mit zunehmendem Alter sind die Möglichkeiten deutlich eingeschränkt. Deshalb sollte der Wechsel in die PKV gut überlegt sein. Welche Wege in Ihrem Fall bestehen, klären wir in der Beratung.",
     },
     {
-      q: "Was ist eine anonyme Risikovoranfrage?",
-      a: "Bei der anonymen Risikovoranfrage werden Ihre gesundheitlichen Angaben ohne Namen bei mehreren Versicherern eingereicht – noch bevor ein Antrag gestellt wird. So sehen Sie, wie die Versicherer Ihr Risiko voraussichtlich einschätzen.",
+      q: "Wie wird die Beratung vergütet?",
+      a: "Für die Tätigkeit als Versicherungsvermittler erhalten wir eine Provision vom jeweiligen Versicherungsunternehmen, die in der Versicherungsprämie enthalten ist. Darüber hinaus erhalten wir keine weiteren Zuwendungen. Wir beraten zu Tarifen der Versicherer, mit denen wir zusammenarbeiten. Die gesetzlich vorgeschriebenen Angaben dazu finden Sie in unserer Erstinformation.",
+      link: { label: "Erstinformation", href: "/erstinformation" },
+    },
+    {
+      q: "Wie läuft das Erstgespräch ab?",
+      a: "Im Erstgespräch klären wir telefonisch, online oder persönlich Ihre Situation und Ihre Ziele und beantworten Ihre Fragen zur privaten Krankenversicherung. Auf Wunsch folgt eine anonyme Risikovoranfrage bei mehreren Versicherern, die nur mit Ihrer Zustimmung erfolgt. Danach entscheiden Sie in Ruhe und ohne Druck, wie es weitergeht.",
+    },
+    {
+      q: "Beraten Sie auch online und in anderen Sprachen?",
+      a: "Ja. Die Beratung ist telefonisch, per Video oder persönlich möglich, in Münster und deutschlandweit. Andreas Tonn berät auf Deutsch, Englisch und Russisch. Auch diese Website gibt es in den drei Sprachen; rechtlich verbindliche Texte wie Impressum, Datenschutz und Erstinformation stehen jedoch nur auf Deutsch zur Verfügung.",
     },
   ],
 
   more: { label: "Weitere Fragen im Ratgeber", href: "/wissen" },
+};
+
+/** Vergütung: Wortlaut und Link stammen aus den Daten von „Über uns“ (ueTransparenz), damit er nur an einer Stelle gepflegt wird. */
+export const pay = {
+  eyebrow: "Transparenz",
+  title: "Wie wird die Beratung vergütet?",
+  text: ueTransparenz.de.how.pay.text,
+  erstinfo: { lead: ueTransparenz.de.how.status.erstinfo.text, label: ueTransparenz.de.how.status.erstinfo.label, href: "/erstinformation" },
 };
 
 export const terms = {

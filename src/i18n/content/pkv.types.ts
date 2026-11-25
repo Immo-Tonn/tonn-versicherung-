@@ -48,7 +48,8 @@ export type PkvContent = {
   };
   about: { eyebrow: string; title: string; text: string; consult: string; insurers: { text: string; link: string }; cta: string; imageAlt: string };
   secondOpinion: { eyebrow: string; title: string; text: string; cta: string; imageAlt: string };
-  faq: { eyebrow: string; title: Pair; items: [{ q: string; a: string }, { q: string; a: string }, { q: string; a: string }, { q: string; a: string }]; more: string };
+  faq: { eyebrow: string; title: string; items: { q: string; a: string; link?: string }[]; more: string };
+  pay: { eyebrow: string; title: string };
   finalCta: { eyebrow: string; title: Pair; text: string; cta: string; checks: [string, string, string] };
   terms: PkvTermsContent;
 };
