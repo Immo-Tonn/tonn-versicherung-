@@ -10,6 +10,7 @@ import HeroEyebrow from "./HeroEyebrow";
 import TrustBar from "../TrustBar/TrustBar";
 import HeroHeaderTone from "./HeroHeaderTone";
 import HeroPhoto from "./HeroPhoto";
+import HeroText from "./HeroText";
 import "./hero-mobile-header.css";
 import styles from "./Hero.module.css";
 
@@ -38,7 +39,7 @@ export default function Hero() {
             <span key={line}>{line}</span>
           ))}
         </div>
-        <p className={styles.text}>{hero.text}</p>
+        <HeroText more="Mehr lesen" less="Weniger anzeigen">{hero.text}</HeroText>
         <div className={styles.actions}>
           <Button href={hero.primaryCta.href} size="lg" className={`${styles.primary} ${shine.host}`}>
             {hero.primaryCta.label}
