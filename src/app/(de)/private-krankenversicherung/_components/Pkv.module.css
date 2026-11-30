@@ -120,8 +120,8 @@
   margin: 0;
   font-family: var(--font-serif);
   font-weight: 500;
-  font-size: clamp(32px, 3.7vw, 54px);
-  line-height: 1.04;
+  font-size: clamp(28px, 3vw, 44px);
+  line-height: 1.1;
   letter-spacing: -0.02em;
   color: var(--navy-900);
 }
@@ -1120,7 +1120,7 @@
   }
 
   .heroTitle {
-    font-size: clamp(30px, 4.3vw, 46px);
+    font-size: clamp(26px, 3.6vw, 38px);
   }
 
   .heroPhoto {
@@ -1201,7 +1201,7 @@
   }
 
   .heroTitle {
-    font-size: clamp(28px, 8.3vw, 40px);
+    font-size: clamp(24px, 7vw, 34px);
   }
 
   .heroSub {
@@ -1483,4 +1483,13 @@
     white-space: normal;
     text-align: center;
   }
+}
+
+/* Textlink im Fließtext (z. B. zu den Partner-Versicherern) */
+.inlineLink {
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: var(--red);
+  text-decoration-thickness: var(--accent-line-thickness);
+  text-underline-offset: 3px;
 }

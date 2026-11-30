@@ -2,12 +2,12 @@ import PageJsonLd from "@/components/seo/PageJsonLd";
 import { pageMetadata } from "@/lib/seo";
 import PkvTerms from "./_components/PkvTerms";
 import { faq, risk, terms } from "./_components/content";
-import { PkvAbout, PkvCompare, PkvFaq, PkvFinalCta, PkvHero, PkvProcess, PkvRisk, PkvSecondOpinion, PkvTargets, PkvTrust } from "./_components/Sections";
+import { PkvAbout, PkvCompare, PkvFaq, PkvFinalCta, PkvHero, PkvPay, PkvProcess, PkvRisk, PkvSecondOpinion, PkvTargets, PkvTrust } from "./_components/Sections";
 
 const path = "/private-krankenversicherung";
-const title = "PKV Münster | Private Krankenversicherung & Beratung | TONN";
+const title = "Private Krankenversicherung Münster – Beratung | Tonn";
 const description =
-  "PKV-Beratung in Münster und deutschlandweit für Angestellte, Selbstständige und Beamte: Risikovoranfrage, Vergleich verschiedener Angebote, Betreuung.";
+  "PKV-Beratung in Münster: Versicherungsvertreter (Mehrfachagent) Andreas Tonn erklärt Wechsel, Beiträge und Alternativen. Erstgespräch vereinbaren.";
 
 export const metadata = pageMetadata({ path, title, description });
 
@@ -31,6 +31,7 @@ export default function Page() {
       <PkvTargets />
       <PkvProcess />
       <PkvRisk />
+      <PkvPay />
       <PkvCompare />
       <PkvAbout />
       <PkvSecondOpinion />

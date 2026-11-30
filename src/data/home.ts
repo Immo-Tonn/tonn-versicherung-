@@ -2,10 +2,10 @@ import { siteConfig } from "@/data/site";
 
 export const hero = {
   eyebrow: "Persönlich. Individuell. An Ihrer Seite.",
-  title: "Private Krankenversicherung",
+  title: "Versicherungsbüro Tonn Münster",
   subtitle: ["Klar beraten.", "Für das, was Ihnen", "wirklich wichtig ist."],
-  text: "Individuelle Beratung, Vergleich verschiedener Versicherungsangebote und langfristige Betreuung – transparent, persönlich und auf Ihre Lebenssituation abgestimmt.",
-  primaryCta: { label: "Kostenloses Erstgespräch", href: "/kontakt" },
+  text: "Andreas Tonn ist Versicherungsvertreter (Mehrfachagent) nach § 34d GewO in Münster und berät persönlich und deutschlandweit per Video. Schwerpunkt ist die private Krankenversicherung, dazu kommen Berufsunfähigkeit, Kapitalanlage und weitere Absicherungen.",
+  primaryCta: { label: "Erstgespräch vereinbaren", href: "/kontakt" },
   secondaryCta: { label: "So läuft die Beratung ab", href: "#ablauf" },
   image: "/images/home/hero-muenster.webp",
   imageMobile: "/images/home/hero-muenster-mobil-v2.webp", // Hochformat, nur bis 767 px (Original: design-source/hero-muenster-mobil-v2-original.png)
@@ -79,7 +79,7 @@ export const about = {
   image: "/images/home/andreas-tonn.webp",
   imageAlt: "Andreas Tonn, Versicherungsvermittler in Münster",
   features: [
-    { icon: "shield" as IconName, title: "Vergleich", text: "Zusammenarbeit mit mehreren Versicherern" },
+    { icon: "shield" as IconName, title: "Vergleich", text: "Zusammenarbeit mit mehreren Versicherern. Verglichen werden die Tarife der Versicherer, mit denen wir zusammenarbeiten." },
     { icon: "user" as IconName, title: "Persönlich", text: "Individuelle Beratung statt Standardlösungen" },
     { icon: "clock" as IconName, title: "Langfristig", text: "Auch nach Vertragsabschluss an Ihrer Seite" },
     { icon: "laptop" as IconName, title: "Digital & flexibel", text: "Beratung vor Ort in Münster oder deutschlandweit per Video" },
@@ -108,8 +108,8 @@ export const finalCta = {
   eyebrow: "Ihr nächster Schritt",
   title: ["Lassen Sie uns gemeinsam", "Ihre Möglichkeiten besprechen."],
   text: "Unverbindlich. Persönlich. Online oder vor Ort in Münster.",
-  cta: { label: "Kostenloses Erstgespräch vereinbaren", href: "/kontakt" },
-  checks: ["Kostenlos", "Unverbindlich", "Persönlich"],
+  cta: { label: "Erstgespräch vereinbaren", href: "/kontakt" },
+  checks: ["Auch per Video möglich", "Unverbindlich", "Persönlich"],
 };
 
 export const location = {

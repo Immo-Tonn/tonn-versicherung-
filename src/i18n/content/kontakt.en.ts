@@ -4,7 +4,7 @@ import type { DankeContent, KontaktContent } from "./kontakt.types";
 export const kontaktEn: KontaktContent = {
   meta: {
     title: "Contact & initial consultation Münster | TONN",
-    description: "Arrange a free and non-binding initial consultation: by phone, email or form – in person in Münster or online.",
+    description: "Arrange a non-binding initial consultation: by phone, email or form – in person in Münster or online.",
     name: "Contact",
     crumb: "Contact",
   },

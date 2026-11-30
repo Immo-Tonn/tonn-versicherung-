@@ -3,7 +3,8 @@
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  min-height: clamp(680px, 50vw, 740px);
+  /* Desktop: mindestens so hoch wie der Bildschirm (Foto reicht bis zum unteren Fensterrand), nie niedriger als bisher */
+  min-height: max(clamp(680px, 50vw, 740px), 100svh);
   padding-top: var(--header-h);
   overflow: hidden;
   background: #8fb4dc;
@@ -31,7 +32,8 @@
   flex: 1;
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  /* oben ausgerichtet: Anfang des Textblocks (Eyebrow, H1) bleibt bei jeder Fensterhöhe an derselben Stelle; zusätzlicher Platz liegt unter den Schaltflächen */
+  justify-content: flex-start;
   padding-block: 40px 56px;
 }
 
@@ -39,18 +41,23 @@
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
+  column-gap: 0.26em;
   max-width: 760px;
   margin: 0;
   font-family: var(--font-serif);
   font-weight: 500;
-  font-size: clamp(46px, 4.5vw, 66px);
+  font-size: clamp(40px, 3.8vw, 56px);
   line-height: 1;
   letter-spacing: -0.02em;
   color: var(--navy-900);
 }
 
+/* Erstes Wort in einer eigenen Zeile, der Rest folgt in der zweiten Zeile (H1 bleibt zweizeilig, damit die Schaltflächen im ersten Bildschirm sichtbar sind) */
 .title span {
   display: block;
+}
+
+.title span:first-child {
   flex-basis: 100%;
 }
 
@@ -64,10 +71,10 @@
 }
 
 .subtitle {
-  margin: 22px 0 0;
+  margin: 14px 0 0;
   font-family: var(--font-serif);
-  font-size: clamp(30px, 3vw, 44px);
-  line-height: 1.06;
+  font-size: clamp(22px, 2.2vw, 32px);
+  line-height: 1.1;
   letter-spacing: -0.015em;
   color: var(--gray-500);
 }
@@ -77,9 +84,9 @@
 }
 
 .text {
-  max-width: 480px;
-  margin: 28px 0 0;
-  font-size: clamp(16px, 1.25vw, 18px);
+  max-width: 580px;
+  margin: 16px 0 0;
+  font-size: clamp(15px, 1.1vw, 16px);
   line-height: 1.5;
   color: var(--navy-900);
 }
@@ -89,7 +96,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 28px 36px;
-  margin-top: 34px;
+  margin-top: 24px;
 }
 
 .primary {
@@ -280,6 +287,29 @@
   }
 
   /* Der Textlink "Online-Termin vereinbaren" führt auf dieselbe Seite wie der Button und entfällt mobil (Basisregel: display: none) */
+
+  /* Niedrige Bildschirme (z. B. 320 x 640): kein reservierter Platz für das Foto-Motiv unter dem Text und kompaktere Schrift,
+     damit die Schaltfläche im ersten Bildschirm sichtbar bleibt. Der Text bleibt vollständig im HTML. */
+  @media (max-height: 760px) {
+    .content {
+      padding-top: calc(var(--header-h) + 12px);
+    }
+
+    .subtitle {
+      margin-top: 8px;
+      font-size: clamp(18px, 5.4vw, 22px);
+    }
+
+    .text {
+      margin: 10px 0 12px;
+      font-size: 14px;
+      line-height: 1.4;
+    }
+
+    .actions {
+      gap: 10px;
+    }
+  }
 
   /* Sehr schmale Geräte (320-359px) */
   @media (max-width: 359px) {

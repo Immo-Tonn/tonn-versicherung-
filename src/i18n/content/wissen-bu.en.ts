@@ -287,6 +287,6 @@ export const ursachenFolgenEn: ArticleTranslation = {
   cta: {
     title: "How well is your income protected?",
     text: "Together we look at your profession, your running obligations and your existing protection. This makes it possible to clarify which cover fits your personal situation.",
-    label: "Arrange a free initial consultation",
+    label: "Arrange an initial consultation",
   },
 };

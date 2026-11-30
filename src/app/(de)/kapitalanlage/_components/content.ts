@@ -5,7 +5,7 @@ export const hero = {
   eyebrow: "Kapitalanlage in Münster",
   title: ["Ihr Kapital.", "Ihre Zukunft.", "Ein klarer Plan"],
   text: "Persönliche Beratung für Ihre Ziele, Ihren Zeithorizont und Ihre finanzielle Situation.",
-  cta: { label: "Kostenloses Erstgespräch", href: cta.href },
+  cta: { label: "Erstgespräch vereinbaren", href: cta.href },
   // Platzhalter-Foto: ruhige Fassade aus dem Projekt; eigenes Hero-Foto kann hier später eingetragen werden.
   image: "/images/pkv/pkv-beamte.webp",
   imageAlt: "Helle Natursteinfassade eines Gebäudes im Sonnenlicht",

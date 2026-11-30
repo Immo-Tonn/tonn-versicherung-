@@ -339,7 +339,7 @@ export const articles: Article[] = [
     cta: {
       title: "Wie gut ist Ihr Einkommen abgesichert?",
       text: "Wir betrachten gemeinsam Ihren Beruf, Ihre laufenden Verpflichtungen und Ihren bestehenden Schutz. So lässt sich klären, welche Absicherung zu Ihrer persönlichen Situation passt.",
-      label: "Kostenloses Erstgespräch vereinbaren",
+      label: "Erstgespräch vereinbaren",
     },
   },
   {

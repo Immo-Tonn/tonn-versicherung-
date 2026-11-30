@@ -22,7 +22,6 @@ export default function TargetCard({ photo, title, text, href, linkLabel }: Prop
       <Link href={href} className={styles.more}>
         {linkLabel}
         <Icon name="arrow" size={16} />
-        <span className="sr-only"> zu {title}</span>
       </Link>
     </div>
   );
