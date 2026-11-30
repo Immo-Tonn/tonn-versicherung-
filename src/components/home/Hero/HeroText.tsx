@@ -6,8 +6,7 @@ import styles from "./Hero.module.css";
 
 /**
  * Hero-Text unter der Überschrift. Der Text steht immer vollständig im HTML (auch eingeklappt, kein display: none, kein Nachladen).
- * Nur auf dem Telefon (≤ 767 px, siehe CSS) ist er eingeklappt und lässt sich über "Mehr lesen" aufklappen; auf Tablet und Desktop
- * ist der Schalter ausgeblendet und der Text normal sichtbar.
+ * Auf allen Bildschirmgrößen ist er standardmäßig eingeklappt und lässt sich über "Mehr" (mit kleinem Pfeil) aufklappen.
  */
 export default function HeroText({ children, more, less }: { children: ReactNode; more: string; less: string }) {
   const [open, setOpen] = useState(false);

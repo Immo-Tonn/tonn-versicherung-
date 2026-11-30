@@ -39,7 +39,7 @@ export default function Hero() {
             <span key={line}>{line}</span>
           ))}
         </div>
-        <HeroText more="Mehr lesen" less="Weniger anzeigen">{hero.text}</HeroText>
+        <HeroText more="Mehr" less="Weniger">{hero.text}</HeroText>
         <div className={styles.actions}>
           <Button href={hero.primaryCta.href} size="lg" className={`${styles.primary} ${shine.host}`}>
             {hero.primaryCta.label}

@@ -33,7 +33,7 @@ const ucPrivacyButton = () => shown(ucShadow()?.querySelector("#uc-privacy-butto
 function heroCta(): HTMLElement | null {
   const links = document.querySelectorAll<HTMLAnchorElement>("main > section:first-of-type a[href]");
   for (const a of links) {
-    if (!/\/kontakt\/?$/.test(a.getAttribute("href") ?? "")) continue;
+    if (!/\/kontakt\/?(#.*)?$/.test(a.getAttribute("href") ?? "")) continue;
     if (a.getBoundingClientRect().height >= 44) return a;
   }
   return null;
