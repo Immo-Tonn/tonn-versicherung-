@@ -82,7 +82,7 @@ export default async function LocalizedHome({ locale }: { locale: L }) {
               <span key={line}>{line}</span>
             ))}
           </p>
-          <HeroText more={locale === "ru" ? "Читать далее" : "Read more"} less={locale === "ru" ? "Свернуть" : "Show less"}>
+          <HeroText more={locale === "ru" ? "Ещё" : "More"} less={locale === "ru" ? "Меньше" : "Less"}>
             {t.hero.text}
           </HeroText>
           <div className={heroStyles.actions}>

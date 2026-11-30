@@ -84,8 +84,10 @@
 }
 
 .text {
+  min-height: 0;
+  overflow: hidden;
   max-width: 580px;
-  margin: 16px 0 0;
+  margin: 0;
   font-size: clamp(15px, 1.1vw, 16px);
   line-height: 1.5;
   color: var(--navy-900);
@@ -96,7 +98,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 28px 36px;
-  margin-top: 24px;
+  margin-top: 28px;
 }
 
 .primary {
@@ -126,13 +128,47 @@
   color: var(--white);
 }
 
-.textWrap,
+.textWrap {
+  margin-top: 16px;
+}
+
+/* Text standardmäßig eingeklappt (auf allen Bildschirmgrößen). Er bleibt vollständig im HTML (kein display: none, kein Nachladen). */
 .textClip {
-  display: block;
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 240ms ease;
+}
+
+.textWrap[data-open] .textClip {
+  grid-template-rows: 1fr;
 }
 
 .textToggle {
-  display: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--navy-900);
+  cursor: pointer;
+}
+
+.textChevron {
+  transition: transform 200ms ease;
+}
+
+.textWrap[data-open] .textChevron {
+  transform: rotate(180deg);
+}
+
+.textToggle:focus-visible {
+  outline: 2px solid var(--navy-900);
+  outline-offset: 2px;
 }
 
 .callSlot {
@@ -171,12 +207,12 @@
     padding-block: 40px 28px;
   }
 
-  .text {
+  .textWrap {
     margin-top: 20px;
   }
 
   .actions {
-    margin-top: 26px;
+    margin-top: 30px;
   }
 }
 
@@ -270,26 +306,13 @@
     color: rgba(255, 255, 255, 0.82);
   }
 
-  /* Mobil ist der Text eingeklappt (bleibt vollständig im HTML, kein display: none) und lässt sich mit "Mehr lesen" aufklappen;
+  /* Mobil ist der Text eingeklappt (bleibt vollständig im HTML, kein display: none) und lässt sich mit "Mehr" aufklappen;
      so bleibt das Foto-Motiv (Kirchturm + Häuser) im ersten Bildschirm frei. */
   .textWrap {
     margin-top: 12px;
   }
 
-  .textClip {
-    display: grid;
-    grid-template-rows: 0fr;
-    transition: grid-template-rows 240ms ease;
-  }
-
-  .textWrap[data-open] .textClip {
-    grid-template-rows: 1fr;
-  }
-
   .text {
-    min-height: 0;
-    overflow: hidden;
-    margin: 0;
     max-width: none;
     font-size: 15px;
     line-height: 1.5;
@@ -298,31 +321,12 @@
   }
 
   .textToggle {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
     min-height: 44px;
-    padding: 0;
-    border: 0;
-    background: transparent;
-    font: inherit;
-    font-size: 15px;
-    font-weight: 500;
     color: rgba(255, 255, 255, 0.92);
-    cursor: pointer;
-  }
-
-  .textChevron {
-    transition: transform 200ms ease;
-  }
-
-  .textWrap[data-open] .textChevron {
-    transform: rotate(180deg);
   }
 
   .textToggle:focus-visible {
-    outline: 2px solid #fff;
-    outline-offset: 2px;
+    outline-color: #fff;
   }
 
   .actions {
@@ -334,6 +338,8 @@
 
   /* Beide Schaltflächen (Hero-Button und feste "Anrufen"-Schaltfläche) mobil gleich: 48 px hoch, gleiche Rundung und Schrift */
   .actions .primary {
+    position: relative;
+    top: 4px; /* Schaltfläche etwas tiefer */
     min-height: 48px;
     padding: 0 22px;
     font-size: 17px;
