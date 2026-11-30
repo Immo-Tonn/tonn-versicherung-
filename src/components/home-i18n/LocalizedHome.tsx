@@ -24,6 +24,7 @@ import heroStyles from "@/components/home/Hero/Hero.module.css";
 import "@/components/home/Hero/hero-mobile-header.css";
 import HeroHeaderTone from "@/components/home/Hero/HeroHeaderTone";
 import HeroPhoto from "@/components/home/Hero/HeroPhoto";
+import HeroText from "@/components/home/Hero/HeroText";
 import insStyles from "@/components/home/InsuranceSection/InsuranceSection.module.css";
 import locStyles from "@/components/home/LocationSection/LocationSection.module.css";
 import procStyles from "@/components/home/ProcessSection/ProcessSection.module.css";
@@ -81,7 +82,9 @@ export default async function LocalizedHome({ locale }: { locale: L }) {
               <span key={line}>{line}</span>
             ))}
           </p>
-          <p className={heroStyles.text}>{t.hero.text}</p>
+          <HeroText more={locale === "ru" ? "Читать далее" : "Read more"} less={locale === "ru" ? "Свернуть" : "Show less"}>
+            {t.hero.text}
+          </HeroText>
           <div className={heroStyles.actions}>
             <Button href={lk(hero.primaryCta.href).href} size="lg" className={`${heroStyles.primary} ${shine.host}`}>
               {t.hero.primaryCta}

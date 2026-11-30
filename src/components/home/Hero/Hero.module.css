@@ -126,6 +126,15 @@
   color: var(--white);
 }
 
+.textWrap,
+.textClip {
+  display: block;
+}
+
+.textToggle {
+  display: none;
+}
+
 .callSlot {
   display: none;
 }
@@ -172,6 +181,13 @@
 }
 
 @media (max-width: 767px) {
+  @media (prefers-reduced-motion: reduce) {
+    .textClip,
+    .textChevron {
+      transition: none;
+    }
+  }
+
   /* Mobil (nur <= 767px; Tablet ab 768px und Desktop bleiben unverändert): Foto als Hintergrund des ersten Bildschirms in voller Breite.
      Foto (Hochformat 2:3) sitzt am unteren Rand in natürlichen Proportionen (nicht gestreckt); darüber setzt sich der Himmel in der
      Farbe des Foto-Oberrands fort, so bleibt oben Platz für den Text. Ein Verlauf (dunkelblau -> transparent) liegt nur über dem oberen Teil.
@@ -254,14 +270,59 @@
     color: rgba(255, 255, 255, 0.82);
   }
 
-  /* Der Text endet über dem Foto-Motiv: unter dem Text bleibt so viel Platz, wie das Foto (Kirchturm + Häuser) braucht */
+  /* Mobil ist der Text eingeklappt (bleibt vollständig im HTML, kein display: none) und lässt sich mit "Mehr lesen" aufklappen;
+     so bleibt das Foto-Motiv (Kirchturm + Häuser) im ersten Bildschirm frei. */
+  .textWrap {
+    margin-top: 12px;
+  }
+
+  .textClip {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 240ms ease;
+  }
+
+  .textWrap[data-open] .textClip {
+    grid-template-rows: 1fr;
+  }
+
   .text {
-    margin: 16px 0 max(0px, calc(100vw * 1.03 - var(--hero-actions-h)));
+    min-height: 0;
+    overflow: hidden;
+    margin: 0;
     max-width: none;
     font-size: 15px;
     line-height: 1.5;
     color: #fff;
     text-shadow: 0 1px 8px rgba(6, 38, 63, 0.55);
+  }
+
+  .textToggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.92);
+    cursor: pointer;
+  }
+
+  .textChevron {
+    transition: transform 200ms ease;
+  }
+
+  .textWrap[data-open] .textChevron {
+    transform: rotate(180deg);
+  }
+
+  .textToggle:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
   }
 
   .actions {
@@ -302,8 +363,11 @@
       font-size: clamp(18px, 5.4vw, 22px);
     }
 
+    .textWrap {
+      margin-top: 8px;
+    }
+
     .text {
-      margin: 10px 0 12px;
       font-size: 14px;
       line-height: 1.4;
     }
