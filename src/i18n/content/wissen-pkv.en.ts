@@ -139,6 +139,11 @@ export const risikovoranfrageEn: ArticleTranslation = {
       t: "example",
       text: "A person had back treatment some years ago and wants to take out occupational disability insurance. Through the anonymous preliminary assessment, they find out which insurers would accept them without a surcharge, with a surcharge or with a benefit exclusion, and can then submit an application to a suitable provider in a targeted way.",
     },
+    { t: "h2", text: "Does this also apply to term life insurance?" },
+    {
+      t: "p",
+      text: "Before taking out term life insurance (Risikolebensversicherung), the insurer also asks health questions. An anonymous preliminary enquiry is generally possible here too, but whether an insurer accepts one varies by provider. The same limits apply as for private health insurance and occupational disability insurance: the answer relates to the information you submit, does not replace an application and requires complete information.",
+    },
   ],
   sourceLabels: [
     "Verbraucherzentrale: occupational disability, how to protect yourself against loss of income",
