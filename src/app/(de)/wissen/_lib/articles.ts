@@ -124,6 +124,8 @@ export const articles: Article[] = [
         "Sie ersetzt keine Beratung zu Tarif und Bedingungen. Die Annahme allein sagt noch nichts darüber aus, ob der Vertrag zu Ihnen passt.",
       ] },
       { t: "example", text: "Eine Person hatte vor einigen Jahren eine Rückenbehandlung und möchte eine Berufsunfähigkeitsversicherung abschließen. Über die anonyme Voranfrage erfährt sie, welche Versicherer sie ohne Zuschlag, mit Zuschlag oder mit Leistungsausschluss annehmen würden, und kann dann gezielt einen Antrag bei einem passenden Anbieter stellen." },
+      { t: "h2", text: "Gilt das auch für die Risikolebensversicherung?" },
+      { t: "p", text: "Auch vor dem Abschluss einer Risikolebensversicherung stellt der Versicherer Gesundheitsfragen. Eine anonyme Voranfrage ist hier grundsätzlich ebenfalls möglich, ob ein Versicherer sie annimmt, ist aber je nach Anbieter unterschiedlich. Es gelten dieselben Grenzen wie bei der privaten Krankenversicherung und der Berufsunfähigkeitsversicherung: Die Antwort bezieht sich auf Ihre eingereichten Angaben, ersetzt keinen Antrag und setzt vollständige Angaben voraus." },
     ],
     sources: [
       { label: "Verbraucherzentrale: Berufsunfähigkeit, wie Sie sich gegen Verlust des Einkommens absichern", url: "https://www.verbraucherzentrale.de/wissen/geld-versicherungen/weitere-versicherungen/berufsunfaehigkeit-wie-sie-sich-gegen-verlust-des-einkommens-absichern-13931" },
