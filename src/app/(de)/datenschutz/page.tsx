@@ -45,7 +45,7 @@ export default function Page() {
         <strong>Technisch erforderliche Zugriffe.</strong> Dazu gehören zum Beispiel die Speicherung Ihrer Cookie-Auswahl und Funktionen für Sicherheit und Stabilität der Website. Sie benötigen keine Einwilligung. Die damit verbundene Datenverarbeitung beruht auf Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einem sicheren und funktionsfähigen Webangebot).
       </p>
       <p>
-        <strong>Zugriffe nur mit Ihrer Einwilligung.</strong> Die folgenden Dienste setzen wir nur ein, wenn Sie vorher über das Einwilligungsbanner zugestimmt haben (§ 25 Abs. 1 TDDDG, Art. 6 Abs. 1 lit. a DSGVO): Google Analytics zur Reichweitenmessung (Abschnitt 7), Google Tag Manager mit Google Ads und Google Analytics 4 (Abschnitt 7a) und Google Maps zur Anzeige der Karte (Abschnitt 8).
+        <strong>Zugriffe nur mit Ihrer Einwilligung.</strong> Die folgenden Dienste setzen wir nur ein, wenn Sie vorher über das Einwilligungsbanner zugestimmt haben (§ 25 Abs. 1 TDDDG, Art. 6 Abs. 1 lit. a DSGVO): Google Analytics zur Reichweitenmessung (Abschnitt 7), Cookies und Werbe-Kennungen des Google Tag Managers mit Google Ads (Abschnitt 7a) und Google Maps zur Anzeige der Karte (Abschnitt 8). Zur technischen Erkennung des Google Tag Managers vor Ihrer Entscheidung siehe Abschnitt 7a.
       </p>
       <p>Bis zu Ihrer Zustimmung, nach einer Ablehnung und nach einem Widerruf werden diese Dienste nicht geladen und es werden keine Daten an Google übermittelt.</p>
       <p>
@@ -149,7 +149,7 @@ export default function Page() {
         <strong>Cookies und Speicherdauer.</strong> Je nach Dienst werden nach Ihrer Einwilligung unter anderem folgende Cookies gesetzt: „_ga“ und „_ga_&lt;Container-ID&gt;“ (Google Analytics; Speicherdauer 400 Tage, siehe Abschnitt 7) sowie „_gcl_au“ (Google Ads, Conversion-Messung; Speicherdauer 90 Tage).
       </p>
       <p>
-        <strong>Rechtsgrundlage und Ihre Wahl.</strong> Rechtsgrundlage ist Ihre Einwilligung über das Einwilligungsbanner (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG). Der Tag Manager und die darüber ausgeführten Dienste werden erst nach Ihrer Einwilligung geladen. Ohne Ihre Zustimmung, nach einer Ablehnung und nach einem Widerruf werden sie nicht geladen, und es werden keine Daten an Google übermittelt.
+        <strong>Rechtsgrundlage und Ihre Wahl.</strong> Rechtsgrundlage ist Ihre Einwilligung über das Einwilligungsbanner (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG). Der Google Tag Manager wird beim Aufruf der Website geladen, damit Google Ads die Conversion-Messung technisch erkennen kann. Dabei gilt der Google Consent Mode: Bis zu Ihrer Einwilligung, nach einer Ablehnung und nach einem Widerruf sind Speichern und Auslesen von Cookies und Werbe-Kennungen (Werbung, Nutzerdaten für Werbung, Personalisierung, Analyse) auf „verweigert“ gestellt, Werbe-Klick-Kennungen werden geschwärzt, und Remarketing-Listen werden nicht befüllt. Technisch bedingt übermittelt Ihr Browser beim Laden des Tag Managers Ihre IP-Adresse und Browserdaten an Google; Google-Tags können außerdem cookielose Signale senden, die keine Cookie-Kennungen enthalten. Rechtsgrundlage für diese technische Übermittlung ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einer zuverlässigen Conversion-Messung für unsere Werbung). Cookies (zum Beispiel „_gcl_au“), Werbe-Kennungen und Remarketing setzen wir weiterhin nur mit Ihrer Einwilligung (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG). Sie können der Verarbeitung nach Art. 21 DSGVO widersprechen (Abschnitt 11).
       </p>
       <p>
         <strong>Empfänger und Übermittlung.</strong> Empfänger ist die Google Ireland Limited. Eine Übermittlung von Daten in die USA ist möglich; Grundlage ist der Angemessenheitsbeschluss der EU-Kommission zum EU-US Data Privacy Framework, soweit der Empfänger zertifiziert ist, sonst Standardvertragsklauseln (Abschnitt 9).
@@ -174,7 +174,7 @@ export default function Page() {
         Empfänger Ihrer Daten sind je nach Anlass der technische Betreiber der Website, die Versicherer und Produktgeber, die in Abschnitt 6 genannten Dienstleister, der E-Mail-Dienst Resend (Abschnitt 5), Google (Abschnitte 7, 7a und 8), Usercentrics (Abschnitt 4) sowie, soweit gesetzlich vorgeschrieben, Behörden.
       </p>
       <p>
-        Eine Übermittlung in Länder außerhalb der EU und des EWR kommt in den USA in Betracht: bei Google nur nach Ihrer Einwilligung (Google Analytics, Google Tag Manager mit Google Ads, Google Maps) und bei Resend, wenn Sie das Kontaktformular absenden. Grundlage ist jeweils der Angemessenheitsbeschluss der EU-Kommission zum EU-US Data Privacy Framework vom 10. Juli 2023, soweit der Anbieter zertifiziert ist, sonst sind es Standardvertragsklauseln. Bei Usercentrics findet die Verarbeitung nach dessen Angabe in der EU statt; für etwaige Übermittlungen in die USA im Zusammenhang mit dem Unterauftragsverarbeiter Google Cloud nennt Usercentrics Standardvertragsklauseln (Abschnitt 4).
+        Eine Übermittlung in Länder außerhalb der EU und des EWR kommt in den USA in Betracht: bei Google nur nach Ihrer Einwilligung (Google Analytics, Cookies und Werbe-Kennungen des Google Tag Managers mit Google Ads, Google Maps), beim Laden des Google Tag Managers ohne Einwilligung auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO (Abschnitt 7a) und bei Resend, wenn Sie das Kontaktformular absenden. Grundlage ist jeweils der Angemessenheitsbeschluss der EU-Kommission zum EU-US Data Privacy Framework vom 10. Juli 2023, soweit der Anbieter zertifiziert ist, sonst sind es Standardvertragsklauseln. Bei Usercentrics findet die Verarbeitung nach dessen Angabe in der EU statt; für etwaige Übermittlungen in die USA im Zusammenhang mit dem Unterauftragsverarbeiter Google Cloud nennt Usercentrics Standardvertragsklauseln (Abschnitt 4).
       </p>
 
       <h2 id="speicherdauer">10. Speicherdauer</h2>
@@ -227,7 +227,7 @@ export default function Page() {
 
       <h2 id="stand">15. Stand und Änderungen</h2>
       <p>
-        Diese Datenschutzerklärung hat den Stand Oktober 2026. Wir passen sie an, wenn sich unsere Website, unsere Dienste oder die Rechtslage ändern. Die jeweils aktuelle Fassung finden Sie auf dieser Seite.
+        Diese Datenschutzerklärung hat den Stand Dezember 2026. Wir passen sie an, wenn sich unsere Website, unsere Dienste oder die Rechtslage ändern. Die jeweils aktuelle Fassung finden Sie auf dieser Seite.
       </p>
     </LegalDocument>
   );
