@@ -9,7 +9,7 @@ import Icon from "@/components/ui/Icon/Icon";
 import HeroEyebrow from "./HeroEyebrow";
 import TrustBar from "../TrustBar/TrustBar";
 import HeroHeaderTone from "./HeroHeaderTone";
-import HeroPhoto from "./HeroPhoto";
+import HeroCarousel from "./HeroCarousel";
 import HeroText from "./HeroText";
 import "./hero-mobile-header.css";
 import styles from "./Hero.module.css";
@@ -17,7 +17,7 @@ import styles from "./Hero.module.css";
 export default function Hero() {
   return (
     <section className={styles.hero} aria-labelledby="hero-title" data-home-hero>
-      <HeroPhoto src={hero.image} mobileSrc={hero.imageMobile} alt={hero.imageAlt} />
+      <HeroCarousel locale="de" />
       <div className={styles.veil} aria-hidden="true" />
 
       <Container className={styles.content}>
