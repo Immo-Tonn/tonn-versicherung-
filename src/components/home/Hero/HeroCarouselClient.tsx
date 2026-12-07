@@ -167,9 +167,22 @@ export default function HeroCarouselClient({ slides, labels }: { slides: Carouse
   // Nächstes Foto vorbereiten (erst wenn das aktuelle fertig geladen ist)
   useEffect(() => {
     if (!mounted || !ready.includes(active)) return;
-    const t = window.setTimeout(() => arm(nextOf(active, 1)), 400);
-    return () => window.clearTimeout(t);
-  }, [mounted, ready, active, arm, nextOf]);
+    // Spar-Modus oder sehr langsame Verbindung: keine weiteren Fotos nachladen (Foto 1 bleibt stehen)
+    const conn = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
+    if (conn?.saveData || /^(slow-)?2g$/.test(conn?.effectiveType ?? "")) return;
+    // Das zweite Foto wird erst nach dem Laden der Seite plus 2,5 s angefordert, damit es die übrigen Bilder der Startseite (Berater, Karten) nicht ausbremst.
+    const delay = armed.length <= 1 ? 2500 : 400;
+    let t = 0;
+    const go = () => {
+      t = window.setTimeout(() => arm(nextOf(active, 1)), delay);
+    };
+    if (document.readyState === "complete") go();
+    else window.addEventListener("load", go, { once: true });
+    return () => {
+      window.removeEventListener("load", go);
+      window.clearTimeout(t);
+    };
+  }, [mounted, ready, active, armed.length, arm, nextOf]);
 
   // Ausstehenden Wechsel ausführen, sobald das Foto geladen ist; bei Ladefehler abbrechen
   useEffect(() => {

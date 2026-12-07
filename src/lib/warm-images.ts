@@ -11,7 +11,10 @@
  * und srcset tatsächlich anfordern (PROFILES, Handy zuerst). Ohne das zahlt der erste Besucher nach jedem Deploy die Kodierzeit
  * (gemessen auf dem Server: 0,4 bis 2,2 s je Bild und Breite) bei jedem Foto, das er beim Scrollen erreicht.
  */
+import { heroSlides } from "@/data/hero-slides";
+
 const ACCEPT = "image/avif,image/webp,image/apng,image/svg+xml,image/*,*/*;q=0.8"; // wie Chrome/Firefox
+const DEVICE_WIDTHS = [640, 750, 828, 1080, 1200, 1920, 2048, 3840]; // deviceSizes von next/image (Standard)
 const MAX_WIDTH = 2048; // 3840 w gibt es nur für 4K-Geräte; dort bleibt es bei Erstanfrage-Kodierung
 const WIDTH_ORDER = [1920, 1200, 828, 1080, 750, 640, 2048]; // häufigste Gerätebreiten zuerst (Desktop, iPhone/Android mit hoher Pixeldichte)
 const IMAGE_TIMEOUT_MS = 120_000; // großzügig: Ein Abbruch während der AVIF-Kodierung kann in Next 16.3.8 den Bild-Schlüssel dauerhaft blockieren
@@ -142,6 +145,15 @@ export async function warmAboveTheFoldImages(): Promise<void> {
       if (!html) continue;
       for (const url of priorityImageUrls(html)) add(url, -1); // wie bisher: Hero-Bilder mit fetchpriority="high" in allen srcset-Breiten
       for (const { url, rank } of profileImageUrls(html)) add(url, rank);
+    }
+    // Foto-Karussell der Startseite: Foto 2 bis 6 stehen nicht im HTML (der Client lädt sie nach), müssen aber ebenfalls vorgewärmt sein,
+    // sonst kodiert der Server sie beim ersten Besucher (1 bis 5 s je Bild und Breite) und bremst dabei die übrigen Bilder aus.
+    for (const s of heroSlides.slice(1)) {
+      PROFILES.forEach(([vw, dpr], i) => {
+        const src = vw <= 767 ? s.mobile : s.desktop;
+        const w = pickWidth(DEVICE_WIDTHS.map((x) => ({ url: String(x), w: x })), vw * dpr)?.w;
+        if (w && w <= MAX_WIDTH) add(`/_next/image?url=${encodeURIComponent(src)}&w=${w}&q=75`, 50 + i);
+      });
     }
     const urls = [...queue.entries()].sort((a, b) => a[1] - b[1]).map(([url]) => url);
     const seen = new Set<string>();
