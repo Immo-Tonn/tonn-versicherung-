@@ -2,6 +2,7 @@ import Link from "next/link";
 import CookieSettingsButton from "@/components/consent/CookieSettingsButton";
 import Container from "@/components/ui/Container/Container";
 import Icon from "@/components/ui/Icon/Icon";
+import { immoTonn } from "@/data/immo";
 import { siteConfig } from "@/data/site";
 import styles from "./Footer.module.css";
 
@@ -15,13 +16,15 @@ type Props = {
   legal: FooterLinkItem[];
   /** Kennzeichnung für nur deutsche Ziele (EN/RU), sonst leer */
   tag?: React.ReactNode;
+  /** Beschriftung und Hinweis „neuer Tab“ der Zeile zu Immo Tonn (Standard: Deutsch) */
+  immo?: { label: string; newTab: string };
 };
 
 /**
  * Gemeinsame, rein CSS-gesteuerte Footer-Struktur für DE/EN/RU (Desktop, Tablet, Mobil):
  * drei Spalten (rechtliche Links + Symbole · Geschäftszeiten · Kontakt), darunter Linie und Copyright.
  */
-export default function FooterLayout({ contactTitle, hours, social, legalLabel, legal, tag }: Props) {
+export default function FooterLayout({ contactTitle, hours, social, legalLabel, legal, tag, immo = { label: immoTonn.footerLabel, newTab: immoTonn.newTab } }: Props) {
   const { contact, profiles } = siteConfig;
   const link = (l: FooterLinkItem) =>
     l.cookie || l.href === "#cookie-einstellungen" ? (
@@ -44,6 +47,13 @@ export default function FooterLayout({ contactTitle, hours, social, legalLabel, 
           <div className={styles.colLegal}>
             <nav aria-label={legalLabel}>
               <ul className={styles.legal}>
+                {/* Immo Tonn: immer in der ersten Zeile, im gleichen Stil wie die rechtlichen Links */}
+                <li>
+                  <a href={immoTonn.url} target="_blank" rel="noopener">
+                    {immo.label}
+                    <span className={styles.srOnly}>{immo.newTab}</span>
+                  </a>
+                </li>
                 {legal.map((l) => (
                   <li key={l.href}>{link(l)}</li>
                 ))}

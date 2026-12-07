@@ -24,6 +24,7 @@ export default function LocalizedFooter({ locale }: { locale: Exclude<Locale, "d
       legalLabel={f.legalTitle}
       legal={[item(f.imprint, "/impressum"), item(f.erstinformation, "/erstinformation"), item(f.privacy, "/datenschutz"), { label: f.cookieSettings, href: "#cookie-einstellungen", cookie: true }]}
       tag={tag}
+      immo={locale === "ru" ? { label: "Недвижимость: Immo Tonn", newTab: " (откроется в новой вкладке)" } : { label: "Real estate: Immo Tonn", newTab: " (opens in a new tab)" }}
     />
   );
 }

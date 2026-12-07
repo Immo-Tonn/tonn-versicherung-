@@ -1,6 +1,7 @@
 import AboutSection from "@/components/home/AboutSection/AboutSection";
 import FinalCTA from "@/components/home/FinalCTA/FinalCTA";
 import Hero from "@/components/home/Hero/Hero";
+import ImmoSection from "@/components/home/ImmoSection/ImmoSection";
 import InsuranceSection from "@/components/home/InsuranceSection/InsuranceSection";
 import LocationSection from "@/components/home/LocationSection/LocationSection";
 import ProcessSection from "@/components/home/ProcessSection/ProcessSection";
@@ -27,6 +28,7 @@ export default function HomePage() {
       <ReviewsSection />
       <LocationSection />
       <FinalCTA />
+      <ImmoSection />
     </>
   );
 }
