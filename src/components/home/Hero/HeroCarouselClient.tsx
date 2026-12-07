@@ -139,26 +139,40 @@ export default function HeroCarouselClient({ slides, labels }: { slides: Carouse
       if (t.closest("a,button,input,textarea,select,label,summary")) return;
       start = { x: e.clientX, y: e.clientY };
     };
+    // Der Wechsel wird schon während der Geste ausgelöst (nicht erst beim Loslassen): reagiert sofort und geht auch dann nicht verloren,
+    // wenn der Browser die Geste danach abbricht (pointercancel).
+    const swipe = (dx: number) => {
+      const { request: req, nextOf: nxt, active: cur } = latest.current;
+      window.getSelection()?.removeAllRanges(); // beim Ziehen über Text keine Markierung zurücklassen
+      req(nxt(cur, dx < 0 ? 1 : -1));
+    };
+    const move = (e: PointerEvent) => {
+      if (!start) return;
+      const dx = e.clientX - start.x;
+      const dy = e.clientY - start.y;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+        start = null;
+        swipe(dx);
+      }
+    };
     const up = (e: PointerEvent) => {
       const s0 = start;
       start = null;
       if (!s0) return;
       const dx = e.clientX - s0.x;
       const dy = e.clientY - s0.y;
-      if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.6) {
-        const { request: req, nextOf: nxt, active: cur } = latest.current;
-        window.getSelection()?.removeAllRanges(); // beim Ziehen über Text keine Markierung zurücklassen
-        req(nxt(cur, dx < 0 ? 1 : -1));
-      }
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.3) swipe(dx);
     };
     const cancel = () => {
       start = null;
     };
     hero.addEventListener("pointerdown", down);
+    hero.addEventListener("pointermove", move);
     hero.addEventListener("pointerup", up);
     hero.addEventListener("pointercancel", cancel);
     return () => {
       hero.removeEventListener("pointerdown", down);
+      hero.removeEventListener("pointermove", move);
       hero.removeEventListener("pointerup", up);
       hero.removeEventListener("pointercancel", cancel);
     };
