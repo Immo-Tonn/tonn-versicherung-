@@ -99,6 +99,11 @@ export default function SubPage({ content, description }: Props) {
             {content.title}
           </h1>
 
+          <p className={styles.byline}>
+            Andreas Tonn, Versicherungsvertreter (Mehrfachagent) nach § 34d GewO
+            {content.updated && <> · Stand: {content.updated}</>}
+          </p>
+
           <div className={styles.answer}>
             <p className={styles.answerLabel}>Kurz beantwortet</p>
             <p>{content.answer}</p>
@@ -125,7 +130,7 @@ export default function SubPage({ content, description }: Props) {
 
           <div className={styles.cta}>
             <h2 className={styles.h2}>Wie passt die private Krankenversicherung zu Ihrer Situation?</h2>
-            <p>Wir besprechen Ihre Situation persönlich und vergleichen gemeinsam passende Tarife unserer Versicherungspartner.</p>
+            <p>Wir besprechen Ihre Situation persönlich und vergleichen gemeinsam passende Tarife. Verglichen werden die Tarife der Versicherer, mit denen wir zusammenarbeiten.</p>
             <Button href="/kontakt" size="lg">
               Erstgespräch vereinbaren
             </Button>
