@@ -80,6 +80,7 @@ export const selbststaendige: SubPageContent = {
         "Selbstständigkeit und Absicherung: Prüfen Sie neben der Krankenversicherung auch Absicherung bei Berufsunfähigkeit und Altersvorsorge.",
       ],
     },
+    { t: "link", text: "Tarifwechsel in der PKV: Möglichkeiten im bestehenden Vertrag", href: "/private-krankenversicherung/tarifwechsel" },
     { t: "link", text: "PKV oder GKV: Unterschiede und Entscheidungskriterien", href: "/wissen/pkv-oder-gkv" },
     { t: "link", text: "PKV für Angestellte: Wechsel, Grenze und Zuschuss", href: "/private-krankenversicherung/angestellte" },
     { t: "link", text: "PKV für Beamte: Beihilfe, Restkostenversicherung und Familie", href: "/private-krankenversicherung/beamte" },

@@ -37,6 +37,7 @@ export function GET() {
 
 - [Startseite](${u}/)
 - [Private Krankenversicherung](${u}/private-krankenversicherung)
+- [PKV Tarifwechsel: Möglichkeiten im bestehenden Vertrag](${u}/private-krankenversicherung/tarifwechsel)
 - [Berufsunfähigkeitsversicherung](${u}/berufsunfaehigkeitsversicherung)
 - [Kapitalanlage](${u}/kapitalanlage)
 - [Weitere Versicherungen](${u}/versicherungen)

@@ -86,6 +86,7 @@ export const angestellte: SubPageContent = {
       ],
     },
     { t: "link", text: "Anonyme Risikovoranfrage: Ablauf, Nutzen und Grenzen", href: "/wissen/anonyme-risikovoranfrage" },
+    { t: "link", text: "Tarifwechsel in der PKV: Möglichkeiten im bestehenden Vertrag", href: "/private-krankenversicherung/tarifwechsel" },
     { t: "link", text: "PKV für Selbstständige und Freiberufler: Tarife, Selbstbehalt und Krankentagegeld", href: "/private-krankenversicherung/selbststaendige" },
     { t: "link", text: "PKV für Beamte: Beihilfe, Restkostenversicherung und Familie", href: "/private-krankenversicherung/beamte" },
     {

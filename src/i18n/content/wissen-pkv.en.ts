@@ -213,6 +213,7 @@ export const tarifwechselEn: ArticleTranslation = {
       t: "p",
       text: "Which options exist in your contract can only be judged on the basis of your terms and tariffs. This overview does not replace legal or professional advice.",
     },
+    { t: "link", text: "To the Tarifwechsel (tariff change) page", href: "/private-krankenversicherung/tarifwechsel" },
   ],
   sourceLabels: [
     "Gesetze im Internet: § 204 VVG, change of tariff",

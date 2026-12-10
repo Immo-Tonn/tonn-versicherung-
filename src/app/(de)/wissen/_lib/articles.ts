@@ -171,6 +171,7 @@ export const articles: Article[] = [
       ] },
       { t: "example", text: "Eine Person zahlt in ihrem bisherigen Tarif einen hohen Beitrag und prüft einen Tarif mit höherem Selbstbehalt desselben Versicherers. Weil die Leistungen nicht umfassender sind, kann der Wechsel ohne Gesundheitsprüfung möglich sein. Ob er sinnvoll ist, hängt davon ab, ob sie den höheren Selbstbehalt im Ernstfall tragen könnte." },
       { t: "p", text: "Welche Möglichkeiten in Ihrem Vertrag bestehen, lässt sich nur anhand Ihrer Bedingungen und Tarife beurteilen. Diese Übersicht ersetzt keine rechtliche oder fachliche Beratung." },
+      { t: "link", text: "Zur Seite Tarifwechsel", href: "/private-krankenversicherung/tarifwechsel" },
     ],
     sources: [
       VVG(204, "Gesetze im Internet: § 204 VVG, Tarifwechsel"),

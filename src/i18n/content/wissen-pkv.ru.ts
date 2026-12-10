@@ -213,6 +213,7 @@ export const tarifwechselRu: ArticleTranslation = {
       t: "p",
       text: "Какие возможности есть по вашему договору, можно оценить только по вашим условиям и тарифам. Этот обзор не заменяет юридической или профессиональной консультации.",
     },
+    { t: "link", text: "К странице о смене тарифа (Tarifwechsel)", href: "/private-krankenversicherung/tarifwechsel" },
   ],
   sourceLabels: [
     "Gesetze im Internet: § 204 VVG, смена тарифа",

@@ -43,6 +43,8 @@ export const routes: RouteEntry[] = [
   { path: "/private-krankenversicherung/angestellte", status: { ...de, en: "live", ru: "live" } },
   { path: "/private-krankenversicherung/selbststaendige", status: { ...de, en: "live", ru: "live" } },
   { path: "/private-krankenversicherung/beamte", status: { ...de, en: "live", ru: "live" } },
+  // Tarifwechsel-Zielseite: vorerst nur Deutsch (EN/RU nicht übersetzt)
+  { path: "/private-krankenversicherung/tarifwechsel", status: { ...de } },
   { path: "/berufsunfaehigkeitsversicherung", status: { ...de, en: "live", ru: "live" } },
   { path: "/kapitalanlage", status: { ...de, en: "live", ru: "live" } },
   { path: "/versicherungen", status: { ...de, en: "live", ru: "live" } },

@@ -139,7 +139,7 @@ export default function LocalizedPkvPage({ locale }: { locale: L }) {
             ))}
           </ul>
         </Container>
-        <Link href={lk(targets.existing.href).href} className={styles.existing}>
+        <Link href={lk("/wissen/tarifwechsel-pkv").href} className={styles.existing}>
           <ExistingSweep />
           <Container>
             <span className={styles.existingInner}>

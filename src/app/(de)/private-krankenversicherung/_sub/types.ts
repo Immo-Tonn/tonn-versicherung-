@@ -30,4 +30,5 @@ export const MID_CTA_AFTER_SECTIONS: Record<string, number> = {
   angestellte: 3,
   selbststaendige: 3,
   beamte: 4,
+  tarifwechsel: 3,
 };
