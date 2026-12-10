@@ -11,6 +11,8 @@ export type SubSource = { label: string; url: string };
 export type SubPageContent = {
   /** Pfad der Seite, z. B. "/private-krankenversicherung/angestellte" */
   path: string;
+  /** Stand der Inhalte, z. B. "Dezember 2026" (optional, wird neben dem Autor angezeigt) */
+  updated?: string;
   /** Letzter Eintrag der Brotkrumen (aktuelle Seite) */
   crumb: string;
   /** H1 */
