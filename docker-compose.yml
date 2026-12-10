@@ -43,6 +43,11 @@ services:
     tmpfs:
       - /tmp:size=64m,mode=1777
 
+    # Terminbuchung: SQLite-Datei /data/termin.sqlite. Benanntes Volume, überlebt Deploys und Rollbacks.
+    # Sicherung: docker run --rm -v tonn-versicherung_termin-data:/data -v "$PWD":/backup alpine cp -a /data /backup/termin-data
+    volumes:
+      - termin-data:/data
+
     healthcheck:
       test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:3000/robots.txt"]
       interval: 30s
@@ -55,3 +60,6 @@ services:
       options:
         max-size: "10m"
         max-file: "3"
+
+volumes:
+  termin-data:

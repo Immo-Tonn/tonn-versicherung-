@@ -23,6 +23,7 @@ export function buildMainNav(t: Dictionary, locale: Exclude<Locale, "de">): (Loc
     },
     item(t.nav.about, "/ueber-uns"),
     item(t.nav.knowledge, "/wissen"),
+    item(t.nav.appointment, "/termin"),
     item(t.nav.contact, "/kontakt"),
   ];
 }

@@ -20,3 +20,5 @@ Dockerfile
 *.md
 .vercel
 npm-debug.log*
+
+.data

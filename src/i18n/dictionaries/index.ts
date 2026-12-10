@@ -14,6 +14,7 @@ const de: Dictionary = {
     insurances: "Weitere Versicherungen",
     about: "Über uns",
     knowledge: "Ratgeber",
+    appointment: "Termin",
     contact: "Kontakt",
   },
   common: {

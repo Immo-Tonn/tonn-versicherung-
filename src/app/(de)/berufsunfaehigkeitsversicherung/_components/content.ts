@@ -6,7 +6,7 @@ export const hero = {
   title: "Was, wenn Ihr Einkommen plötzlich wegfällt",
   text: "Eine Berufsunfähigkeitsversicherung schützt Ihr Einkommen, wenn Sie Ihren Beruf aus gesundheitlichen Gründen nicht mehr ausüben können.",
   primary: { label: "Erstgespräch vereinbaren", href: "/kontakt" },
-  secondary: { label: "BU prüfen lassen", href: "/kontakt" },
+  secondary: { label: "Online-Termin vereinbaren", href: "/termin" },
   image: "/images/pkv/bu-hero-office.webp",
   imageAlt: "Helles Büro mit Schreibtisch, Laptop und Blick über die Stadt",
 };

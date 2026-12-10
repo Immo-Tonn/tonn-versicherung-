@@ -51,8 +51,8 @@ export default function Hero() {
             </span>
             <span className={styles.secondaryLabel}>{hero.secondaryCta.label}</span>
           </Link>
-          <Link href={hero.primaryCta.href} className={styles.mobileCta}>
-            Online-Termin vereinbaren
+          <Link href={hero.terminCta.href} className={styles.mobileCta}>
+            {hero.terminCta.label}
             <Icon name="arrow" size={18} />
           </Link>
           {/* Nur Telefon: freier Platz unter dem Hero-Button für die feste Schaltfläche "Anrufen" (CallFab); hält die Hero-Höhe unverändert */}

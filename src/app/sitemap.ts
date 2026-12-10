@@ -17,6 +17,7 @@ const routes = [
   "/ueber-uns",
   "/wissen",
   "/kontakt",
+  "/termin",
   "/impressum",
   "/datenschutz",
   "/erstinformation",

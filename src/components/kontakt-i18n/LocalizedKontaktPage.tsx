@@ -6,6 +6,7 @@ import Photo from "@/components/ui/Photo/Photo";
 import SectionLabel from "@/components/ui/SectionLabel/SectionLabel";
 import { siteConfig } from "@/data/site";
 import type { Locale } from "@/i18n/config";
+import { localizedHref } from "@/i18n/links";
 import { kontaktContent } from "@/i18n/content";
 import { getDictionary } from "@/i18n/dictionaries";
 import LocalizedContactForm from "./LocalizedContactForm";
@@ -90,7 +91,7 @@ export default function LocalizedKontaktPage({ locale }: { locale: L }) {
               <h2>{t.cards.appointment}</h2>
               <p>{t.cards.appointmentText}</p>
               <div className={styles.cardAction}>
-                <a href="#formular" className={styles.cardLink}>
+                <a href={localizedHref("/termin", locale).href} className={styles.cardLink}>
                   {t.cards.appointmentAction}
                   <Icon name="arrow" size={16} strokeWidth={1.6} />
                 </a>

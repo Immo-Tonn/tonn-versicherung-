@@ -42,6 +42,7 @@ export function GET() {
 - [Weitere Versicherungen](${u}/versicherungen)
 - [Über uns, Status, Partner-Versicherer](${u}/ueber-uns)
 - [Ratgeber](${u}/wissen)
+- [Online-Termin vereinbaren (Erstgespräch oder Beratungsgespräch per Telefon, Video oder vor Ort)](${u}/termin)
 - [Kontakt](${u}/kontakt)
 - [Impressum](${u}/impressum)
 - [Erstinformation](${u}/erstinformation)

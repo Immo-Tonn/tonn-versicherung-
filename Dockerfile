@@ -91,6 +91,11 @@ COPY --from=builder --chown=nextjs:nodejs /app/public ./public
 # Schreibbare Cache-Verzeichnisse (ISR, Bildoptimierung) für den unprivilegierten Nutzer
 RUN mkdir -p /app/.next/cache && chown -R nextjs:nodejs /app/.next
 
+# Datenverzeichnis für die Terminbuchung (SQLite). Gehört dem Nutzer nextjs; als Volume eingehängt (docker-compose.yml),
+# sonst gingen die Termine bei jedem Deploy verloren. Docker übernimmt beim ersten Anlegen eines benannten Volumes diese Rechte.
+RUN mkdir -p /data && chown nextjs:nodejs /data
+VOLUME ["/data"]
+
 USER nextjs
 EXPOSE 3000
 

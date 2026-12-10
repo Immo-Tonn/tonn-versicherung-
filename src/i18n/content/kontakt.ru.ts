@@ -15,9 +15,9 @@ export const kontaktRu: KontaktContent = {
     office: "Бюро",
     email: "Электронная почта",
     emailAction: "Написать письмо",
-    appointment: "Согласовать время",
-    appointmentText: "Мы согласуем с вами удобное время для разговора.",
-    appointmentAction: "Согласовать время",
+    appointment: "Записаться онлайн",
+    appointmentText: "Выберите удобное время онлайн. Андреас Тонн подтверждает его лично.",
+    appointmentAction: "Записаться онлайн",
   },
   formIntro: { title: "Место для ваших вопросов", lead: "Выберите тему и оставьте свои контактные данные." },
   form: {

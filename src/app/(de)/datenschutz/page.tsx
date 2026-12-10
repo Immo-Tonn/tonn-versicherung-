@@ -85,6 +85,23 @@ export default function Page() {
       </p>
       <p>Wir löschen Kontaktanfragen, sobald sie erledigt sind und keine gesetzliche Aufbewahrungspflicht entgegensteht (siehe Abschnitt 10).</p>
 
+      <h2 id="termin">5a. Online-Terminbuchung</h2>
+      <p>
+        <strong>Welche Daten wir verarbeiten.</strong> Wenn Sie über die Seite „Online-Termin“ einen Termin anfragen, verarbeiten wir Ihren Namen, Ihre Telefonnummer, Ihre E-Mail-Adresse, den gewünschten Termin (Datum und Uhrzeit), die Art des Gesprächs (Kurzgespräch oder Beratungsgespräch), Ihre optionale Mitteilung sowie die Zeitpunkte der Anfrage und unserer Entscheidung. Bitte machen Sie in der Mitteilung keine Angaben zu Ihrer Gesundheit. Gesundheitsdaten besprechen wir erst im persönlichen Gespräch (Abschnitt 6).
+      </p>
+      <p>
+        <strong>Zweck und Rechtsgrundlage.</strong> Wir verwenden die Angaben nur, um Ihren Termin zu planen, zu bestätigen oder abzulehnen, Ihnen Terminbestätigung, Kalenderdatei und eine Erinnerung per E-Mail zu senden und das Gespräch vorzubereiten. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (vorvertragliche Maßnahmen auf Ihre Anfrage), im Übrigen Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einer geordneten Terminvergabe).
+      </p>
+      <p>
+        <strong>Speicherung und Löschung.</strong> Anders als beim Kontaktformular speichern wir Terminanfragen in einer Datenbank auf unserem Server (Abschnitt 3), damit belegte Zeiten nicht doppelt vergeben werden. Die Datenbank liegt nicht öffentlich im Netz. Der Termin wird nach Ablauf von zwölf Monaten seit der Anfrage automatisch gelöscht, sofern Sie nicht Kunde werden und gesetzliche Aufbewahrungspflichten gelten (Abschnitt 10). Eine unbestätigte Anfrage verfällt nach 72 Stunden; der Zeitraum ist dann wieder buchbar. Sie können jederzeit die vorzeitige Löschung verlangen.
+      </p>
+      <p>
+        <strong>Empfänger.</strong> Die Anfrage wird per E-Mail über den Dienst Resend (Abschnitt 5) an uns übermittelt; Ihre Bestätigung, die Kalenderdatei und die Erinnerung gehen auf demselben Weg an Sie. Die Links in unserer E-Mail zum Bestätigen, Ablehnen oder Verschieben sind nur für uns bestimmt und signiert. Die Seiten und die Datenbank betreibt unser Hoster (Abschnitt 3). Wünschen Sie ein Videogespräch, erhalten Sie den Zugang von uns per E-Mail. Für den jeweils genutzten Videodienst gelten dessen Datenschutzhinweise.
+      </p>
+      <p>
+        <strong>Technischer Schutz und Statistik.</strong> Zum Schutz vor automatisierten Anfragen gibt es ein verstecktes Feld und eine Begrenzung der Anfragen je IP-Adresse (nur im Arbeitsspeicher, ohne Speicherung auf der Festplatte). Das Formular setzt keine Cookies. Nur wenn Sie in die Webanalyse eingewilligt haben (Abschnitt 7), senden wir an Google Analytics das Ereignis „termin_angefragt“, ohne Name, E-Mail-Adresse, Telefonnummer und ohne Terminangaben.
+      </p>
+
       <h2 id="beratung">6. Beratung und Vermittlung, auch von Gesundheitsdaten</h2>
       <p>
         Wenn Sie sich von uns beraten lassen oder uns beauftragen, verarbeiten wir über die Website hinaus weitere Daten: Stammdaten, Kontaktdaten, Beruf, Einkommens- und Vermögensverhältnisse, bestehende Verträge sowie Ihre Wünsche und Bedürfnisse. Bei Kranken-, Berufsunfähigkeits- oder Unfallversicherungen gehören dazu auch Gesundheitsdaten.
@@ -171,7 +188,7 @@ export default function Page() {
 
       <h2 id="empfaenger">9. Empfänger und Übermittlung in Drittländer</h2>
       <p>
-        Empfänger Ihrer Daten sind je nach Anlass der technische Betreiber der Website, die Versicherer und Produktgeber, die in Abschnitt 6 genannten Dienstleister, der E-Mail-Dienst Resend (Abschnitt 5), Google (Abschnitte 7, 7a und 8), Usercentrics (Abschnitt 4) sowie, soweit gesetzlich vorgeschrieben, Behörden.
+        Empfänger Ihrer Daten sind je nach Anlass der technische Betreiber der Website, die Versicherer und Produktgeber, die in Abschnitt 6 genannten Dienstleister, der E-Mail-Dienst Resend (Abschnitte 5 und 5a), Google (Abschnitte 7, 7a und 8), Usercentrics (Abschnitt 4) sowie, soweit gesetzlich vorgeschrieben, Behörden.
       </p>
       <p>
         Eine Übermittlung in Länder außerhalb der EU und des EWR kommt in den USA in Betracht: bei Google nur nach Ihrer Einwilligung (Google Analytics, Cookies und Werbe-Kennungen des Google Tag Managers mit Google Ads, Google Maps), beim Laden des Google Tag Managers ohne Einwilligung auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO (Abschnitt 7a) und bei Resend, wenn Sie das Kontaktformular absenden. Grundlage ist jeweils der Angemessenheitsbeschluss der EU-Kommission zum EU-US Data Privacy Framework vom 10. Juli 2023, soweit der Anbieter zertifiziert ist, sonst sind es Standardvertragsklauseln. Bei Usercentrics findet die Verarbeitung nach dessen Angabe in der EU statt; für etwaige Übermittlungen in die USA im Zusammenhang mit dem Unterauftragsverarbeiter Google Cloud nennt Usercentrics Standardvertragsklauseln (Abschnitt 4).
@@ -187,6 +204,7 @@ export default function Page() {
         <li>
           Beratungsdokumentation und Vertragsunterlagen: für die Dauer der Betreuung und danach entsprechend den gesetzlichen Aufbewahrungsfristen (nach Handelsgesetzbuch und Abgabenordnung sechs, acht bzw. zehn Jahre, weitere Fristen nach Geldwäsche- und Vermittlerrecht).
         </li>
+        <li>Online-Terminbuchung: zwölf Monate ab Anfrage, danach automatische Löschung; unbestätigte Anfragen verfallen nach 72 Stunden (Abschnitt 5a).</li>
         <li>Kontaktformular: keine Speicherung auf unserem Server; beim E-Mail-Dienst Resend nach Angabe des Anbieters 30 Tage (Abschnitt 5).</li>
         <li>Google Analytics: Ereignis- und Nutzerdaten zwei Monate; Cookies „_ga“ und „_ga_&lt;Container-ID&gt;“ 400 Tage (Abschnitt 7).</li>
         <li>Google Tag Manager, Google Ads: Cookie „_gcl_au“ 90 Tage (Abschnitt 7a).</li>

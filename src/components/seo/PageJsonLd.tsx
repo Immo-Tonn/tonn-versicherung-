@@ -20,6 +20,8 @@ type Props = {
   faq?: Faq[];
   /** Verweis auf die Person (z. B. Über uns), falls die Seite sie vorstellt */
   aboutPerson?: boolean;
+  /** Seite, auf der man einen Termin online buchen kann: ReserveAction mit Ziel = diese Seite */
+  reserveAction?: { name: string };
   /** Sprache der Seite (Standard: Deutsch); Pfade bleiben deutsche Registerpfade */
   locale?: Locale;
 };
@@ -28,7 +30,7 @@ type Props = {
  * Seitenspezifisches JSON-LD (@graph). Organization und WebSite stammen aus dem globalen JsonLd im Layout
  * und werden hier nur per @id referenziert.
  */
-export default function PageJsonLd({ path, name, description, pageType = "WebPage", crumbs = [], service, faq, aboutPerson, locale = defaultLocale }: Props) {
+export default function PageJsonLd({ path, name, description, pageType = "WebPage", crumbs = [], service, faq, aboutPerson, reserveAction, locale = defaultLocale }: Props) {
   const abs = (p: string) => `${siteConfig.url}${locale === defaultLocale && p === "/" ? "" : localizedPath(p, locale)}`;
   const url = abs(path);
   const pageId = `${url}#webpage`;
@@ -44,6 +46,14 @@ export default function PageJsonLd({ path, name, description, pageType = "WebPag
     isPartOf: { "@id": ids.website() },
   };
   if (aboutPerson) page.about = { "@id": ids.person() };
+  if (reserveAction) {
+    page.potentialAction = {
+      "@type": "ReserveAction",
+      name: reserveAction.name,
+      target: { "@type": "EntryPoint", urlTemplate: url, actionPlatform: ["http://schema.org/DesktopWebPlatform", "http://schema.org/MobileWebPlatform"] },
+      result: { "@type": "Reservation", name: reserveAction.name },
+    };
+  }
   graph.push(page);
 
   if (crumbs.length) {

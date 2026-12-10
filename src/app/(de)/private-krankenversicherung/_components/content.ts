@@ -9,7 +9,7 @@ export const hero = {
   intro:
     "Andreas Tonn ist Versicherungsvertreter (Mehrfachagent) nach § 34d GewO und berät seit über 25 Jahren zur privaten Krankenversicherung, bisher mehr als 1.600 PKV-Kundinnen und -Kunden. Er arbeitet mit mehreren Versicherern zusammen und erklärt, wann ein Wechsel aus der gesetzlichen Krankenversicherung sinnvoll ist – und wann nicht.",
   primary: { label: "Erstgespräch vereinbaren", href: "/kontakt" },
-  secondary: { label: "Termin anfragen", href: "/kontakt#formular" },
+  secondary: { label: "Online-Termin vereinbaren", href: "/termin" },
   image: "/images/pkv/andreas-hero.webp",
   imageAlt: "Andreas Tonn im Beratungsgespräch",
 };

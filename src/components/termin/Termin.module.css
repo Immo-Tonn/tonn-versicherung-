@@ -1,0 +1,634 @@
+/* Seite „Online-Termin“: Informationsabschnitte, Datum-/Zeitauswahl. Die Formularelemente stammen aus Kontakt.module.css. */
+.info {
+  padding-block: clamp(48px, 6vw, 88px);
+  background: var(--white);
+}
+
+.infoGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(28px, 4vw, 56px) clamp(32px, 5vw, 72px);
+}
+
+.block h2 {
+  margin: 0 0 16px;
+  font-size: clamp(24px, 2.4vw, 30px);
+  line-height: 1.2;
+}
+
+.block h3 {
+  margin: 0 0 4px;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--navy-900);
+}
+
+.block p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text);
+}
+
+.list {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.list li {
+  position: relative;
+  padding-left: 18px;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text);
+}
+
+.list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.72em;
+  width: 8px;
+  height: var(--accent-line-thickness);
+  background: var(--red);
+}
+
+.status {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--gray-100);
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.faq {
+  padding-block: clamp(40px, 5vw, 72px);
+  background: var(--off-white);
+}
+
+.faq h2 {
+  margin: 0 0 24px;
+  font-size: clamp(26px, 2.8vw, 34px);
+}
+
+.faqList {
+  display: grid;
+  gap: 12px;
+  max-width: 860px;
+}
+
+.faqItem {
+  padding: 16px 20px;
+  background: var(--white);
+  border: 1px solid var(--gray-100);
+  border-radius: var(--radius);
+}
+
+.faqItem summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--navy-900);
+}
+
+.faqItem p {
+  margin: 12px 0 0;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text);
+}
+
+/* Datum und Uhrzeit */
+.pager {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.pagerBtn {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 48px;
+  background: var(--white);
+  border: 1px solid var(--gray-300);
+  border-radius: var(--radius);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.pagerBtn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.pagerBtn:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 3px;
+}
+
+.flip {
+  transform: scaleX(-1);
+}
+
+.chips {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(76px, 1fr));
+  gap: 8px;
+}
+
+.times {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.chip {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 48px;
+  padding: 6px 8px;
+  background: var(--white);
+  border: 1px solid var(--gray-300);
+  border-radius: var(--radius);
+  font-size: 15px;
+  text-align: center;
+  color: var(--text);
+  cursor: pointer;
+  transition: background-color var(--ease), border-color var(--ease), color var(--ease);
+}
+
+.chip:hover {
+  border-color: var(--text);
+}
+
+.chip input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.chipOn {
+  background: var(--text);
+  border-color: var(--text);
+  color: var(--white);
+}
+
+.chip:has(input:focus-visible) {
+  outline: 2px solid var(--text);
+  outline-offset: 3px;
+}
+
+.selected {
+  margin: 16px 0 0;
+  font-weight: 600;
+  color: var(--navy-900);
+}
+
+@media (max-width: 767px) {
+  .infoGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pagerBtn {
+    width: 34px;
+  }
+}
+
+/* Entscheidungsseite für Andreas Tonn */
+.actionPage {
+  padding-block: clamp(40px, 6vw, 88px);
+  background: var(--off-white);
+}
+
+.actionBox {
+  max-width: 640px;
+  margin-inline: auto;
+  padding: clamp(24px, 3.4vw, 40px);
+  background: var(--white);
+  border: 1px solid var(--gray-100);
+  border-radius: var(--radius);
+}
+
+.actionBox h1 {
+  margin: 0 0 20px;
+  font-size: clamp(26px, 3vw, 34px);
+}
+
+.actionBox p {
+  margin: 16px 0 0;
+  line-height: 1.6;
+}
+
+.facts {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+}
+
+.facts div {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr);
+  gap: 12px;
+}
+
+.facts dt {
+  font-weight: 600;
+  color: var(--navy-900);
+}
+
+.facts dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.actionForm {
+  display: grid;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.actionForm label {
+  display: grid;
+  gap: 8px;
+  font-weight: 600;
+}
+
+.actionForm textarea {
+  padding: 12px 14px;
+  border: 1px solid var(--gray-300);
+  border-radius: var(--radius);
+  font: inherit;
+}
+
+.actionBtn {
+  justify-self: start;
+  min-height: 52px;
+  padding: 0 28px;
+  background: var(--navy-900);
+  border: 0;
+  border-radius: var(--radius);
+  font: inherit;
+  font-weight: 600;
+  color: var(--white);
+  cursor: pointer;
+}
+
+/* Terminfenster (natives <dialog>): Hintergrund abgedunkelt, Inhalt scrollt im Fenster, mobil fast bildschirmfüllend */
+.modal {
+  width: min(760px, calc(100vw - 32px));
+  max-width: none;
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  color: var(--text);
+  background: var(--white);
+  border: 0;
+  border-radius: var(--radius);
+  box-shadow: 0 24px 80px rgba(6, 38, 63, 0.35);
+}
+
+.modal::backdrop {
+  background: rgba(6, 38, 63, 0.6);
+}
+
+.modalBody {
+  position: relative;
+  padding: clamp(22px, 4vw, 40px);
+}
+
+.modalTitle {
+  margin: 0 48px 6px 0;
+  font-size: clamp(24px, 3vw, 32px);
+  line-height: 1.15;
+  color: var(--navy-900);
+}
+
+.modalLead {
+  margin: 0 0 22px;
+  color: var(--text);
+}
+
+.modalClose {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  font-size: 30px;
+  line-height: 1;
+  color: var(--navy-900);
+  background: transparent;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.modalClose:hover {
+  background: var(--gray-100);
+}
+
+.modalClose:focus-visible {
+  outline: 2px solid var(--navy-900);
+  outline-offset: 2px;
+}
+
+.duration {
+  margin-top: 16px;
+}
+
+@media (max-width: 640px) {
+  .modal {
+    width: 100vw;
+    max-height: 100dvh;
+    height: 100dvh;
+    border-radius: 0;
+  }
+}
+
+/* Auswahl der Terminart (zwei Karten) */
+.typeGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.typeCard {
+  position: relative;
+  display: grid;
+  gap: 4px;
+  padding: 16px 48px 16px 18px;
+  cursor: pointer;
+  background: var(--white);
+  border: 1px solid var(--gray-100);
+  border-radius: var(--radius);
+}
+
+.typeCard input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.typeCard:hover {
+  border-color: var(--navy-900);
+}
+
+.typeCard:has(input:focus-visible) {
+  outline: 2px solid var(--navy-900);
+  outline-offset: 2px;
+}
+
+.typeCardOn {
+  border-color: var(--navy-900);
+  box-shadow: inset 0 0 0 1px var(--navy-900);
+}
+
+.typeTitle {
+  font-weight: 600;
+  color: var(--navy-900);
+}
+
+.typeText {
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--text);
+}
+
+/* Kalender (Monatsansicht) mit Zeitliste daneben, mobil darunter */
+.calendar {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.calHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.calTitle {
+  margin: 0;
+  font-weight: 600;
+  text-transform: capitalize;
+  color: var(--navy-900);
+}
+
+.calGrid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.calWeekday {
+  padding-block: 4px;
+  font-size: 12px;
+  text-align: center;
+  color: var(--text);
+}
+
+.calDay {
+  aspect-ratio: 1;
+  min-height: 40px;
+  font: inherit;
+  font-size: 15px;
+  color: #9aa5b1;
+  background: transparent;
+  border: 0;
+  border-radius: 50%;
+  cursor: not-allowed;
+}
+
+.calDayOn {
+  font-weight: 600;
+  color: var(--navy-900);
+  cursor: pointer;
+  background: #e3ecf6;
+}
+
+.calDayOn:hover {
+  background: #cfdeef;
+}
+
+.calDay:focus-visible {
+  outline: 2px solid var(--navy-900);
+  outline-offset: 2px;
+}
+
+.calDaySel,
+.calDaySel:hover {
+  color: var(--white);
+  background: var(--navy-900);
+}
+
+.calLegend {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 0 0;
+  font-size: 13px;
+  color: var(--text);
+}
+
+.calLegend i {
+  width: 14px;
+  height: 14px;
+  background: #e3ecf6;
+  border-radius: 50%;
+}
+
+.timesTitle {
+  margin: 0 0 10px;
+  font-weight: 600;
+  color: var(--navy-900);
+}
+
+.calTimes .times {
+  max-height: 340px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+/* Zusammenfassung vor den Kontaktdaten */
+.summary {
+  padding: 16px 18px;
+  background: #f3f7fb;
+  border-radius: var(--radius);
+}
+
+.summaryTitle {
+  margin: 0 0 8px;
+  font-weight: 600;
+  color: var(--navy-900);
+}
+
+.summary dl {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+}
+
+.summary dl > div {
+  display: grid;
+  grid-template-columns: 9rem minmax(0, 1fr);
+  gap: 12px;
+}
+
+.summary dt {
+  color: var(--text);
+}
+
+.summary dd {
+  margin: 0;
+  font-weight: 600;
+  color: var(--navy-900);
+}
+
+@media (max-width: 720px) {
+  .typeGrid,
+  .calendar {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .summary dl > div {
+    grid-template-columns: 7.5rem minmax(0, 1fr);
+  }
+
+  .calTimes .times {
+    max-height: none;
+  }
+}
+
+/* Begrüßung über den Terminarten (Fenster und Seite); mobil ist der zweite Absatz eingeklappt */
+.welcome {
+  padding: 14px 18px;
+  background: #f3f7fb;
+  border-radius: var(--radius);
+}
+
+.welcome p {
+  margin: 0 0 8px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--text);
+}
+
+.welcomeTitle {
+  margin: 0 0 6px;
+  font-size: 18px;
+  line-height: 1.2;
+  color: var(--navy-900);
+}
+
+.welcomeToggle {
+  display: none;
+  padding: 0 0 8px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--navy-900);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  background: none;
+  border: 0;
+}
+
+.welcome .welcomeSign {
+  margin: 4px 0 0;
+  font-style: italic;
+}
+
+.welcomeSign span {
+  display: block;
+  font-style: normal;
+  font-weight: 600;
+  color: var(--navy-900);
+}
+
+.blockWide {
+  grid-column: 1 / -1;
+}
+
+/* Auf der Seite mehr Raum als im Fenster */
+.panelWide .welcome {
+  padding: 20px 24px;
+}
+
+.panelWide .welcome p {
+  font-size: 16px;
+}
+
+@media (max-width: 720px) {
+  .welcomeMore {
+    display: none;
+  }
+
+  .welcomeMoreOpen {
+    display: block;
+  }
+
+  .welcomeToggle {
+    display: block;
+  }
+}

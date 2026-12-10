@@ -16,6 +16,7 @@ export const ru: Dictionary = {
     insurances: "Другие виды страхования",
     about: "О нас",
     knowledge: "Полезное",
+    appointment: "Запись",
     contact: "Контакты",
   },
   common: {

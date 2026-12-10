@@ -4,7 +4,7 @@
  */
 export type Dictionary = {
   notFound: { label: string; title: string; text: string; home: string };
-  nav: Record<"privateHealth" | "services" | "disability" | "capital" | "insurances" | "about" | "knowledge" | "contact", string>;
+  nav: Record<"privateHealth" | "services" | "disability" | "capital" | "insurances" | "about" | "knowledge" | "appointment" | "contact", string>;
   common: {
     skipToContent: string;
     germanOnlyBadge: string;

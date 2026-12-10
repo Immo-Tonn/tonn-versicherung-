@@ -63,6 +63,10 @@ export const routes: RouteEntry[] = [
   { path: "/kontakt", status: { ...de, en: "live", ru: "live" } },
   // Danke-Seite: noindex, daher nicht in der Sitemap und ohne hreflang
   { path: "/kontakt/danke", status: { ...de, en: "live", ru: "live" }, noindex: true },
+  // Online-Terminbuchung (Danke-Seite noindex; die Entscheidungsseite für Andreas Tonn ist nur deutsch und noindex)
+  { path: "/termin", status: { ...de, en: "live", ru: "live" } },
+  { path: "/termin/danke", status: { ...de, en: "live", ru: "live" }, noindex: true },
+  { path: "/termin/aktion", status: { ...de }, noindex: true },
   // Impressum/Datenschutz bleiben vorerst nur deutsch
   { path: "/impressum", status: { ...de } },
   { path: "/datenschutz", status: { ...de } },
