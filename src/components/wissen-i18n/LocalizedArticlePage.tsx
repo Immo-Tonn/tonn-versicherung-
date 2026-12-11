@@ -8,6 +8,8 @@ import Button from "@/components/ui/Button/Button";
 import Container from "@/components/ui/Container/Container";
 import SectionLabel from "@/components/ui/SectionLabel/SectionLabel";
 import ArticleReviewNote from "@/components/wissen-i18n/ArticleReviewNote";
+import { BOOKING_HREF } from "@/data/booking";
+import { siteConfig } from "@/data/site";
 import type { Locale } from "@/i18n/config";
 import { articleLabels, articleTranslations } from "@/i18n/content";
 import { getDictionary } from "@/i18n/dictionaries";
@@ -30,6 +32,7 @@ function assertSameStructure(slug: string, locale: L) {
     if (b.t === "ul" && x.t === "ul" && x.items.length !== b.items.length) fail(`Block ${i}: Listenlänge`);
     if (b.t === "link" && x.t === "link" && x.href !== b.href) fail(`Block ${i}: Link-Ziel`);
   });
+  if ((tr.faq?.length ?? 0) !== (de.faq?.length ?? 0)) fail("Anzahl der häufigen Fragen");
   if (tr.sourceLabels.length !== de.sources.length) fail("Quellenanzahl");
   return { de, tr };
 }
@@ -80,6 +83,24 @@ export default function LocalizedArticlePage({ slug, locale }: { slug: string; l
             </Link>
             {tag(b.href)}
           </p>
+        );
+      case "cta":
+        return (
+          <aside key={i} className={styles.midCta}>
+            <p>{b.text}</p>
+            <div className={styles.ctaRow}>
+              <Button href={lk(BOOKING_HREF).href} size="lg" arrow={false}>
+                {b.label}
+                {tag(BOOKING_HREF)}
+              </Button>
+              <p>
+                {labels.phoneIntro}{" "}
+                <a className={styles.phone} href={siteConfig.contact.phoneHref}>
+                  {siteConfig.contact.phone}
+                </a>
+              </p>
+            </div>
+          </aside>
         );
       case "example":
         return (
@@ -175,10 +196,18 @@ export default function LocalizedArticlePage({ slug, locale }: { slug: string; l
           <div className={styles.cta}>
             <h2 className={styles.h2}>{tr.cta?.title ?? labels.ctaTitle}</h2>
             <p>{tr.cta?.text ?? labels.ctaText}</p>
-            <Button href={lk("/kontakt").href} size="lg" arrow={false}>
-              {tr.cta?.label ?? labels.ctaButton}
-              {tag("/kontakt")}
-            </Button>
+            <div className={styles.ctaRow}>
+              <Button href={lk(BOOKING_HREF).href} size="lg" arrow={false}>
+                {tr.cta?.label ?? labels.ctaButton}
+                {tag(BOOKING_HREF)}
+              </Button>
+              <p>
+                {labels.phoneIntro}{" "}
+                <a className={styles.phone} href={siteConfig.contact.phoneHref}>
+                  {siteConfig.contact.phone}
+                </a>
+              </p>
+            </div>
           </div>
         </div>
       </Container>

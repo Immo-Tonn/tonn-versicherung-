@@ -5,6 +5,7 @@ import FaqList from "@/components/faq/FaqList";
 import Button from "@/components/ui/Button/Button";
 import Container from "@/components/ui/Container/Container";
 import SectionLabel from "@/components/ui/SectionLabel/SectionLabel";
+import { BOOKING_HREF } from "@/data/booking";
 import { siteConfig } from "@/data/site";
 import { formatReviewMonth, reviewLabels } from "@/lib/article-review";
 import { ids, pageMetadata, SOCIAL_PREVIEW_IMAGE } from "@/lib/seo";
@@ -64,6 +65,23 @@ function render(b: Block, i: number) {
             {b.text}
           </Link>
         </p>
+      );
+    case "cta":
+      return (
+        <aside key={i} className={styles.midCta}>
+          <p>{b.text}</p>
+          <div className={styles.ctaRow}>
+            <Button href={BOOKING_HREF} size="lg" arrow={false}>
+              {b.label}
+            </Button>
+            <p>
+              Oder rufen Sie an:{" "}
+              <a className={styles.phone} href={siteConfig.contact.phoneHref}>
+                {siteConfig.contact.phone}
+              </a>
+            </p>
+          </div>
+        </aside>
       );
     case "example":
       return (
@@ -163,7 +181,8 @@ export default async function Page({ params }: Props) {
               {a.review && (
                 <span>
                   {reviewLabels.de.before}
-                  <Link href={reviewLabels.de.href}>{reviewLabels.de.name}</Link> · {formatReviewMonth(a.review.month, "de")}
+                  <Link href={reviewLabels.de.href}>{reviewLabels.de.name}</Link> · {a.review.stand ? reviewLabels.de.stand : ""}
+                  {formatReviewMonth(a.review.month, "de")}
                 </span>
               )}
               {a.publishedAt && <span>Veröffentlicht: {fmt(a.publishedAt)}</span>}
@@ -211,9 +230,17 @@ export default async function Page({ params }: Props) {
           <div className={styles.cta}>
             <h2 className={styles.h2}>{a.cta?.title ?? "Noch eine Frage offen?"}</h2>
             <p>{a.cta?.text ?? "Besprechen wir, was die Informationen für Ihre persönliche Situation bedeuten."}</p>
-            <Button href="/kontakt" size="lg" arrow={false}>
-              {a.cta?.label ?? "Persönliches Gespräch vereinbaren"}
-            </Button>
+            <div className={styles.ctaRow}>
+              <Button href={BOOKING_HREF} size="lg" arrow={false}>
+                {a.cta?.label ?? "Persönliches Gespräch vereinbaren"}
+              </Button>
+              <p>
+                Oder rufen Sie an:{" "}
+                <a className={styles.phone} href={siteConfig.contact.phoneHref}>
+                  {siteConfig.contact.phone}
+                </a>
+              </p>
+            </div>
           </div>
         </div>
       </Container>

@@ -306,6 +306,7 @@ export const beamteEn: SubPageContent = {
       ],
     },
     { t: "link", text: "Changing tariff in PKV: options within your existing contract", href: "/wissen/tarifwechsel-pkv" },
+    { t: "link", text: "Anonymous preliminary risk assessment: process, benefits and limits", href: "/wissen/anonyme-risikovoranfrage" },
     { t: "link", text: "PKV for employees: switching, threshold and employer subsidy", href: "/private-krankenversicherung/angestellte" },
     { t: "link", text: "PKV for self-employed people and freelancers: tariffs, deductible and daily sickness allowance", href: "/private-krankenversicherung/selbststaendige" },
     { t: "link", text: "PKV or GKV: differences and decision criteria", href: "/wissen/pkv-oder-gkv" },
