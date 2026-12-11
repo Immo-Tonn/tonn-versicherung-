@@ -90,6 +90,7 @@ export const beamte: SubPageContent = {
       ],
     },
     { t: "link", text: "Tarifwechsel in der PKV: Möglichkeiten im bestehenden Vertrag", href: "/wissen/tarifwechsel-pkv" },
+    { t: "link", text: "Anonyme Risikovoranfrage: Ablauf, Nutzen und Grenzen", href: "/wissen/anonyme-risikovoranfrage" },
     { t: "link", text: "PKV für Angestellte: Wechsel, Grenze und Zuschuss", href: "/private-krankenversicherung/angestellte" },
     { t: "link", text: "PKV für Selbstständige und Freiberufler: Tarife, Selbstbehalt und Krankentagegeld", href: "/private-krankenversicherung/selbststaendige" },
     { t: "link", text: "PKV oder GKV: Unterschiede und Entscheidungskriterien", href: "/wissen/pkv-oder-gkv" },

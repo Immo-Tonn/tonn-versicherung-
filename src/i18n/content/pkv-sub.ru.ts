@@ -292,6 +292,7 @@ export const beamteRu: SubPageContent = {
       ],
     },
     { t: "link", text: "Смена тарифа в PKV: возможности в рамках действующего договора", href: "/wissen/tarifwechsel-pkv" },
+    { t: "link", text: "Анонимная предварительная оценка страховых рисков: порядок, польза и ограничения", href: "/wissen/anonyme-risikovoranfrage" },
     { t: "link", text: "PKV для наёмных работников: переход, порог и взнос работодателя", href: "/private-krankenversicherung/angestellte" },
     { t: "link", text: "PKV для предпринимателей, самозанятых и фрилансеров: тарифы, франшиза и пособие по болезни", href: "/private-krankenversicherung/selbststaendige" },
     { t: "link", text: "PKV или GKV: различия и критерии выбора", href: "/wissen/pkv-oder-gkv" },

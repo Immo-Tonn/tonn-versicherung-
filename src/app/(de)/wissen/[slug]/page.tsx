@@ -4,6 +4,8 @@ import { notFound } from "next/navigation";
 import Button from "@/components/ui/Button/Button";
 import Container from "@/components/ui/Container/Container";
 import SectionLabel from "@/components/ui/SectionLabel/SectionLabel";
+import PageJsonLd from "@/components/seo/PageJsonLd";
+import { BOOKING_HREF } from "@/data/booking";
 import { siteConfig } from "@/data/site";
 import { formatReviewMonth, reviewLabels } from "@/lib/article-review";
 import { ids, pageMetadata, SOCIAL_PREVIEW_IMAGE } from "@/lib/seo";
@@ -64,6 +66,23 @@ function render(b: Block, i: number) {
           </Link>
         </p>
       );
+    case "cta":
+      return (
+        <aside key={i} className={styles.midCta}>
+          <p>{b.text}</p>
+          <div className={styles.ctaRow}>
+            <Button href={BOOKING_HREF} size="lg" arrow={false}>
+              {b.label}
+            </Button>
+            <p>
+              Oder rufen Sie an:{" "}
+              <a className={styles.phone} href={siteConfig.contact.phoneHref}>
+                {siteConfig.contact.phone}
+              </a>
+            </p>
+          </div>
+        </aside>
+      );
     case "example":
       return (
         <aside key={i} className={styles.example}>
@@ -120,6 +139,7 @@ export default async function Page({ params }: Props) {
   return (
     <article className={styles.page} aria-labelledby="art-title">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
+      {a.faq && <PageJsonLd path={`/wissen/${a.slug}`} name={a.title} description={seoDescription} faq={a.faq} />}
       <Container>
         <div className={styles.column}>
           <nav className={styles.crumbs} aria-label="Brotkrumen">
@@ -152,7 +172,8 @@ export default async function Page({ params }: Props) {
               {a.review && (
                 <span>
                   {reviewLabels.de.before}
-                  <Link href={reviewLabels.de.href}>{reviewLabels.de.name}</Link> · {formatReviewMonth(a.review.month, "de")}
+                  <Link href={reviewLabels.de.href}>{reviewLabels.de.name}</Link> · {a.review.stand ? reviewLabels.de.stand : ""}
+                  {formatReviewMonth(a.review.month, "de")}
                 </span>
               )}
               {a.publishedAt && <span>Veröffentlicht: {fmt(a.publishedAt)}</span>}
@@ -164,6 +185,20 @@ export default async function Page({ params }: Props) {
             <p>{a.answer}</p>
           </div>
           <div className={styles.body}>{a.blocks.map(render)}</div>
+
+          {a.faq && (
+            <section className={`${styles.body} ${styles.faq}`} aria-labelledby="art-faq">
+              <h2 id="art-faq" className={styles.h2}>
+                Häufige Fragen
+              </h2>
+              {a.faq.map((f) => (
+                <div key={f.q}>
+                  <h3 className={styles.h3}>{f.q}</h3>
+                  <p>{f.a}</p>
+                </div>
+              ))}
+            </section>
+          )}
 
           <section className={styles.sources} aria-labelledby="art-sources">
             <h2 id="art-sources" className={styles.h2}>
@@ -198,9 +233,17 @@ export default async function Page({ params }: Props) {
           <div className={styles.cta}>
             <h2 className={styles.h2}>{a.cta?.title ?? "Noch eine Frage offen?"}</h2>
             <p>{a.cta?.text ?? "Besprechen wir, was die Informationen für Ihre persönliche Situation bedeuten."}</p>
-            <Button href="/kontakt" size="lg" arrow={false}>
-              {a.cta?.label ?? "Persönliches Gespräch vereinbaren"}
-            </Button>
+            <div className={styles.ctaRow}>
+              <Button href={BOOKING_HREF} size="lg" arrow={false}>
+                {a.cta?.label ?? "Persönliches Gespräch vereinbaren"}
+              </Button>
+              <p>
+                Oder rufen Sie an:{" "}
+                <a className={styles.phone} href={siteConfig.contact.phoneHref}>
+                  {siteConfig.contact.phone}
+                </a>
+              </p>
+            </div>
           </div>
         </div>
       </Container>

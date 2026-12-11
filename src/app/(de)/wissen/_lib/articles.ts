@@ -9,7 +9,11 @@ export type Block =
   | { t: "p"; text: string }
   | { t: "ul"; items: string[] }
   | { t: "example"; text: string }
-  | { t: "link"; text: string; href: string };
+  | { t: "link"; text: string; href: string }
+  /** Zwischen-CTA im Text: Satz, dazu Button „Persönliches Gespräch vereinbaren“ (Ziel: BOOKING_HREF) und Telefonnummer */
+  | { t: "cta"; text: string; label: string };
+
+export type Faq = { q: string; a: string };
 
 export type Source = { label: string; url: string };
 
@@ -24,6 +28,8 @@ export type Article = {
   blocks: Block[];
   sources: Source[];
   related: string[];
+  /** Häufige Fragen: sichtbar unter dem Text und gleichzeitig als FAQPage-JSON-LD (gleiche Quelle) */
+  faq?: Faq[];
   /** Abweichender Abschlussblock (Standard: „Noch eine Frage offen?“) */
   cta?: { title: string; text: string; label: string };
   /**
@@ -39,7 +45,7 @@ export type Article = {
    * Das ist weder Veröffentlichungs- noch Änderungsdatum (datePublished/dateModified bleiben leer) und macht ihn nicht zum Autor:
    * Die Texte sind KI-gestützt erstellt, der Inhalt wurde von ihm geprüft.
    */
-  review?: { by: "Andreas Tonn"; month: string };
+  review?: { by: "Andreas Tonn"; month: string; /** Zeile „… · Stand: Monat Jahr“ statt „… · Monat Jahr“ */ stand?: boolean };
 };
 
 /** Bestätigte fachliche Prüfung aller neun Ratgeber-Beiträge im Oktober 2026 (Tag unbekannt, nicht ergänzen). */
@@ -77,6 +83,7 @@ export const articles: Article[] = [
         "Gesundheit: In der PKV stellt der Versicherer vor Vertragsschluss Gesundheitsfragen. Vorerkrankungen können zu Risikozuschlag, Leistungsausschluss oder Ablehnung führen.",
         "Beitrag im Alter: Wie tragfähig ist der Beitrag auch dann, wenn das Einkommen sinkt?",
       ] },
+      { t: "link", text: "Anonyme Risikovoranfrage: Ablauf, Nutzen und Grenzen", href: "/wissen/anonyme-risikovoranfrage" },
       { t: "example", text: "Eine angestellte Person liegt mit ihrem Einkommen erstmals über der Versicherungspflichtgrenze. Sie ist gesund, plant aber in einigen Jahren Kinder. Für sie ist nicht nur der heutige Beitrag wichtig, sondern auch, wie sich die Kosten für eine Familie in beiden Systemen entwickeln würden." },
       { t: "h2", text: "Grenzen dieser Übersicht" },
       { t: "p", text: "Dieser Beitrag ersetzt keine Beratung. Rechengrößen wie Versicherungspflichtgrenze und Beitragsbemessungsgrenze werden jedes Jahr angepasst, die genannten Werte gelten für 2026. Ob ein Wechsel für Sie sinnvoll ist, hängt von Ihrer beruflichen, gesundheitlichen und finanziellen Situation ab. Ein späterer Wechsel zurück in die gesetzliche Krankenversicherung ist nicht in jedem Fall möglich." },
@@ -92,16 +99,29 @@ export const articles: Article[] = [
   {
     slug: "anonyme-risikovoranfrage",
     published: true,
-    review: REVIEWED_OCT_2026,
+    review: { by: "Andreas Tonn", month: "2026-12", stand: true },
     topic: "Private Krankenversicherung",
     title: "Anonyme Risikovoranfrage: Ablauf, Nutzen und Grenzen",
     metaTitle: "Anonyme Risikovoranfrage: Ablauf, Nutzen und Grenzen",
-    description: "Was ist eine anonyme Risikovoranfrage, wie läuft sie ab und was kann sie nicht leisten? Erklärt am Beispiel von privater Krankenversicherung und Berufsunfähigkeitsversicherung.",
+    description: "Anonyme Risikovoranfrage bei PKV und BU: Was sie ist, wie sie abläuft, welche Angaben nötig sind und wo ihre Grenzen liegen. Mit häufigen Fragen.",
     answer:
-      "Bei einer anonymen Risikovoranfrage fragt ein Vermittler oder Dienstleister bei Versicherern vorab nach, ob und zu welchen Bedingungen sie eine Person versichern würden, ohne dass Name und Anschrift genannt werden. Es entsteht noch kein Vertrag und kein Antrag. Sie ist vor allem bei gesundheitlichen Vorerkrankungen hilfreich, ersetzt aber nicht die verbindliche Annahmeentscheidung zu einem späteren Antrag.",
+      "Eine anonyme Risikovoranfrage ist eine Anfrage bei Versicherern, ob und zu welchen Bedingungen sie eine Person versichern würden, ohne dass Name und Anschrift genannt werden. Es entsteht noch kein Antrag und kein Vertrag. Sie hilft vor allem bei gesundheitlichen Vorerkrankungen, ersetzt aber nicht die verbindliche Entscheidung des Versicherers zum späteren Antrag.",
     blocks: [
+      { t: "ul", items: [
+        "Für wen: Menschen mit gesundheitlichen Vorerkrankungen, die eine private Krankenversicherung oder eine Berufsunfähigkeitsversicherung abschließen möchten.",
+        "Was sie bringt: Sie erfahren vorab, ob und zu welchen Bedingungen Versicherer Sie voraussichtlich annehmen würden, ohne dass Ihr Name genannt wird.",
+        "Was sie nicht leistet: Sie ist keine verbindliche Zusage und keine Beratung zu Tarif und Bedingungen. Verbindlich entscheidet der Versicherer erst beim Antrag.",
+      ] },
       { t: "h2", text: "Wofür eine Risikovoranfrage gedacht ist" },
       { t: "p", text: "Vor dem Abschluss einer privaten Kranken- oder Berufsunfähigkeitsversicherung stellt der Versicherer Gesundheitsfragen. Wer Vorerkrankungen hat, weiß vorher oft nicht, wie sie bewertet werden. Eine Ablehnung oder ein Risikozuschlag kann sich auf spätere Anträge auswirken. Mit der anonymen Risikovoranfrage lässt sich die Einschätzung vorab klären." },
+      { t: "h2", text: "Für wen sie sich eignet" },
+      { t: "p", text: "Eine Risikovoranfrage kommt in Betracht, wenn der Versicherer vor Vertragsschluss Gesundheitsfragen stellt und Sie Vorerkrankungen haben. Das gilt für die private Krankenversicherung ebenso wie für die Berufsunfähigkeitsversicherung." },
+      { t: "h3", text: "Bei der privaten Krankenversicherung" },
+      { t: "p", text: "Wer in die private Krankenversicherung eintreten oder den Versicherer wechseln möchte, muss Gesundheitsfragen beantworten. Vorerkrankungen können zu Risikozuschlag, Leistungsausschluss oder Ablehnung führen. Mit der Voranfrage klären Sie das vorab, bevor Sie einen Antrag stellen." },
+      { t: "link", text: "Private Krankenversicherung: Überblick und Beratung", href: "/private-krankenversicherung" },
+      { t: "h3", text: "Bei der Berufsunfähigkeitsversicherung" },
+      { t: "p", text: "Auch vor einer Berufsunfähigkeitsversicherung stellt der Versicherer Gesundheitsfragen. Wie Sie sich darauf vorbereiten und warum vollständige Angaben wichtig sind, steht im Beitrag zu den Gesundheitsfragen bei der BU." },
+      { t: "link", text: "Gesundheitsfragen bei der BU: Vorbereitung und vollständige Angaben", href: "/wissen/gesundheitsfragen-bu" },
       { t: "h2", text: "So läuft sie ab" },
       { t: "ul", items: [
         "Ihre gesundheitlichen Angaben werden gemeinsam sorgfältig zusammengestellt.",
@@ -111,6 +131,9 @@ export const articles: Article[] = [
         "Erst danach entscheiden Sie, ob und bei welchem Versicherer Sie einen Antrag stellen.",
       ] },
       { t: "p", text: "Die Verbraucherzentrale beschreibt das Verfahren am Beispiel der Berufsunfähigkeitsversicherung und empfiehlt es besonders, wenn Probleme wegen Vorerkrankungen zu befürchten sind. Als Vorteil nennt sie, dass Sie mit Ihren Vorerkrankungen nicht in Datenbeständen von Versicherern landen, falls es nicht zu einem Vertrag kommt. Ergebnisse der Voranfrage gelten meist auch für die endgültige Police." },
+      { t: "h3", text: "Beispiel: Rückenbehandlung vor einer BU" },
+      { t: "p", text: "Eine Person hatte vor einigen Jahren eine Rückenbehandlung und möchte eine Berufsunfähigkeitsversicherung abschließen. Über die anonyme Voranfrage erfährt sie, welche Versicherer sie ohne Zuschlag, mit Zuschlag oder mit Leistungsausschluss annehmen würden, und kann dann gezielt einen Antrag bei einem passenden Anbieter stellen." },
+      { t: "cta", text: "Sie haben Vorerkrankungen und möchten wissen, ob eine anonyme Risikovoranfrage in Ihrem Fall sinnvoll ist? Das besprechen wir gern persönlich.", label: "Persönliches Gespräch vereinbaren" },
       { t: "h2", text: "Warum vollständige Angaben wichtig sind" },
       { t: "p", text: "Auch bei der Voranfrage gilt: Die Angaben müssen zu dem passen, was Sie später im Antrag machen. Nach § 19 VVG müssen Sie dem Versicherer die Ihnen bekannten Gefahrumstände mitteilen, nach denen er in Textform fragt. Bei Verletzung dieser Anzeigepflicht kann der Versicherer unter bestimmten Voraussetzungen vom Vertrag zurücktreten, ihn kündigen oder ihn anpassen. Ein günstiges Ergebnis aus unvollständigen Angaben hilft Ihnen deshalb nicht." },
       { t: "h2", text: "Grenzen der Risikovoranfrage" },
@@ -120,8 +143,22 @@ export const articles: Article[] = [
         "Ergebnisse können sich ändern, wenn sich Ihre Gesundheit oder Ihre Angaben ändern.",
         "Sie ersetzt keine Beratung zu Tarif und Bedingungen. Die Annahme allein sagt noch nichts darüber aus, ob der Vertrag zu Ihnen passt.",
       ] },
-      { t: "example", text: "Eine Person hatte vor einigen Jahren eine Rückenbehandlung und möchte eine Berufsunfähigkeitsversicherung abschließen. Über die anonyme Voranfrage erfährt sie, welche Versicherer sie ohne Zuschlag, mit Zuschlag oder mit Leistungsausschluss annehmen würden, und kann dann gezielt einen Antrag bei einem passenden Anbieter stellen." },
+      { t: "h2", text: "Weiterführende Seiten" },
+      { t: "link", text: "PKV für Beamte: Beihilfe, Restkostenversicherung und Familie", href: "/private-krankenversicherung/beamte" },
+      { t: "link", text: "PKV für Angestellte: Wechsel, Grenze und Zuschuss", href: "/private-krankenversicherung/angestellte" },
+      { t: "link", text: "PKV für Selbstständige und Freiberufler: Tarife, Selbstbehalt und Krankentagegeld", href: "/private-krankenversicherung/selbststaendige" },
+      { t: "link", text: "Berufsunfähigkeitsversicherung: Absicherung und Beratung", href: "/berufsunfaehigkeitsversicherung" },
     ],
+    faq: [
+      { q: "Was ist eine anonyme Risikovoranfrage?", a: "Bei einer anonymen Risikovoranfrage werden Ihre gesundheitlichen Angaben ohne Namen und Anschrift an mehrere Versicherer übermittelt. Die Versicherer melden zurück, ob und zu welchen Bedingungen sie Sie annehmen würden: Normalannahme, Risikozuschlag, Leistungsausschluss oder Ablehnung. Es entsteht weder ein Antrag noch ein Vertrag. Erst danach entscheiden Sie, ob Sie einen Antrag stellen." },
+      { q: "Für wen lohnt sich eine anonyme Risikovoranfrage?", a: "Vor allem für Menschen mit Vorerkrankungen, die eine private Krankenversicherung oder eine Berufsunfähigkeitsversicherung abschließen möchten, auch bei einem Wechsel des Versicherers. Die Verbraucherzentrale empfiehlt die Voranfrage besonders, wenn wegen Vorerkrankungen Probleme zu befürchten sind. Ob sie sich in Ihrem Fall lohnt, klären wir gern im persönlichen Gespräch." },
+      { q: "Wie läuft die Risikovoranfrage ab und wie lange dauert sie?", a: "Ihre gesundheitlichen Angaben werden gemeinsam zusammengestellt und ohne Namen und Anschrift an mehrere Versicherer übermittelt. Diese melden zurück, ob und wie sie das Risiko annehmen würden. Wie lange das dauert, hängt davon ab, wie schnell die Versicherer antworten. Eine feste Dauer können wir deshalb nicht zusagen." },
+      { q: "Welche Angaben und Unterlagen werden gebraucht?", a: "Gebraucht werden Ihre gesundheitlichen Angaben, passend zu den Fragen, die der Versicherer in Textform stellt. Dazu gehören etwa Arztbesuche, Diagnosen und Behandlungen. Tragen Sie diese am besten anhand Ihrer Unterlagen zusammen und nicht nur aus der Erinnerung. Welche Unterlagen im Einzelfall helfen, besprechen wir gemeinsam." },
+      { q: "Ist die Risikovoranfrage wirklich anonym und wer sieht die Daten?", a: "Anonym heißt: Die Angaben gehen ohne Ihren Namen und ohne Ihre Anschrift an die Versicherer. Ihre gesundheitlichen Angaben sehen die angefragten Versicherer, sonst könnten sie das Risiko nicht einschätzen. Die Verbraucherzentrale nennt als Vorteil, dass Sie mit Ihren Vorerkrankungen nicht in Datenbeständen von Versicherern landen, falls kein Vertrag zustande kommt." },
+      { q: "Was ist, wenn der Versicherer später andere Angaben verlangt?", a: "Die Angaben im Antrag müssen zu denen der Voranfrage passen. Nach § 19 VVG müssen Sie die Gefahrumstände mitteilen, nach denen der Versicherer in Textform fragt. Bei Verletzung dieser Pflicht kann er unter bestimmten Voraussetzungen zurücktreten, kündigen oder den Vertrag anpassen. Die verbindliche Entscheidung trifft er erst beim Antrag." },
+      { q: "Gilt die Risikovoranfrage auch für die Risikolebensversicherung?", a: "Dieser Beitrag beschreibt die Risikovoranfrage bei der privaten Krankenversicherung und der Berufsunfähigkeitsversicherung. Ob eine anonyme Voranfrage für eine Risikolebensversicherung möglich ist, hängt davon ab, ob der jeweilige Versicherer sie entgegennimmt. Nicht jeder Versicherer tut das. Was in Ihrem Fall möglich ist, klären wir im persönlichen Gespräch." },
+    ],
+    cta: { title: "Ihre Situation persönlich besprechen", text: "Wir klären gemeinsam, ob eine anonyme Risikovoranfrage für Sie sinnvoll ist und wie Ihre Angaben sorgfältig vorbereitet werden.", label: "Persönliches Gespräch vereinbaren" },
     sources: [
       { label: "Verbraucherzentrale: Berufsunfähigkeit, wie Sie sich gegen Verlust des Einkommens absichern", url: "https://www.verbraucherzentrale.de/wissen/geld-versicherungen/weitere-versicherungen/berufsunfaehigkeit-wie-sie-sich-gegen-verlust-des-einkommens-absichern-13931" },
       VVG(19, "Gesetze im Internet: § 19 VVG, Anzeigepflicht"),
@@ -158,6 +195,7 @@ export const articles: Article[] = [
         "Sind Alterungsrückstellung und erworbene Rechte nachvollziehbar angerechnet?",
         "Haben Sie alle Zusagen und Bedingungen schriftlich?",
       ] },
+      { t: "link", text: "Anonyme Risikovoranfrage: Ablauf, Nutzen und Grenzen", href: "/wissen/anonyme-risikovoranfrage" },
       { t: "example", text: "Eine Person zahlt in ihrem bisherigen Tarif einen hohen Beitrag und prüft einen Tarif mit höherem Selbstbehalt desselben Versicherers. Weil die Leistungen nicht umfassender sind, kann der Wechsel ohne Gesundheitsprüfung möglich sein. Ob er sinnvoll ist, hängt davon ab, ob sie den höheren Selbstbehalt im Ernstfall tragen könnte." },
       { t: "p", text: "Welche Möglichkeiten in Ihrem Vertrag bestehen, lässt sich nur anhand Ihrer Bedingungen und Tarife beurteilen. Diese Übersicht ersetzt keine rechtliche oder fachliche Beratung." },
     ],
@@ -233,6 +271,7 @@ export const articles: Article[] = [
       ] },
       { t: "h2", text: "Vorerkrankungen vorab klären" },
       { t: "p", text: "Bei Vorerkrankungen kann eine anonyme Risikovoranfrage helfen. Sie zeigt, wie Versicherer Ihre Angaben voraussichtlich einschätzen, bevor ein Antrag gestellt wird. Die Verbraucherzentrale empfiehlt dafür die Unterstützung eines erfahrenen Vermittlers oder eines unabhängigen Versicherungsberaters." },
+      { t: "link", text: "Anonyme Risikovoranfrage: Ablauf, Nutzen und Grenzen", href: "/wissen/anonyme-risikovoranfrage" },
       { t: "example", text: "Eine Person nimmt seit Jahren gelegentlich Medikamente gegen Beschwerden. Die Antragsfrage lautet, welche Medikamente in den letzten Jahren regelmäßig genommen wurden. Sie sucht die Verordnungen heraus, prüft, ob die Einnahme darunter fällt, und gibt die Antwort vollständig an." },
       { t: "p", text: "Dieser Beitrag ersetzt keine Rechtsberatung. Wie sich Ihre konkreten Angaben auswirken, hängt vom Einzelfall und den Vertragsbedingungen ab." },
     ],

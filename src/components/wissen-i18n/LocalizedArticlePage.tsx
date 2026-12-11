@@ -2,11 +2,14 @@ import Link from "next/link";
 import styles from "@/app/(de)/wissen/[slug]/Article.module.css";
 import { bySlug, type Block } from "@/app/(de)/wissen/_lib/articles";
 import DeTag from "@/components/layout-i18n/DeTag";
+import PageJsonLd from "@/components/seo/PageJsonLd";
 import LocalizedArticleJsonLd from "@/components/seo/LocalizedArticleJsonLd";
 import Button from "@/components/ui/Button/Button";
 import Container from "@/components/ui/Container/Container";
 import SectionLabel from "@/components/ui/SectionLabel/SectionLabel";
 import ArticleReviewNote from "@/components/wissen-i18n/ArticleReviewNote";
+import { BOOKING_HREF } from "@/data/booking";
+import { siteConfig } from "@/data/site";
 import type { Locale } from "@/i18n/config";
 import { articleLabels, articleTranslations } from "@/i18n/content";
 import { getDictionary } from "@/i18n/dictionaries";
@@ -29,6 +32,7 @@ function assertSameStructure(slug: string, locale: L) {
     if (b.t === "ul" && x.t === "ul" && x.items.length !== b.items.length) fail(`Block ${i}: Listenlänge`);
     if (b.t === "link" && x.t === "link" && x.href !== b.href) fail(`Block ${i}: Link-Ziel`);
   });
+  if ((tr.faq?.length ?? 0) !== (de.faq?.length ?? 0)) fail("Anzahl der häufigen Fragen");
   if (tr.sourceLabels.length !== de.sources.length) fail("Quellenanzahl");
   return { de, tr };
 }
@@ -80,6 +84,24 @@ export default function LocalizedArticlePage({ slug, locale }: { slug: string; l
             {tag(b.href)}
           </p>
         );
+      case "cta":
+        return (
+          <aside key={i} className={styles.midCta}>
+            <p>{b.text}</p>
+            <div className={styles.ctaRow}>
+              <Button href={lk(BOOKING_HREF).href} size="lg" arrow={false}>
+                {b.label}
+                {tag(BOOKING_HREF)}
+              </Button>
+              <p>
+                {labels.phoneIntro}{" "}
+                <a className={styles.phone} href={siteConfig.contact.phoneHref}>
+                  {siteConfig.contact.phone}
+                </a>
+              </p>
+            </div>
+          </aside>
+        );
       case "example":
         return (
           <aside key={i} className={styles.example}>
@@ -94,6 +116,7 @@ export default function LocalizedArticlePage({ slug, locale }: { slug: string; l
   const guides = lk("/wissen");
   return (
     <article className={styles.page} aria-labelledby="art-title">
+      {tr.faq && <PageJsonLd path={`/wissen/${slug}`} name={tr.title} description={tr.seo.description} faq={tr.faq} locale={locale} />}
       <LocalizedArticleJsonLd slug={slug} locale={locale} headline={tr.title} description={tr.seo.description} section={tr.topic} reviewed={Boolean(de.review)} homeName={labels.home} guidesName={labels.guides} sources={sources} />
       <Container>
         <div className={styles.column}>
@@ -130,6 +153,20 @@ export default function LocalizedArticlePage({ slug, locale }: { slug: string; l
             <p>{tr.answer}</p>
           </div>
           <div className={styles.body}>{tr.blocks.map(render)}</div>
+
+          {tr.faq && (
+            <section className={`${styles.body} ${styles.faq}`} aria-labelledby="art-faq">
+              <h2 id="art-faq" className={styles.h2}>
+                {labels.faqTitle}
+              </h2>
+              {tr.faq.map((f) => (
+                <div key={f.q}>
+                  <h3 className={styles.h3}>{f.q}</h3>
+                  <p>{f.a}</p>
+                </div>
+              ))}
+            </section>
+          )}
 
           <section className={styles.sources} aria-labelledby="art-sources">
             <h2 id="art-sources" className={styles.h2}>
@@ -172,10 +209,18 @@ export default function LocalizedArticlePage({ slug, locale }: { slug: string; l
           <div className={styles.cta}>
             <h2 className={styles.h2}>{tr.cta?.title ?? labels.ctaTitle}</h2>
             <p>{tr.cta?.text ?? labels.ctaText}</p>
-            <Button href={lk("/kontakt").href} size="lg" arrow={false}>
-              {tr.cta?.label ?? labels.ctaButton}
-              {tag("/kontakt")}
-            </Button>
+            <div className={styles.ctaRow}>
+              <Button href={lk(BOOKING_HREF).href} size="lg" arrow={false}>
+                {tr.cta?.label ?? labels.ctaButton}
+                {tag(BOOKING_HREF)}
+              </Button>
+              <p>
+                {labels.phoneIntro}{" "}
+                <a className={styles.phone} href={siteConfig.contact.phoneHref}>
+                  {siteConfig.contact.phone}
+                </a>
+              </p>
+            </div>
           </div>
         </div>
       </Container>
