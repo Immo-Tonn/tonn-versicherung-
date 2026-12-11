@@ -96,14 +96,14 @@ export const risikovoranfrageEn: ArticleTranslation = {
       "Anonymous preliminary risk assessment (Risikovoranfrage) for PKV and BU: what it is, how it works, what information is needed and where its limits lie.",
   },
   answer:
-    "An anonymous preliminary risk assessment (anonyme Risikovoranfrage) is an enquiry to insurers asking whether, and on what terms, they would insure a person, without giving a name or address. No application and no contract come into being. It helps above all with pre-existing health conditions, but it does not replace the insurer's binding decision on a later application.",
+    "An anonymous preliminary risk assessment (anonyme Risikovoranfrage) is an enquiry to insurers asking whether, and on what terms, they would insure a person, without giving a name or address. No application and no contract come into being. It helps above all with pre-existing health conditions. The insurers’ feedback is a preliminary assessment. If the information in the application matches that of the preliminary enquiry, the decision in our experience usually corresponds to the assessment. It only becomes binding when the insurer accepts the application.",
   blocks: [
     {
       t: "ul",
       items: [
         "Who it is for: people with pre-existing health conditions who want to take out private health insurance or occupational disability insurance.",
         "What it offers: you find out in advance whether, and on what terms, insurers would be likely to accept you, without your name being given.",
-        "What it does not do: it is not a binding commitment and not advice on tariff and terms. The insurer only decides bindingly on the application.",
+        "What it does not do: it is a preliminary assessment, not advice on tariff and terms. In our experience the decision usually corresponds to the assessment if the information matches; it only becomes binding when the application is accepted.",
       ],
     },
     { t: "h2", text: "What a preliminary risk assessment is for" },
@@ -129,11 +129,11 @@ export const risikovoranfrageEn: ArticleTranslation = {
     },
     {
       t: "p",
-      text: "The Verbraucherzentrale consumer advice centre recommends an anonymous preliminary risk assessment, using occupational disability insurance as its example, if difficulties are to be expected because of pre-existing conditions.",
+      text: "The Verbraucherzentrale consumer advice centre recommends an anonymous preliminary risk assessment, using occupational disability insurance as its example, if difficulties are to be expected because of pre-existing conditions. The Verbraucherzentrale mentions as an advantage that, with pre-existing conditions, you do not end up in the insurers’ data records.",
     },
     {
       t: "p",
-      text: "In our experience, an insurer’s response may be binding regarding the assessment of a specific pre-existing condition included in the enquiry. This depends on the wording, the stated conditions and the information submitted. If an insurance application is submitted later, we include this response with it. The response alone does not guarantee acceptance of the application as a whole.",
+      text: "The insurers’ feedback is a preliminary assessment. If the information in the application matches that of the preliminary enquiry, the decision in our experience usually corresponds to the assessment. It only becomes binding when the insurer accepts the application.",
     },
     { t: "h3", text: "Example: back treatment before a BU policy" },
     { t: "p", text: "A person had back treatment some years ago and wants to take out occupational disability insurance. Through the anonymous preliminary assessment, they find out which insurers would accept them without a surcharge, with a surcharge or with a benefit exclusion, and can then submit an application to a suitable provider in a targeted way." },
@@ -144,7 +144,7 @@ export const risikovoranfrageEn: ArticleTranslation = {
     {
       t: "ul",
       items: [
-        "The preliminary risk assessment does not replace an insurance application. The answer relates to the information submitted and the conditions stated in it.",
+        "The feedback is a preliminary assessment and does not replace an insurance application. It only becomes binding when the insurer accepts the application. It relates to the information submitted and the conditions stated in it.",
         "Not every insurer accepts anonymous enquiries. An experienced intermediary generally knows which ones do.",
         "Results can change if your health or your information changes.",
         "It does not replace advice on tariff and terms. Acceptance alone says nothing yet about whether the contract suits you.",
@@ -167,12 +167,12 @@ sourceLabels: [
     "BaFin: private health and long-term care insurance (notes on health questions)",
   ],
   faq: [
-    { q: "What is an anonymous preliminary risk assessment?", a: "In an anonymous preliminary risk assessment, your health information is submitted to several insurers without your name and address. The insurers report back whether, and on what terms, they would accept you: standard acceptance, risk surcharge, benefit exclusion or rejection. Neither an application nor a contract comes into being. Only afterwards do you decide whether to submit an application." },
+    { q: "What is an anonymous preliminary risk assessment?", a: "In an anonymous preliminary risk assessment, your health information is submitted to several insurers without your name and address. The insurers report back whether, and on what terms, they would accept you: standard acceptance, risk surcharge, benefit exclusion or rejection. The feedback is a preliminary assessment; neither an application nor a contract comes into being. Only afterwards do you decide whether to submit an application." },
     { q: "Who is an anonymous preliminary risk assessment worthwhile for?", a: "Above all for people with pre-existing conditions who want to take out private health insurance or occupational disability insurance, including when changing insurer. The Verbraucherzentrale recommends the preliminary enquiry especially if problems are to be feared because of pre-existing conditions. Whether it is worthwhile in your case, we are happy to clarify in a personal conversation." },
     { q: "How does the preliminary risk assessment work and how long does it take?", a: "Your health information is compiled together and submitted to several insurers without name and address. They report back whether and how they would accept the risk. How long this takes depends on how quickly the insurers reply. We therefore cannot promise a fixed duration." },
     { q: "What information and documents are needed?", a: "What is needed is your health information, matching the questions the insurer asks in text form. This includes, for example, doctor visits, diagnoses and treatments. It is best to compile them from your documents and not only from memory. Which documents help in an individual case, we discuss together." },
-    { q: "Is the preliminary risk assessment really anonymous, and who sees the data?", a: "Anonymous means: the information goes to the insurers without your name and without your address. The insurers asked do see your health information, otherwise they could not assess the risk. The Verbraucherzentrale mentions as an advantage that, with your pre-existing conditions, you do not end up in insurers' data records if no contract comes about." },
-    { q: "What if the insurer later asks for different information?", a: "The information in the application must match that of the preliminary enquiry. Under § 19 VVG, you must disclose the circumstances the insurer asks about in text form. If this duty is breached, the insurer can, under certain conditions, withdraw, terminate or adjust the contract. It only makes the binding decision on the application." },
+    { q: "Is the preliminary risk assessment really anonymous, and who sees the data?", a: "Anonymous means: the information goes to the insurers without your name and without your address. The insurers asked do see your health information, otherwise they could not assess the risk. The Verbraucherzentrale mentions as an advantage that, with pre-existing conditions, you do not end up in the insurers’ data records." },
+    { q: "What if the insurer later asks for different information?", a: "The information in the application must match that of the preliminary enquiry. Under § 19 VVG, you must disclose the circumstances the insurer asks about in text form. If this duty is breached, the insurer can, under certain conditions, withdraw, terminate or adjust the contract. If the information matches, the decision in our experience usually corresponds to the assessment. It only becomes binding when the insurer accepts the application." },
     { q: "Does the preliminary risk assessment also apply to term life insurance?", a: "This article describes the preliminary risk assessment for private health insurance and occupational disability insurance. Whether an anonymous preliminary enquiry is possible for term life insurance (Risikolebensversicherung) depends on whether the insurer concerned accepts it. Not every insurer does. What is possible in your case, we clarify in a personal conversation." },
   ],
   cta: { title: "Discuss your situation in person", text: "We clarify together whether an anonymous preliminary risk assessment makes sense for you and how your information is carefully prepared.", label: "Arrange a personal conversation" },
