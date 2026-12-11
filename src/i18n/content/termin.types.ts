@@ -2,6 +2,8 @@
 export type TerminContent = {
   meta: { title: string; description: string; name: string; crumb: string };
   hero: { eyebrow: string; title: string; text: string };
+  /** Seitenlayout: Kurzsatz, kurze Ablaufpunkte, Titel des eingeklappten Blocks und der Buchungsbox */
+  page: { intro: string; short: string[]; moreTitle: string; blockTitle: string };
   about: { title: string; items: string[]; status: string };
   types: { title: string; items: { title: string; text: string }[] };
   languages: { title: string; text: string };
@@ -45,5 +47,7 @@ export type TerminContent = {
     note: string;
     errors: { required: string; email: string; phone: string; privacy: string; slot: string; taken: string; tooMany: string; rate: string; generic: string };
   };
+  /** Seite hinter dem Bestätigungslink aus der E-Mail */
+  confirm: Record<"pending" | "ok" | "already" | "expired" | "inactive" | "invalid" | "rate", { title: string; text: string }> & { button: string; again: string };
   danke: { title: string; eyebrow: string; heading: string; lead: string; next: string; home: string };
 };

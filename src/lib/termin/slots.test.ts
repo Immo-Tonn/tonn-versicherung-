@@ -1,8 +1,8 @@
 // Tests der Zeitberechnung: node --experimental-strip-types --test src/lib/termin/*.test.ts  (npm run test:termin)
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { OPENING_HOURS } from "./config.ts";
-import { addDays, availableSlots, conflicts, isSlotAvailable, utcToZoned, weekday, zonedToUtc, type SlotConfig } from "./slots.ts";
+import { BREAKS, OPENING_HOURS } from "./config.ts";
+import { addDays, availableSlots, conflicts, daySlotGrid, isSlotAvailable, utcToZoned, weekday, zonedToUtc, type SlotConfig } from "./slots.ts";
 
 const TZ = "Europe/Berlin";
 const cfg: SlotConfig = { timeZone: TZ, openingHours: OPENING_HOURS, blockedDates: [], slotStepMinutes: 15, bufferMinutes: 15, minLeadHours: 24, maxDaysAhead: 60 };
@@ -110,4 +110,31 @@ test("Überschneidung", () => {
   assert.equal(conflicts(100 * 60_000, 130 * 60_000, [{ start: 130 * 60_000, end: 160 * 60_000 }], 0), false);
   assert.equal(conflicts(100 * 60_000, 130 * 60_000, [{ start: 129 * 60_000, end: 160 * 60_000 }], 0), true);
   assert.equal(conflicts(100 * 60_000, 130 * 60_000, [{ start: 130 * 60_000, end: 160 * 60_000 }], 15), true);
+});
+
+test("Anzeige-Raster: alle Zeiten der Öffnungszeiten, belegte sind darin enthalten, gesperrte Tage und Sonntage fehlen", () => {
+  const c = { ...cfg, blockedDates: ["2027-01-13"] };
+  const grid = daySlotGrid("2027-01-11", "2027-01-17", 45, c);
+  assert.equal(grid["2027-01-13"], undefined); // gesperrt
+  assert.equal(grid["2027-01-17"], undefined); // Sonntag
+  assert.equal(grid["2027-01-11"][0], "08:00");
+  assert.equal(grid["2027-01-11"].at(-1), "19:15"); // 45 Minuten müssen vor 20:00 enden
+  assert.equal(grid["2027-01-16"].at(-1), "13:15"); // Samstag bis 14:00
+  // jede buchbare Zeit steht im Raster; mit Belegung bleibt das Raster gleich, die buchbaren Zeiten werden weniger
+  const now = at("2027-01-08", "12:00");
+  const busy = [{ start: at("2027-01-12", "10:00"), end: at("2027-01-12", "10:45") }];
+  const free = availableSlots("2027-01-11", "2027-01-17", 45, busy, now, c);
+  assert.ok(free["2027-01-12"].every((t) => grid["2027-01-12"].includes(t)));
+  assert.ok(!free["2027-01-12"].includes("10:00") && grid["2027-01-12"].includes("10:00"));
+});
+
+test("Mittagspause 13:00–14:30: keine Termine, die hineinragen; im Anzeige-Raster bleiben die Zeiten sichtbar", () => {
+  const c = { ...cfg, breaks: BREAKS };
+  const now = at("2027-01-08", "12:00");
+  const free = (minutes: number) => availableSlots("2027-01-11", "2027-01-11", minutes, [], now, c)["2027-01-11"];
+  assert.ok(free(15).includes("12:45") && free(15).includes("14:30"));
+  assert.ok(!free(15).includes("13:00") && !free(15).includes("14:15"));
+  assert.ok(free(45).includes("12:15") && !free(45).includes("12:30"));
+  assert.equal(isSlotAvailable("2027-01-11", "13:30", 15, [], now, c), false); // auch beim Buchen abgelehnt
+  assert.ok(daySlotGrid("2027-01-11", "2027-01-11", 15, c)["2027-01-11"].includes("13:30"));
 });

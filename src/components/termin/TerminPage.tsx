@@ -2,7 +2,6 @@ import k from "@/app/(de)/kontakt/_components/Kontakt.module.css";
 import LocalizedPageJsonLd from "@/components/seo/LocalizedPageJsonLd";
 import PageJsonLd from "@/components/seo/PageJsonLd";
 import Container from "@/components/ui/Container/Container";
-import Photo from "@/components/ui/Photo/Photo";
 import SectionLabel from "@/components/ui/SectionLabel/SectionLabel";
 import { terminContent, terminDe } from "@/i18n/content";
 import { getDictionary } from "@/i18n/dictionaries";
@@ -12,7 +11,7 @@ import styles from "./Termin.module.css";
 
 const PATH = "/termin";
 
-/** Seite „Online-Termin“ (DE/EN/RU): HTML-Text zuerst (Ablauf, Terminarten, Formate, Sprachen, FAQ), darunter das Buchungsformular. */
+/** Seite „Online-Termin“ (DE/EN/RU): links Überschrift, Begrüßung und eingeklappte Infos, rechts sofort die Buchung (mobil darunter). */
 export default function TerminPage({ locale }: { locale: Locale }) {
   const t = locale === "de" ? terminDe : terminContent[locale];
   const crumbs = [{ name: t.meta.crumb, path: PATH }];
@@ -24,85 +23,79 @@ export default function TerminPage({ locale }: { locale: Locale }) {
         <LocalizedPageJsonLd locale={locale} path={PATH} name={t.meta.name} description={t.meta.description} homeName={getDictionary(locale).common.homeName} crumbs={crumbs} faq={t.faq.items} reserveAction={{ name: t.meta.name }} />
       )}
 
-      <section className={k.hero} aria-labelledby="tm-title">
-        <Photo src="/images/kontakt/hero-office.webp" alt="" priority sizes="100vw" className={k.heroBg} imgClassName={k.heroImg} />
-        <div className={k.heroVeil} aria-hidden="true" />
-        <Container className={k.heroInner}>
-          <SectionLabel>{t.hero.eyebrow}</SectionLabel>
-          <h1 id="tm-title" className={k.heroTitle}>
-            {t.hero.title}
-            <i className={k.dot} aria-hidden="true" />
-          </h1>
-          <p className={k.heroText}>{t.hero.text}</p>
-        </Container>
-      </section>
-
-      <section className={styles.info} aria-label={t.about.title}>
+      <section className={styles.top} aria-labelledby="tm-title">
         <Container>
-          <div className={styles.infoGrid}>
-            <div className={styles.block}>
-              <h2>{t.about.title}</h2>
+          <div className={styles.topGrid}>
+            <div className={styles.intro}>
+              <SectionLabel>{t.hero.eyebrow}</SectionLabel>
+              <h1 id="tm-title" className={styles.h1}>
+                {t.hero.title}
+              </h1>
+              <p className={styles.introText}>{t.page.intro}</p>
+              <div className={styles.greeting}>
+                <p className={styles.greetingTitle}>{t.form.welcome.title}</p>
+                <p className={styles.greetingWho}>{t.form.welcome.who}</p>
+              </div>
+            </div>
+
+            <div id="termin-buchen" className={`${k.panel} ${styles.book}`}>
+              <h2 className={styles.bookTitle}>{t.page.blockTitle}</h2>
+              <BookingForm locale={locale} t={t.form} welcome={false} />
+            </div>
+
+            <div className={styles.rest}>
+              <h2 className={styles.shortTitle}>{t.about.title}</h2>
               <ul className={styles.list}>
-                {t.about.items.map((x) => (
+                {t.page.short.map((x) => (
                   <li key={x}>{x}</li>
                 ))}
               </ul>
-              <p className={styles.status}>{t.about.status}</p>
-            </div>
-            <div className={styles.block}>
-              <h2>{t.types.title}</h2>
-              <ul className={styles.list}>
-                {t.types.items.map((x) => (
-                  <li key={x.title}>
-                    <h3>{x.title}</h3>
-                    <p>{x.text}</p>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div className={`${styles.block} ${styles.blockWide}`}>
-              <h2>{t.languages.title}</h2>
-              <p>{t.languages.text}</p>
-              <h2 style={{ marginTop: 28 }}>{t.forWhom.title}</h2>
-              <ul className={styles.list}>
-                {t.forWhom.items.map((x) => (
-                  <li key={x}>{x}</li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </Container>
-      </section>
 
-      <section id="termin-buchen" className={k.formSection} aria-labelledby="tm-form">
-        <div className={k.bg} aria-hidden="true" />
-        <Container className={k.formWrap}>
-          <div className={k.formGrid}>
-            <div className={k.formIntro}>
-              <h2 id="tm-form" className={`h2 ${k.formTitle}`}>
-                {t.form.title}
-                <i className={k.dot} aria-hidden="true" />
-              </h2>
-              <span className={k.cardLine} aria-hidden="true" />
-              <p className={k.formLead}>{t.form.lead}</p>
-            </div>
-            <div className={`${k.panel} ${styles.panelWide}`}>
-              <BookingForm locale={locale} t={t.form} />
-            </div>
-          </div>
-        </Container>
-      </section>
+              {/* Eingeklappte Abschnitte: native details/summary, der Text steht vollständig im HTML (auch für Suchmaschinen) */}
+              <div className={styles.acc}>
+                <details className={styles.accItem}>
+                  <summary>{t.page.moreTitle}</summary>
+                  <div className={styles.accBody}>
+                    <h3>{t.about.title}</h3>
+                    <ul className={styles.list}>
+                      {t.about.items.map((x) => (
+                        <li key={x}>{x}</li>
+                      ))}
+                    </ul>
+                    <p className={styles.status}>{t.about.status}</p>
+                    <h3>{t.types.title}</h3>
+                    <ul className={styles.list}>
+                      {t.types.items.map((x) => (
+                        <li key={x.title}>
+                          <strong>{x.title}</strong>
+                          <p>{x.text}</p>
+                        </li>
+                      ))}
+                    </ul>
+                    <h3>{t.languages.title}</h3>
+                    <p>{t.languages.text}</p>
+                    <h3>{t.forWhom.title}</h3>
+                    <ul className={styles.list}>
+                      {t.forWhom.items.map((x) => (
+                        <li key={x}>{x}</li>
+                      ))}
+                    </ul>
+                  </div>
+                </details>
+              </div>
 
-      <section className={styles.faq} aria-labelledby="tm-faq">
-        <Container>
-          <h2 id="tm-faq">{t.faq.title}</h2>
-          <div className={styles.faqList}>
-            {t.faq.items.map((f) => (
-              <details key={f.q} className={styles.faqItem}>
-                <summary>{f.q}</summary>
-                <p>{f.a}</p>
-              </details>
-            ))}
+              <h2 className={styles.faqTitle}>{t.faq.title}</h2>
+              <div className={styles.acc}>
+                {t.faq.items.map((f) => (
+                  <details key={f.q} className={styles.accItem}>
+                    <summary>{f.q}</summary>
+                    <div className={styles.accBody}>
+                      <p>{f.a}</p>
+                    </div>
+                  </details>
+                ))}
+              </div>
+            </div>
           </div>
         </Container>
       </section>

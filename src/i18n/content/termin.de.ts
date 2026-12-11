@@ -10,8 +10,9 @@ export const terminDe: TerminContent = {
   hero: {
     eyebrow: "Persönlich in Münster oder online",
     title: "Online-Termin vereinbaren",
-    text: "Wählen Sie die Art des Gesprächs und einen passenden Zeitpunkt. Andreas Tonn bestätigt Ihren Termin persönlich per E-Mail.",
+    text: "Wählen Sie die Art des Gesprächs und einen passenden Zeitpunkt. Sie bestätigen Ihren Termin per E-Mail.",
   },
+  page: { intro: "Im Kurzgespräch (15 Minuten) lernen wir uns unverbindlich kennen, im Beratungsgespräch (45 Minuten) besprechen wir Ihre Absicherung ausführlich.", short: ["Sie schildern Ihre Situation und Ihre Fragen.", "Andreas Tonn erklärt die Zusammenhänge verständlich.", "Gemeinsam klären wir mögliche nächste Schritte. Das Gespräch ist unverbindlich."], moreTitle: "Mehr zum Termin", blockTitle: "Termin auswählen" },
   about: {
     title: "Was bei dem Termin passiert",
     items: [
@@ -42,8 +43,8 @@ export const terminDe: TerminContent = {
   faq: {
     title: "Häufige Fragen zum Termin",
     items: [
-      { q: "Wie schnell erhalte ich eine Bestätigung?", a: "Andreas Tonn bestätigt jeden Termin persönlich per E-Mail, in der Regel zeitnah. Bis zur Entscheidung, höchstens 72 Stunden, ist der gewählte Zeitraum für Sie reserviert. Wird er nicht bestätigt, erhalten Sie eine Nachricht mit der Bitte, einen anderen Zeitpunkt zu wählen." },
-      { q: "Ist die Terminanfrage verbindlich?", a: "Nein. Ihre Anfrage ist unverbindlich. Der Termin steht fest, sobald Sie die Bestätigung per E-Mail erhalten haben. Dazu bekommen Sie eine Kalenderdatei (.ics)." },
+      { q: "Wie wird mein Termin bestätigt?", a: "Sie bestätigen Ihren Termin per E-Mail: Direkt nach dem Absenden erhalten Sie eine Nachricht mit einem Link. Die gewählte Zeit ist 30 Minuten für Sie reserviert. Klicken Sie den Link nicht rechtzeitig an, wird die Zeit wieder angeboten und Sie können neu wählen." },
+      { q: "Ist der Termin verbindlich?", a: "Das Gespräch ist unverbindlich. Der Termin steht fest, sobald Sie ihn über den Link in der E-Mail bestätigt haben. Danach erhalten Sie eine Bestätigung mit Kalenderdatei (.ics)." },
       { q: "Kann ich den Termin ändern oder absagen?", a: "Ja. Rufen Sie uns an oder antworten Sie auf die Bestätigungs-E-Mail. Einen Tag vor dem Termin erinnern wir Sie per E-Mail." },
       { q: "Welche Daten werden gespeichert?", a: "Wir speichern Name, Telefonnummer, E-Mail-Adresse, die gewählte Terminart, den Wunschtermin und einen optionalen Kommentar, um den Termin zu organisieren. Die Daten werden nach spätestens 12 Monaten gelöscht. Bitte geben Sie keine Gesundheitsdaten an. Näheres steht in der Datenschutzerklärung." },
       { q: "Was muss ich vorbereiten?", a: "Für das Kurzgespräch ist nichts nötig. Für ein Beratungsgespräch hilft es, vorhandene Unterlagen (zum Beispiel Ihren aktuellen Versicherungsschein) bereitzuhalten. Sie müssen diese aber nicht vorab senden." },
@@ -52,7 +53,7 @@ export const terminDe: TerminContent = {
   form: {
     title: "Termin auswählen",
     lead: "Drei Schritte, etwa zwei Minuten.",
-    welcome: { title: "Herzlich willkommen!", p1: "Im Kurzgespräch (15 Minuten) lernen wir uns unverbindlich kennen. Sie schildern Ihre Situation und stellen Ihre ersten Fragen. Im Beratungsgespräch (45 Minuten) besprechen wir Ihre Absicherung ausführlich: Leistungen, Beiträge und mögliche nächste Schritte. Verglichen werden die Tarife der Versicherer, mit denen wir zusammenarbeiten.", p2: "Sie können unser Gespräch bequem online per Video führen, telefonisch oder bei uns im Büro (Sessendrupweg 54, 48161 Münster). Das passende Format besprechen wir bei der Bestätigung Ihres Termins.", sign: "Ich freue mich auf unser Gespräch!", who: "Andreas Tonn, Versicherungsvertreter (Mehrfachagent) nach § 34d GewO", more: "Mehr", less: "Weniger" },
+    welcome: { title: "Herzlich willkommen!", p1: "Im Kurzgespräch (15 Minuten) lernen wir uns unverbindlich kennen. Sie schildern Ihre Situation und stellen Ihre ersten Fragen. Im Beratungsgespräch (45 Minuten) besprechen wir Ihre Absicherung ausführlich: Leistungen, Beiträge und mögliche nächste Schritte. Verglichen werden die Tarife der Versicherer, mit denen wir zusammenarbeiten.", p2: "Sie können unser Gespräch bequem online per Video führen, telefonisch oder bei uns im Büro (Sessendrupweg 54, 48161 Münster). Das passende Format können Sie uns nach der Bestätigung per E-Mail mitteilen.", sign: "Ich freue mich auf unser Gespräch!", who: "Andreas Tonn, Versicherungsvertreter (Mehrfachagent) nach § 34d GewO", more: "Mehr", less: "Weniger" },
     steps: { type: "Art des Termins", date: "Datum und Uhrzeit", contact: "Ihre Kontaktdaten" },
     minutes: "{n} Minuten",
     tzNote: "Alle Zeiten in deutscher Ortszeit (Europe/Berlin).",
@@ -79,10 +80,10 @@ export const terminDe: TerminContent = {
     privacyBefore: "Ich habe die ",
     privacyLink: "Datenschutzerklärung",
     privacyAfter: " zur Kenntnis genommen. *",
-    submit: "Termin anfragen",
+    submit: "Termin reservieren",
     sending: "Wird gesendet …",
     required: "* Pflichtfelder",
-    note: "Ihre Anfrage ist unverbindlich. Der Termin steht fest, sobald Andreas Tonn ihn per E-Mail bestätigt hat.",
+    note: "Das Gespräch ist unverbindlich. Sie erhalten eine E-Mail und bestätigen Ihren Termin innerhalb von 30 Minuten.",
     errors: {
       required: "Bitte füllen Sie dieses Feld aus.",
       email: "Bitte geben Sie eine gültige E-Mail-Adresse an.",
@@ -90,17 +91,28 @@ export const terminDe: TerminContent = {
       privacy: "Bitte bestätigen Sie, dass Sie die Datenschutzerklärung zur Kenntnis genommen haben.",
       slot: "Bitte wählen Sie Datum und Uhrzeit.",
       taken: "Dieser Zeitpunkt wurde soeben vergeben. Bitte wählen Sie einen anderen.",
-      tooMany: "Es liegen bereits mehrere offene Anfragen von dieser E-Mail-Adresse vor. Bitte warten Sie die Antwort ab.",
+      tooMany: "Es warten bereits zwei Termine auf Ihre Bestätigung. Bitte nutzen Sie den Link in der E-Mail oder versuchen Sie es in 30 Minuten erneut.",
       rate: "Zu viele Anfragen. Bitte versuchen Sie es in einigen Minuten erneut.",
       generic: "Ihre Anfrage konnte nicht gesendet werden. Bitte versuchen Sie es erneut oder [rufen Sie uns direkt an].",
     },
   },
+  confirm: {
+    pending: { title: "Termin wird bestätigt …", text: "Einen Moment bitte. Falls nichts passiert, klicken Sie auf die Schaltfläche." },
+    ok: { title: "Ihr Termin ist bestätigt", text: "Vielen Dank! Sie erhalten die Bestätigung mit Kalenderdatei per E-Mail." },
+    already: { title: "Bereits bestätigt", text: "Dieser Termin ist schon bestätigt. Sie müssen nichts weiter tun." },
+    expired: { title: "Die Reservierung ist abgelaufen", text: "Der Link war 30 Minuten gültig, oder die Zeit ist inzwischen vergeben. Bitte wählen Sie Ihren Termin neu." },
+    inactive: { title: "Termin nicht mehr aktiv", text: "Dieser Termin wurde geändert oder abgesagt. Bitte wählen Sie eine neue Zeit." },
+    invalid: { title: "Link ungültig", text: "Dieser Link ist nicht gültig. Bitte wählen Sie Ihren Termin neu." },
+    rate: { title: "Zu viele Versuche", text: "Bitte öffnen Sie den Link in einigen Minuten erneut." },
+    button: "Termin bestätigen",
+    again: "Neue Zeit wählen",
+  },
   danke: {
     title: "Vielen Dank | TONN",
-    eyebrow: "Anfrage gesendet",
-    heading: "Vielen Dank! Ihre Terminanfrage ist eingegangen.",
-    lead: "Andreas Tonn prüft Ihre Anfrage und bestätigt den Termin persönlich per E-Mail. Der gewählte Zeitraum ist bis dahin für Sie reserviert.",
-    next: "Sie müssen vorerst nichts weiter tun. Nach der Bestätigung erhalten Sie die Details und eine Kalenderdatei.",
+    eyebrow: "Fast geschafft",
+    heading: "Bitte bestätigen Sie Ihren Termin per E-Mail.",
+    lead: "Wir haben Ihnen soeben eine E-Mail mit einem Link geschickt. Die gewählte Zeit ist 30 Minuten für Sie reserviert.",
+    next: "Erst mit Ihrem Klick auf den Link steht der Termin fest. Bitte schauen Sie auch in den Spam-Ordner.",
     home: "Zur Startseite",
   },
 };

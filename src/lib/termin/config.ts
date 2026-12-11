@@ -23,6 +23,9 @@ export const OPENING_HOURS: Record<number, [string, string][]> = {
   6: [["08:00", "14:00"]],
 };
 
+/** Pausen an jedem Öffnungstag (Mittagspause): Termine dürfen sich damit nicht überschneiden; die Zeiten erscheinen im Formular ausgegraut. */
+export const BREAKS: [string, string][] = [["13:00", "14:30"]];
+
 /**
  * Gesperrte Tage (JJJJ-MM-TT): Urlaub und Feiertage (NRW). Die Liste von Zeit zu Zeit ergänzen (Urlaub hier eintragen).
  * Feiertage 2026/2027 (NRW): Neujahr, Karfreitag, Ostermontag, 1. Mai, Christi Himmelfahrt, Pfingstmontag, Fronleichnam, Tag der Deutschen Einheit, Allerheiligen, Weihnachten.
@@ -47,6 +50,9 @@ export const BLOCKED_DATES: string[] = [
   "2027-12-31",
 ];
 
+/** So lange (Minuten) ist ein Zeitraum nach dem Absenden reserviert; in dieser Zeit muss der Kunde den Link in seiner E-Mail anklicken. */
+export const HOLD_MINUTES = 30;
+
 export const TERMIN_CONFIG = {
   /** Raster der angebotenen Startzeiten in Minuten */
   slotStepMinutes: 15,
@@ -54,18 +60,14 @@ export const TERMIN_CONFIG = {
   bufferMinutes: 15,
   /** frühestens in so vielen Stunden */
   minLeadHours: 24,
-  /** höchstens so viele Tage im Voraus */
-  maxDaysAhead: 60,
-  /** Anfragen im Status "angefragt" blockieren den Zeitraum so lange (Stunden), danach verfällt die Anfrage */
-  pendingHours: 72,
-  /** Gültigkeit der Links in der E-Mail an Andreas Tonn (Tage); mindestens so lang wie pendingHours */
-  actionLinkDays: 4,
+  /** höchstens so viele Tage im Voraus (3 Monate) */
+  maxDaysAhead: 92,
   /** Erinnerung an den Kunden so viele Stunden vor dem Termin */
   reminderHoursBefore: 24,
   /** Aufbewahrung der Anfragen in Monaten (ab Termin- bzw. Anfragedatum, je nachdem, was später ist), danach automatische Löschung */
   retentionMonths: 12,
-  /** höchstens so viele offene Anfragen je E-Mail-Adresse */
-  maxOpenPerEmail: 3,
+  /** höchstens so viele gleichzeitig offene Reservierungen je E-Mail-Adresse und je IP-Adresse */
+  maxHolds: 2,
 } as const;
 
 export const LIMITS = { name: 100, email: 200, phone: 40, comment: 1000 } as const;

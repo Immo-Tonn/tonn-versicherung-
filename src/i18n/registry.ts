@@ -67,6 +67,7 @@ export const routes: RouteEntry[] = [
   { path: "/termin", status: { ...de, en: "live", ru: "live" } },
   { path: "/termin/danke", status: { ...de, en: "live", ru: "live" }, noindex: true },
   { path: "/termin/aktion", status: { ...de }, noindex: true },
+  { path: "/termin/bestaetigen", status: { ...de }, noindex: true },
   // Impressum/Datenschutz bleiben vorerst nur deutsch
   { path: "/impressum", status: { ...de } },
   { path: "/datenschutz", status: { ...de } },

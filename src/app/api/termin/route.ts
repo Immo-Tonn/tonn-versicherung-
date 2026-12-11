@@ -6,7 +6,7 @@ export const dynamic = "force-dynamic";
 const noStore = { "Cache-Control": "no-store" };
 const json = (body: unknown, status = 200) => NextResponse.json(body, { status, headers: noStore });
 
-/** Terminanfrage. Antworten enthalten keine Personendaten; es wird nichts davon geloggt. */
+/** Termin reservieren (der Kunde bestätigt anschließend per E-Mail). Antworten enthalten keine Personendaten; es wird nichts davon geloggt. */
 export async function POST(req: Request) {
   let body: Record<string, unknown>;
   try {
@@ -18,7 +18,7 @@ export async function POST(req: Request) {
   // Honeypot: Bots füllen das versteckte Feld aus; still als Erfolg behandeln, nichts speichern oder senden.
   if (typeof body.website === "string" && body.website.trim() !== "") return json({ ok: true });
   if (rateLimited(`termin:${clientIp(req)}`, 5, 10 * 60_000)) return json({ ok: false, error: "rate" }, 429);
-  const result = await submitBooking(parseBooking(body));
+  const result = await submitBooking(parseBooking(body), Date.now(), clientIp(req));
   if (result.ok) return json({ ok: true });
   switch (result.error) {
     case "invalid":

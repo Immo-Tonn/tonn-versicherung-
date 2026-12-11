@@ -10,8 +10,9 @@ export const terminEn: TerminContent = {
   hero: {
     eyebrow: "In person in Münster or online",
     title: "Book an online appointment",
-    text: "Choose the type of conversation and a suitable time. Andreas Tonn confirms your appointment personally by e-mail.",
+    text: "Choose the type of conversation and a suitable time. You confirm your appointment by e-mail.",
   },
+  page: { intro: "In the short call (15 minutes) we get to know each other without obligation; in the consultation (45 minutes) we discuss your cover in detail.", short: ["You describe your situation and your questions.", "Andreas Tonn explains the connections clearly.", "Together we clarify possible next steps. The conversation is non-binding."], moreTitle: "More about the appointment", blockTitle: "Choose an appointment" },
   about: {
     title: "What happens at the appointment",
     items: [
@@ -42,8 +43,8 @@ export const terminEn: TerminContent = {
   faq: {
     title: "Frequently asked questions about the appointment",
     items: [
-      { q: "How quickly will I receive a confirmation?", a: "Andreas Tonn confirms every appointment personally by e-mail, usually promptly. Until a decision is made, for 72 hours at most, the time you chose is reserved for you. If it is not confirmed, you receive a message asking you to choose another time." },
-      { q: "Is the appointment request binding?", a: "No. Your request is non-binding. The appointment is fixed as soon as you have received the confirmation by e-mail, together with a calendar file (.ics)." },
+      { q: "How is my appointment confirmed?", a: "You confirm your appointment by e-mail: right after sending you receive a message with a link. The time you chose is reserved for you for 30 minutes. If you do not click the link in time, the time is offered again and you can choose anew." },
+      { q: "Is the appointment binding?", a: "The conversation is non-binding. The appointment is fixed as soon as you have confirmed it via the link in the e-mail. You then receive a confirmation with a calendar file (.ics)." },
       { q: "Can I change or cancel the appointment?", a: "Yes. Call us or reply to the confirmation e-mail. We send you a reminder by e-mail one day before the appointment." },
       { q: "Which data is stored?", a: "We store your name, phone number, e-mail address, the chosen appointment type, your preferred time and an optional comment in order to organise the appointment. The data is deleted after 12 months at the latest. Please do not enter any health data. Further information is in the privacy policy." },
       { q: "What do I need to prepare?", a: "Nothing is needed for the short call. For a consultation it helps to have existing documents ready, for example your current insurance policy. You do not have to send them in advance." },
@@ -52,7 +53,7 @@ export const terminEn: TerminContent = {
   form: {
     title: "Choose an appointment",
     lead: "Three steps, about two minutes.",
-    welcome: { title: "Welcome!", p1: "In the short call (15 minutes) we get to know each other without obligation. You describe your situation and ask your first questions. In the consultation (45 minutes) we discuss your cover in detail: benefits, premiums and possible next steps. The tariffs of the insurers we work with are compared.", p2: "You can hold our conversation conveniently online by video, by phone or at our office (Sessendrupweg 54, 48161 Münster). We will agree on the suitable format when we confirm your appointment.", sign: "I look forward to our conversation!", who: "Andreas Tonn, insurance agent (multi-agent, Mehrfachagent) under § 34d GewO", more: "More", less: "Less" },
+    welcome: { title: "Welcome!", p1: "In the short call (15 minutes) we get to know each other without obligation. You describe your situation and ask your first questions. In the consultation (45 minutes) we discuss your cover in detail: benefits, premiums and possible next steps. The tariffs of the insurers we work with are compared.", p2: "You can hold our conversation conveniently online by video, by phone or at our office (Sessendrupweg 54, 48161 Münster). After the confirmation you can tell us the suitable format by e-mail.", sign: "I look forward to our conversation!", who: "Andreas Tonn, insurance agent (multi-agent, Mehrfachagent) under § 34d GewO", more: "More", less: "Less" },
     steps: { type: "Type of appointment", date: "Date and time", contact: "Your contact details" },
     minutes: "{n} minutes",
     tzNote: "All times are German local time (Europe/Berlin).",
@@ -79,10 +80,10 @@ export const terminEn: TerminContent = {
     privacyBefore: "I have taken note of the ",
     privacyLink: "privacy policy (German)",
     privacyAfter: ". *",
-    submit: "Request appointment",
+    submit: "Reserve appointment",
     sending: "Sending …",
     required: "* Required fields",
-    note: "Your request is non-binding. The appointment is fixed as soon as Andreas Tonn has confirmed it by e-mail.",
+    note: "The conversation is non-binding. You receive an e-mail and confirm your appointment within 30 minutes.",
     errors: {
       required: "Please fill in this field.",
       email: "Please enter a valid e-mail address.",
@@ -90,17 +91,28 @@ export const terminEn: TerminContent = {
       privacy: "Please confirm that you have taken note of the privacy policy.",
       slot: "Please choose a date and time.",
       taken: "This time has just been taken. Please choose another one.",
-      tooMany: "There are already several open requests from this e-mail address. Please wait for the reply.",
+      tooMany: "Two appointments are already waiting for your confirmation. Please use the link in the e-mail or try again in 30 minutes.",
       rate: "Too many requests. Please try again in a few minutes.",
       generic: "Your request could not be sent. Please try again or [call us directly].",
     },
   },
+  confirm: {
+    pending: { title: "Confirming your appointment …", text: "One moment, please. If nothing happens, click the button." },
+    ok: { title: "Your appointment is confirmed", text: "Thank you! You will receive the confirmation with a calendar file by e-mail." },
+    already: { title: "Already confirmed", text: "This appointment is already confirmed. You do not need to do anything else." },
+    expired: { title: "The reservation has expired", text: "The link was valid for 30 minutes, or the time has been taken in the meantime. Please choose your appointment again." },
+    inactive: { title: "Appointment no longer active", text: "This appointment has been changed or cancelled. Please choose a new time." },
+    invalid: { title: "Invalid link", text: "This link is not valid. Please choose your appointment again." },
+    rate: { title: "Too many attempts", text: "Please open the link again in a few minutes." },
+    button: "Confirm appointment",
+    again: "Choose a new time",
+  },
   danke: {
     title: "Thank you | TONN",
-    eyebrow: "Request sent",
-    heading: "Thank you! Your appointment request has been received.",
-    lead: "Andreas Tonn will review your request and confirm the appointment personally by e-mail. The time you chose is reserved for you until then.",
-    next: "You do not need to do anything for now. After the confirmation you will receive the details and a calendar file.",
+    eyebrow: "Almost done",
+    heading: "Please confirm your appointment by e-mail.",
+    lead: "We have just sent you an e-mail with a link. The time you chose is reserved for you for 30 minutes.",
+    next: "The appointment is only fixed once you click the link. Please also check your spam folder.",
     home: "To the homepage",
   },
 };

@@ -14,12 +14,12 @@ import { typeLabels, type L } from "@/lib/termin/labels";
 import { validateBooking, type BookingErrors } from "@/lib/termin/validate";
 import styles from "./Termin.module.css";
 
-type Props = { locale: L; t: TerminContent["form"]; /** wird nach erfolgreichem Absenden aufgerufen (z. B. Fenster schließen) */ onDone?: () => void };
-type SlotsResponse = { ok: boolean; days?: Record<string, string[]>; from?: string; to?: string };
+type Props = { locale: L; t: TerminContent["form"]; /** Begrüßung über den Karten anzeigen (im Fenster ja, auf der Seite steht sie links) */ welcome?: boolean; /** wird nach erfolgreichem Absenden aufgerufen (z. B. Fenster schließen) */ onDone?: () => void };
+type SlotsResponse = { ok: boolean; days?: Record<string, string[]>; grid?: Record<string, string[]>; from?: string; to?: string };
 
 const INTL: Record<L, string> = { de: "de-DE", en: "en-GB", ru: "ru-RU" };
 const asDate = (d: string) => new Date(`${d}T00:00:00Z`);
-export default function BookingForm({ locale, t, onDone }: Props) {
+export default function BookingForm({ locale, t, onDone, welcome = true }: Props) {
   const router = useRouter();
   const uid = useId();
   const id = (x: string) => `${uid}-${x}`;
@@ -42,6 +42,7 @@ export default function BookingForm({ locale, t, onDone }: Props) {
   const formRef = useRef<HTMLFormElement>(null);
 
   const [days, setDays] = useState<Record<string, string[]> | null>(null);
+  const [grid, setGrid] = useState<Record<string, string[]>>({}); // alle Zeiten eines Tages (belegte erscheinen ausgegraut)
   const [range, setRange] = useState<{ from: string; to: string } | null>(null);
   const [slotError, setSlotError] = useState(false);
   const [month, setMonth] = useState(""); // angezeigter Monat "JJJJ-MM"
@@ -61,6 +62,7 @@ export default function BookingForm({ locale, t, onDone }: Props) {
       .then((d) => {
         if (!d.ok || !d.days || !d.from || !d.to) throw new Error("slots");
         setDays(d.days);
+        setGrid(d.grid ?? d.days);
         setRange({ from: d.from, to: d.to });
         setSlotError(false);
         // Gewählten Tag und gewählte Zeit nur behalten, wenn sie weiterhin buchbar sind
@@ -157,22 +159,24 @@ export default function BookingForm({ locale, t, onDone }: Props) {
 
   return (
     <form ref={formRef} className={k.form} onSubmit={onSubmit} noValidate>
-      <section className={styles.welcome} aria-labelledby={id("welcome")}>
-        <h3 id={id("welcome")} className={styles.welcomeTitle}>
-          {t.welcome.title}
-        </h3>
-        <p>{t.welcome.p1}</p>
-        <p id={id("welcome-more")} className={`${styles.welcomeMore} ${more ? styles.welcomeMoreOpen : ""}`}>
-          {t.welcome.p2}
-        </p>
-        <button type="button" className={styles.welcomeToggle} onClick={() => setMore((v) => !v)} aria-expanded={more} aria-controls={id("welcome-more")}>
-          {more ? t.welcome.less : t.welcome.more}
-        </button>
-        <p className={styles.welcomeSign}>
-          {t.welcome.sign}
-          <span>{t.welcome.who}</span>
-        </p>
-      </section>
+      {welcome && (
+        <section className={styles.welcome} aria-labelledby={id("welcome")}>
+          <h3 id={id("welcome")} className={styles.welcomeTitle}>
+            {t.welcome.title}
+          </h3>
+          <p className={`${styles.welcomeLead} ${more ? styles.welcomeLeadOpen : ""}`}>{t.welcome.p1}</p>
+          <button type="button" className={styles.welcomeToggle} onClick={() => setMore((v) => !v)} aria-expanded={more} aria-controls={id("welcome-more")}>
+            {more ? t.welcome.less : t.welcome.more}
+          </button>
+          <div id={id("welcome-more")} className={`${styles.welcomeMore} ${more ? styles.welcomeMoreOpen : ""}`}>
+            <p>{t.welcome.p2}</p>
+            <p className={styles.welcomeSign}>
+              {t.welcome.sign}
+              <span>{t.welcome.who}</span>
+            </p>
+          </div>
+        </section>
+      )}
 
       <fieldset className={k.topics}>
         <legend className={k.legend}>1. {t.steps.type}</legend>
@@ -246,12 +250,15 @@ export default function BookingForm({ locale, t, onDone }: Props) {
                 <>
                   <p className={styles.timesTitle}>{t.timesFor.replace("{day}", selectedDay)}</p>
                   <div className={styles.times} role="radiogroup" aria-label={t.time}>
-                    {days[date].map((x) => (
-                      <label key={x} className={`${styles.chip} ${time === x ? styles.chipOn : ""}`}>
-                        <input type="radio" name="time" value={x} checked={time === x} onChange={() => setTime(x)} />
-                        <span>{x}</span>
-                      </label>
-                    ))}
+                    {(grid[date] ?? days[date]).map((x) => {
+                      const free = days[date].includes(x);
+                      return (
+                        <label key={x} className={`${styles.chip} ${free ? styles.chipFree : styles.chipOff} ${time === x ? styles.chipOn : ""}`}>
+                          <input type="radio" name="time" value={x} checked={time === x} disabled={!free} onChange={() => setTime(x)} />
+                          <span>{x}</span>
+                        </label>
+                      );
+                    })}
                   </div>
                 </>
               ) : (

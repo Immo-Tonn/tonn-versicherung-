@@ -4,6 +4,8 @@ import type { OPENING_HOURS as OpeningHoursType } from "./config.ts";
 export type SlotConfig = {
   timeZone: string;
   openingHours: typeof OpeningHoursType;
+  /** Pausen an jedem Tag, z. B. Mittagspause */
+  breaks?: readonly (readonly [string, string])[];
   blockedDates: readonly string[];
   slotStepMinutes: number;
   bufferMinutes: number;
@@ -74,11 +76,25 @@ export function isSlotAvailable(date: string, time: string, minutes: number, bus
   const startMin = toMin(time);
   if (startMin % cfg.slotStepMinutes !== 0) return false;
   if (!windows.some(([a, b]) => startMin >= toMin(a) && startMin + minutes <= toMin(b))) return false;
+  if (cfg.breaks?.some(([a, b]) => startMin < toMin(b) && startMin + minutes > toMin(a))) return false;
   const start = zonedToUtc(date, time, cfg.timeZone);
   const end = start + minutes * 60_000;
   if (start < now + cfg.minLeadHours * 3_600_000) return false;
   if (start > now + cfg.maxDaysAhead * 86_400_000) return false;
   return !conflicts(start, end, busy, cfg.bufferMinutes);
+}
+
+/** Alle Startzeiten innerhalb der Öffnungszeiten je Tag (ohne Belegung und Vorlaufzeit), nur für die Anzeige: belegte Zeiten erscheinen im Formular ausgegraut. Gesperrte Tage fehlen. */
+export function daySlotGrid(from: string, to: string, minutes: number, cfg: SlotConfig): Record<string, string[]> {
+  const out: Record<string, string[]> = {};
+  for (let d = from, guard = 0; d <= to && guard < 400; d = addDays(d, 1), guard++) {
+    const windows = cfg.openingHours[weekday(d)];
+    if (!windows || cfg.blockedDates.includes(d)) continue;
+    const times: string[] = [];
+    for (const [a, b] of windows) for (let m = toMin(a); m + minutes <= toMin(b); m += cfg.slotStepMinutes) times.push(fromMin(m));
+    if (times.length) out[d] = times;
+  }
+  return out;
 }
 
 /** Alle buchbaren Startzeiten je Tag ab `from` bis `to` (jeweils einschließlich, Ortsdaten); Tage ohne Zeiten fehlen. */

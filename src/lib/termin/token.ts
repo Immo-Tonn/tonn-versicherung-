@@ -1,8 +1,8 @@
-// Signierte Links (HMAC-SHA256) für die Entscheidung von Andreas Tonn: kein Login, begrenzte Gültigkeit, keine Personendaten im Link.
+// Signierte Links (HMAC-SHA256): Bestätigung durch den Kunden, Verschieben/Absagen durch das Büro. Kein Login, begrenzte Gültigkeit, keine Personendaten im Link.
 import { createHmac, timingSafeEqual } from "node:crypto";
 
-export type TokenAction = "bestaetigen" | "ablehnen" | "vorschlag";
-export const TOKEN_ACTIONS: readonly TokenAction[] = ["bestaetigen", "ablehnen", "vorschlag"];
+export type TokenAction = "kunde" | "verschieben" | "absagen";
+export const TOKEN_ACTIONS: readonly TokenAction[] = ["kunde", "verschieben", "absagen"];
 
 const b64 = (b: Buffer) => b.toString("base64url");
 
@@ -16,6 +16,9 @@ function secret(): string {
 
 const sign = (payload: string) => b64(createHmac("sha256", secret()).update(payload).digest());
 
+/** Nicht umkehrbarer Prüfwert (z. B. der IP-Adresse für das Reservierungslimit); der Klartext wird nicht gespeichert. */
+export const fingerprint = (value: string): string => sign(`fp:${value}`);
+
 /** Token: `<id>.<aktion>.<ablauf in Sekunden>.<signatur>` (id = zufällige Kennung, enthält keine Personendaten) */
 export function createToken(id: string, action: TokenAction, expiresAtMs: number): string {
   const exp = Math.floor(expiresAtMs / 1000);
@@ -23,7 +26,7 @@ export function createToken(id: string, action: TokenAction, expiresAtMs: number
   return `${payload}.${sign(payload)}`;
 }
 
-export type TokenCheck = { ok: true; id: string; action: TokenAction } | { ok: false; reason: "format" | "signature" | "expired" };
+export type TokenCheck = { ok: true; id: string; action: TokenAction } | { ok: false; reason: "format" | "signature" } | { ok: false; reason: "expired"; id: string; action: TokenAction };
 
 export function verifyToken(token: unknown, now = Date.now()): TokenCheck {
   if (typeof token !== "string" || token.length > 200) return { ok: false, reason: "format" };
@@ -40,6 +43,6 @@ export function verifyToken(token: unknown, now = Date.now()): TokenCheck {
   const a = Buffer.from(sig);
   const b = Buffer.from(expected);
   if (a.length !== b.length || !timingSafeEqual(a, b)) return { ok: false, reason: "signature" };
-  if (Number(exp) * 1000 < now) return { ok: false, reason: "expired" };
+  if (Number(exp) * 1000 < now) return { ok: false, reason: "expired", id, action: action as TokenAction };
   return { ok: true, id, action: action as TokenAction };
 }

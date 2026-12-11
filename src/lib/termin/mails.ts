@@ -1,10 +1,9 @@
 // Texte der E-Mails (Andreas Tonn: Deutsch; Kunde: Sprache der Beratung de/en/ru). Keine Werbeaussagen.
 import { buildIcs } from "./ics.ts";
 import { typeLabels, type L } from "./labels.ts";
-import { MEETING_TYPES, TIME_ZONE } from "./config.ts";
+import { HOLD_MINUTES, MEETING_TYPES, TIME_ZONE } from "./config.ts";
 import type { Mail } from "./mail.ts";
 import type { Termin } from "./store.ts";
-import type { TokenAction } from "./token.ts";
 
 export const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? "https://tonn-versicherung.de";
 const OFFICE = { phone: "0251 62560763", mobile: "0174 3454419", email: "andreas@tonn-versicherung.de", address: "Sessendrupweg 54, 48161 Münster" };
@@ -22,8 +21,10 @@ const tzNote: Record<L, string> = { de: "(deutsche Ortszeit)", en: "(German loca
 const lang = (t: Termin): L => (t.ui_locale === "en" || t.ui_locale === "ru" ? t.ui_locale : "de");
 const minutes = (t: Termin) => MEETING_TYPES[t.type].minutes;
 
-// ---- E-Mail an Andreas Tonn ----
-export function mailToAndreas(t: Termin, links: Record<TokenAction, string>, validUntilMs: number): Mail {
+const button = (href: string, label: string, bg: string) => `<a href="${esc(href)}" style="display:inline-block;margin:4px 8px 4px 0;padding:11px 18px;background:${bg};color:#ffffff;text-decoration:none;border-radius:4px;font-weight:bold">${esc(label)}</a>`;
+
+// ---- E-Mail an Andreas Tonn (nach der Bestätigung durch den Kunden) ----
+export function mailToOffice(t: Termin, links: { verschieben: string; absagen: string }): Mail {
   const rows: [string, string][] = [
     ["Termin", `${whenText(t.start_utc, "de")} (${minutes(t)} Minuten)`],
     ["Art", `${typeLabels.de[t.type]} (${minutes(t)} Min.)`],
@@ -33,25 +34,13 @@ export function mailToAndreas(t: Termin, links: Record<TokenAction, string>, val
     ["Kommentar", t.comment || "–"],
     ["Seitensprache", t.ui_locale],
   ];
-  const until = new Intl.DateTimeFormat("de-DE", { timeZone: TIME_ZONE, dateStyle: "short", timeStyle: "short" }).format(new Date(validUntilMs));
-  const text = [
-    "Neue Terminanfrage über die Website.",
-    "",
-    ...rows.map(([k, v]) => `${k}: ${v}`),
-    "",
-    `Bestätigen: ${links.bestaetigen}`,
-    `Ablehnen: ${links.ablehnen}`,
-    `Anderen Zeitpunkt vorschlagen: ${links.vorschlag}`,
-    "",
-    `Die Links sind bis ${until} Uhr gültig. Danach verfällt die Anfrage und der Zeitraum wird wieder angeboten.`,
-  ].join("\n");
-  const btn = (href: string, label: string, bg: string) => `<a href="${esc(href)}" style="display:inline-block;margin:4px 8px 4px 0;padding:11px 18px;background:${bg};color:#ffffff;text-decoration:none;border-radius:4px;font-weight:bold">${esc(label)}</a>`;
+  const info = "Der Kunde hat den Termin per E-Mail bestätigt. Sie müssen nichts bestätigen. Nur falls der Termin nicht passt:";
+  const text = ["Neuer Termin über die Website.", "", ...rows.map(([k, v]) => `${k}: ${v}`), "", info, `Verschieben: ${links.verschieben}`, `Absagen: ${links.absagen}`].join("\n");
   const html =
-    `<div style="font-family:Arial,sans-serif;font-size:14px;color:#0b2540"><p><strong>Neue Terminanfrage über die Website</strong></p>` +
+    `<div style="font-family:Arial,sans-serif;font-size:14px;color:#0b2540"><p><strong>Neuer Termin über die Website</strong></p>` +
     `<table cellpadding="6" style="font-size:14px">${rows.map(([k, v]) => `<tr><td valign="top"><strong>${esc(k)}</strong></td><td>${esc(v).replace(/\n/g, "<br>")}</td></tr>`).join("")}</table>` +
-    `<p style="margin-top:18px">${btn(links.bestaetigen, "Bestätigen", "#1f6f43")}${btn(links.ablehnen, "Ablehnen", "#8a2230")}${btn(links.vorschlag, "Anderen Zeitpunkt vorschlagen", "#0b2540")}</p>` +
-    `<p style="color:#555">Die Links sind bis ${esc(until)} Uhr gültig. Danach verfällt die Anfrage und der Zeitraum wird wieder angeboten.</p></div>`;
-  return { to: OFFICE.email, subject: `Terminanfrage: ${typeLabels.de[t.type]}, ${whenText(t.start_utc, "de")}`, text, html, replyTo: t.email };
+    `<p style="margin-top:18px">${esc(info)}</p><p>${button(links.verschieben, "Verschieben", "#0b2540")}${button(links.absagen, "Absagen", "#8a2230")}</p></div>`;
+  return { to: OFFICE.email, subject: `Neuer Termin: ${typeLabels.de[t.type]}, ${whenText(t.start_utc, "de")}`, text, html, replyTo: t.email };
 }
 
 // ---- E-Mails an den Kunden ----
@@ -62,15 +51,20 @@ const T = {
     when: "Termin",
     duration: (m: number) => `${m} Minuten`,
     confirmedSubject: (w: string) => `Ihr Termin ist bestätigt: ${w}`,
-    confirmedIntro: "vielen Dank für Ihre Anfrage. Ich habe Ihren Termin bestätigt.",
+    confirmedIntro: "Ihr Termin ist bestätigt.",
     call: `Wir rufen Sie zum vereinbarten Zeitpunkt unter der angegebenen Nummer an. Wünschen Sie ein Videogespräch oder einen Termin im Büro (${OFFICE.address}), antworten Sie einfach auf diese E-Mail.`,
     changes: `Falls Sie den Termin ändern oder absagen möchten, rufen Sie uns bitte an (${OFFICE.phone}) oder antworten Sie auf diese E-Mail.`,
     ics: "Im Anhang finden Sie eine Kalenderdatei (.ics).",
-    declinedSubject: "Ihre Terminanfrage",
-    declinedBody: (w: string) => `vielen Dank für Ihre Anfrage. Der gewünschte Zeitpunkt (${w}) ist leider nicht möglich. Bitte wählen Sie einen anderen Termin:`,
-    altSubject: "Terminvorschlag zu Ihrer Anfrage",
-    altBody: (w: string) => `vielen Dank für Ihre Anfrage für ${w}. Dieser Zeitpunkt passt leider nicht. Mein Vorschlag:`,
-    altReply: "Wenn der Vorschlag für Sie passt, antworten Sie bitte auf diese E-Mail. Alternativ können Sie online einen anderen Termin wählen:",
+    verifySubject: "Bitte bestätigen Sie Ihren Termin",
+    verifyHello: "Guten Tag,",
+    verifyIntro: `Sie haben auf unserer Website einen Termin ausgewählt. Bitte bestätigen Sie ihn innerhalb von ${HOLD_MINUTES} Minuten. So lange ist die Zeit für Sie reserviert.`,
+    verifyButton: "Termin bestätigen",
+    verifyNote: "Der Link kann nur einmal genutzt werden. Wenn Sie keinen Termin ausgewählt haben, müssen Sie nichts tun.",
+    cancelledSubject: "Ihr Termin muss leider entfallen",
+    cancelledBody: (w: string) => `leider müssen wir Ihren Termin am ${w} absagen. Bitte entschuldigen Sie die Unannehmlichkeiten. Hier können Sie eine andere Zeit wählen:`,
+    rescheduleSubject: "Bitte wählen Sie eine neue Zeit für Ihren Termin",
+    rescheduleBody: (w: string) => `Ihr Termin am ${w} lässt sich leider nicht wie geplant durchführen. Bitte wählen Sie eine andere Zeit:`,
+    removeIcs: "Falls Sie den Termin in Ihren Kalender übernommen haben, löschen Sie bitte den bisherigen Eintrag.",
     reminderSubject: (w: string) => `Erinnerung: Ihr Termin morgen, ${w}`,
     reminderBody: "ich erinnere Sie an unseren Termin:",
   },
@@ -80,15 +74,20 @@ const T = {
     when: "Appointment",
     duration: (m: number) => `${m} minutes`,
     confirmedSubject: (w: string) => `Your appointment is confirmed: ${w}`,
-    confirmedIntro: "thank you for your request. I have confirmed your appointment.",
+    confirmedIntro: "your appointment is confirmed.",
     call: `We will call you at the agreed time on the number you gave us. If you would prefer a video call or an appointment at the office (${OFFICE.address}), simply reply to this e-mail.`,
     changes: `If you would like to change or cancel the appointment, please call us (${OFFICE.phone}) or reply to this e-mail.`,
     ics: "A calendar file (.ics) is attached.",
-    declinedSubject: "Your appointment request",
-    declinedBody: (w: string) => `thank you for your request. Unfortunately the requested time (${w}) is not possible. Please choose another time:`,
-    altSubject: "Proposed time for your request",
-    altBody: (w: string) => `thank you for your request for ${w}. Unfortunately this time does not work. My proposal:`,
-    altReply: "If the proposal suits you, please reply to this e-mail. Alternatively, you can choose another time online:",
+    verifySubject: "Please confirm your appointment",
+    verifyHello: "Hello,",
+    verifyIntro: `you selected an appointment on our website. Please confirm it within ${HOLD_MINUTES} minutes. The time is reserved for you for that long.`,
+    verifyButton: "Confirm appointment",
+    verifyNote: "The link can only be used once. If you did not select an appointment, you do not need to do anything.",
+    cancelledSubject: "Your appointment has to be cancelled",
+    cancelledBody: (w: string) => `unfortunately we have to cancel your appointment on ${w}. We apologise for the inconvenience. You can choose another time here:`,
+    rescheduleSubject: "Please choose a new time for your appointment",
+    rescheduleBody: (w: string) => `unfortunately your appointment on ${w} cannot take place as planned. Please choose another time:`,
+    removeIcs: "If you added the appointment to your calendar, please delete the previous entry.",
     reminderSubject: (w: string) => `Reminder: your appointment tomorrow, ${w}`,
     reminderBody: "this is a reminder of our appointment:",
   },
@@ -98,15 +97,20 @@ const T = {
     when: "Встреча",
     duration: (m: number) => `${m} минут`,
     confirmedSubject: (w: string) => `Ваша встреча подтверждена: ${w}`,
-    confirmedIntro: "благодарю за вашу заявку. Встреча подтверждена.",
+    confirmedIntro: "ваша встреча подтверждена.",
     call: `Мы позвоним вам в назначенное время по указанному номеру. Если вы предпочитаете видеозвонок или встречу в офисе (${OFFICE.address}), просто ответьте на это письмо.`,
     changes: `Если вы хотите перенести или отменить встречу, позвоните нам (${OFFICE.phone}) или ответьте на это письмо.`,
     ics: "Файл календаря (.ics) приложен к письму.",
-    declinedSubject: "Ваша заявка на встречу",
-    declinedBody: (w: string) => `благодарю за вашу заявку. К сожалению, выбранное время (${w}) не подходит. Пожалуйста, выберите другое время:`,
-    altSubject: "Предложение по времени встречи",
-    altBody: (w: string) => `благодарю за вашу заявку на ${w}. К сожалению, это время не подходит. Моё предложение:`,
-    altReply: "Если предложение вам подходит, ответьте на это письмо. Либо выберите другое время онлайн:",
+    verifySubject: "Пожалуйста, подтвердите вашу встречу",
+    verifyHello: "Здравствуйте!",
+    verifyIntro: `Вы выбрали время встречи на нашем сайте. Пожалуйста, подтвердите его в течение ${HOLD_MINUTES} минут: на этот срок время зарезервировано за вами.`,
+    verifyButton: "Подтвердить встречу",
+    verifyNote: "Ссылкой можно воспользоваться только один раз. Если вы не выбирали встречу, ничего делать не нужно.",
+    cancelledSubject: "Вашу встречу, к сожалению, пришлось отменить",
+    cancelledBody: (w: string) => `к сожалению, мы вынуждены отменить вашу встречу ${w}. Приносим извинения за неудобства. Выбрать другое время можно здесь:`,
+    rescheduleSubject: "Пожалуйста, выберите новое время встречи",
+    rescheduleBody: (w: string) => `к сожалению, встречу ${w} не получится провести, как запланировано. Пожалуйста, выберите другое время:`,
+    removeIcs: "Если вы добавили встречу в свой календарь, удалите, пожалуйста, прежнюю запись.",
     reminderSubject: (w: string) => `Напоминание: ваша встреча завтра, ${w}`,
     reminderBody: "напоминаю о нашей встрече:",
   },
@@ -142,16 +146,24 @@ export function mailConfirmed(t: Termin): Mail {
   return { ...m, attachments: [{ filename: "termin.ics", content: Buffer.from(ics).toString("base64"), contentType: "text/calendar" }] };
 }
 
-export function mailDeclined(t: Termin): Mail {
+/** Erste E-Mail an den Kunden: Link zum Bestätigen. Bewusst ohne Name und Kommentar, weil die Adresse noch nicht bestätigt ist (Schutz vor Missbrauch). */
+export function mailPleaseConfirm(t: Termin, link: string): Mail {
   const l = lang(t);
   const x = T[l];
-  return wrap(t.email, x.declinedSubject, [x.hello(t.name), x.declinedBody(whenText(t.start_utc, l)), bookingUrl(l), x.sign]);
+  const m = wrap(t.email, x.verifySubject, [x.verifyHello, x.verifyIntro, details(t, l), `${x.verifyButton}: ${link}`, x.verifyNote, x.sign]);
+  return { ...m, html: m.html!.replace(esc(`${x.verifyButton}: ${link}`), button(link, x.verifyButton, "#1f6f43")) };
 }
 
-export function mailAlternative(t: Termin, proposal: string): Mail {
+export function mailCancelled(t: Termin): Mail {
   const l = lang(t);
   const x = T[l];
-  return wrap(t.email, x.altSubject, [x.hello(t.name), x.altBody(whenText(t.start_utc, l)), proposal, `${x.altReply}\n${bookingUrl(l)}`, x.sign]);
+  return wrap(t.email, x.cancelledSubject, [x.hello(t.name), x.cancelledBody(whenText(t.start_utc, l)), bookingUrl(l), x.removeIcs, x.sign]);
+}
+
+export function mailReschedule(t: Termin, note: string): Mail {
+  const l = lang(t);
+  const x = T[l];
+  return wrap(t.email, x.rescheduleSubject, [x.hello(t.name), x.rescheduleBody(whenText(t.start_utc, l)), bookingUrl(l), ...(note ? [note] : []), x.removeIcs, x.sign]);
 }
 
 export function mailReminder(t: Termin): Mail {
