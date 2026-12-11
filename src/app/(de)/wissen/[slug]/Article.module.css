@@ -208,17 +208,6 @@
   outline-offset: 3px;
 }
 
-/* Häufige Fragen: Frage als H3, Antwort immer sichtbar */
-.faq .h3 {
-  margin-top: 28px;
-}
-
-.faq p {
-  margin: 0;
-  font-size: clamp(17px, 1.5vw, 19px);
-  line-height: 1.7;
-}
-
 .sources ul,
 .related ul {
   margin: 0;

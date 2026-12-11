@@ -5,7 +5,7 @@ export const hero = {
   eyebrow: "Berufsunfähigkeitsversicherung",
   title: "Was, wenn Ihr Einkommen plötzlich wegfällt",
   text: "Eine Berufsunfähigkeitsversicherung schützt Ihr Einkommen, wenn Sie Ihren Beruf aus gesundheitlichen Gründen nicht mehr ausüben können.",
-  primary: { label: "Kostenloses Erstgespräch", href: "/kontakt" },
+  primary: { label: "Erstgespräch vereinbaren", href: "/kontakt" },
   secondary: { label: "BU prüfen lassen", href: "/kontakt" },
   image: "/images/pkv/bu-hero-office.webp",
   imageAlt: "Helles Büro mit Schreibtisch, Laptop und Blick über die Stadt",
@@ -142,6 +142,14 @@ export const faq = {
       q: "Wie läuft eine anonyme Risikovoranfrage ab?",
       a: "Ihre gesundheitlichen Angaben werden ohne Namen bei mehreren Versicherern angefragt – noch bevor ein Antrag gestellt wird. So sehen Sie vorab, wie Ihre Chancen auf eine Absicherung voraussichtlich stehen.",
     },
+    {
+      q: "Wer braucht eine Berufsunfähigkeitsversicherung?",
+      a: "Grundsätzlich jeder, der von seinem Arbeitseinkommen lebt, also Angestellte, Selbstständige und Berufseinsteiger. Die gesetzliche Erwerbsminderungsrente ersetzt das Einkommen oft nur zu einem Teil. Eine Berufsunfähigkeitsversicherung zahlt eine vereinbarte monatliche Rente, wenn Sie Ihren Beruf aus gesundheitlichen Gründen dauerhaft nicht mehr ausüben können.",
+    },
+    {
+      q: "Wann ist der beste Zeitpunkt für den Abschluss und worauf kommt es bei den Gesundheitsfragen an?",
+      a: "Je früher der Abschluss, desto günstiger sind meist die Beiträge und desto besser ist oft die Gesundheitsprüfung. Wichtig ist, alle Gesundheitsfragen vollständig und wahrheitsgemäß zu beantworten, denn falsche Angaben können den Versicherungsschutz gefährden. Bei Vorerkrankungen kann vorab eine anonyme Risikovoranfrage an mehrere Versicherer gestellt werden.",
+    },
   ],
   more: { label: "Alle Fragen anzeigen", href: "/wissen" },
 };
@@ -150,7 +158,7 @@ export const finalCta = {
   eyebrow: "Jetzt beraten lassen",
   title: "Lassen Sie uns über Ihre Absicherung sprechen",
   text: "In einem unverbindlichen Erstgespräch analysieren wir Ihre Situation und finden gemeinsam die passende Lösung.",
-  cta: { label: "Kostenloses Erstgespräch vereinbaren", href: "/kontakt" },
+  cta: { label: "Erstgespräch vereinbaren", href: "/kontakt" },
   checks: [
     { icon: "shield" as BuIconName, label: "Unverbindlich" },
     { icon: "people" as BuIconName, label: "Persönlich" },

@@ -65,7 +65,7 @@ export const people = {
 export const cta = {
   title: "Zeit für Ihre Fragen",
   text: "Ob private Krankenversicherung, Berufsunfähigkeit oder Fragen zu bestehenden Verträgen: Lassen Sie uns Ihre Situation und die nächsten Schritte persönlich besprechen.",
-  button: { label: "Kostenloses Erstgespräch", href: "/kontakt" },
+  button: { label: "Erstgespräch vereinbaren", href: "/kontakt" },
   // vorhandenes Platzhalter-Bild (helles Büro); eigenes Foto „Beratungstisch mit zwei Sesseln“ kann hier eingetragen werden
   image: "/images/pkv/bu-hero-office.webp",
   imageAlt: "Helles Büro mit Schreibtisch und Blick auf die Stadt (Illustration)",

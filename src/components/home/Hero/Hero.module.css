@@ -1,17 +1,14 @@
 .hero {
   position: relative;
+  touch-action: pan-y pinch-zoom; /* horizontales Wischen wechselt das Foto, vertikales Scrollen und Zoomen bleiben frei */
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  min-height: clamp(680px, 50vw, 740px);
+  /* Desktop: mindestens so hoch wie der Bildschirm (Foto reicht bis zum unteren Fensterrand), nie niedriger als bisher */
+  min-height: max(clamp(680px, 50vw, 740px), 100svh);
   padding-top: var(--header-h);
   overflow: hidden;
   background: #8fb4dc;
-}
-
-.image {
-  object-fit: cover;
-  object-position: 0% 50%;
 }
 
 .veil {
@@ -31,7 +28,8 @@
   flex: 1;
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  /* oben ausgerichtet: Anfang des Textblocks (Eyebrow, H1) bleibt bei jeder Fensterhöhe an derselben Stelle; zusätzlicher Platz liegt unter den Schaltflächen */
+  justify-content: flex-start;
   padding-block: 40px 56px;
 }
 
@@ -39,18 +37,23 @@
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
+  column-gap: 0.26em;
   max-width: 760px;
   margin: 0;
   font-family: var(--font-serif);
   font-weight: 500;
-  font-size: clamp(46px, 4.5vw, 66px);
+  font-size: clamp(40px, 3.8vw, 56px);
   line-height: 1;
   letter-spacing: -0.02em;
   color: var(--navy-900);
 }
 
+/* Erstes Wort in einer eigenen Zeile, der Rest folgt in der zweiten Zeile (H1 bleibt zweizeilig, damit die Schaltflächen im ersten Bildschirm sichtbar sind) */
 .title span {
   display: block;
+}
+
+.title span:first-child {
   flex-basis: 100%;
 }
 
@@ -64,10 +67,10 @@
 }
 
 .subtitle {
-  margin: 22px 0 0;
+  margin: 14px 0 0;
   font-family: var(--font-serif);
-  font-size: clamp(30px, 3vw, 44px);
-  line-height: 1.06;
+  font-size: clamp(22px, 2.2vw, 32px);
+  line-height: 1.1;
   letter-spacing: -0.015em;
   color: var(--gray-500);
 }
@@ -77,9 +80,11 @@
 }
 
 .text {
-  max-width: 480px;
-  margin: 28px 0 0;
-  font-size: clamp(16px, 1.25vw, 18px);
+  min-height: 0;
+  overflow: hidden;
+  max-width: 580px;
+  margin: 0;
+  font-size: clamp(15px, 1.1vw, 16px);
   line-height: 1.5;
   color: var(--navy-900);
 }
@@ -89,7 +94,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 28px 36px;
-  margin-top: 34px;
+  margin-top: 28px;
 }
 
 .primary {
@@ -119,6 +124,49 @@
   color: var(--white);
 }
 
+.textWrap {
+  margin-top: 16px;
+}
+
+/* Text standardmäßig eingeklappt (auf allen Bildschirmgrößen). Er bleibt vollständig im HTML (kein display: none, kein Nachladen). */
+.textClip {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 240ms ease;
+}
+
+.textWrap[data-open] .textClip {
+  grid-template-rows: 1fr;
+}
+
+.textToggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--navy-900);
+  cursor: pointer;
+}
+
+.textChevron {
+  transition: transform 200ms ease;
+}
+
+.textWrap[data-open] .textChevron {
+  transform: rotate(180deg);
+}
+
+.textToggle:focus-visible {
+  outline: 2px solid var(--navy-900);
+  outline-offset: 2px;
+}
+
 .callSlot {
   display: none;
 }
@@ -137,10 +185,6 @@
     min-height: 0;
   }
 
-  .image {
-    object-position: 66% 30%;
-  }
-
   .veil {
     background: linear-gradient(
       90deg,
@@ -155,52 +199,34 @@
     padding-block: 40px 28px;
   }
 
-  .text {
+  .textWrap {
     margin-top: 20px;
   }
 
   .actions {
-    margin-top: 26px;
+    margin-top: 30px;
   }
 }
 
 @media (max-width: 767px) {
+  @media (prefers-reduced-motion: reduce) {
+    .textClip,
+    .textChevron {
+      transition: none;
+    }
+  }
+
   /* Mobil (nur <= 767px; Tablet ab 768px und Desktop bleiben unverändert): Foto als Hintergrund des ersten Bildschirms in voller Breite.
      Foto (Hochformat 2:3) sitzt am unteren Rand in natürlichen Proportionen (nicht gestreckt); darüber setzt sich der Himmel in der
      Farbe des Foto-Oberrands fort, so bleibt oben Platz für den Text. Ein Verlauf (dunkelblau -> transparent) liegt nur über dem oberen Teil.
      Foto, Verlauf und Text liegen in derselben Grid-Zelle; die Zelle wächst mit dem Text (niedrige Bildschirme, längere EN/RU-Texte).
      Die !important-Angaben sind nötig, weil next/image seine Position als Inline-Style setzt. */
   .hero {
+    --hero-actions-h: 142px; /* auch für die Bedienelemente des Foto-Karussells (HeroCarousel) */
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     padding-top: 0;
     background: #00337c;
-  }
-
-  .picture {
-    grid-area: 1 / 1;
-    position: relative;
-    display: flex;
-    align-items: flex-end;
-    min-width: 0;
-    overflow: hidden;
-    /* Himmelston des Foto-Oberrands (links dunkler, rechts etwas heller), damit der Übergang zum Foto nicht sichtbar ist */
-    background: linear-gradient(90deg, #00337c 0%, #014395 50%, #004da9 100%);
-  }
-
-  .image {
-    position: relative !important;
-    inset: auto !important;
-    display: block;
-    width: 100% !important;
-    max-width: none !important;
-    height: auto !important;
-    aspect-ratio: 1024 / 1536;
-    object-fit: cover;
-    object-position: 50% 100%;
-    /* Der obere Rand des Fotos läuft in den Himmelston aus */
-    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 14%);
-    mask-image: linear-gradient(180deg, transparent 0%, #000 14%);
   }
 
   .veil {
@@ -214,7 +240,7 @@
 
   /* Erster Bildschirm: mindestens so hoch wie der sichtbare Viewport (svh berücksichtigt die Browserleisten), bei Bedarf höher */
   .content {
-    --hero-actions-h: 156px; /* Button 58 px + Abstand 14 px + Platz für "Anrufen" 60 px + unterer Abstand 24 px */
+    --hero-actions-h: 142px; /* Button 48 px + Abstand 14 px + Platz für "Anrufen" 56 px + unterer Abstand 24 px */
     grid-area: 1 / 1;
     z-index: 2;
     min-height: 100vh;
@@ -223,6 +249,12 @@
     justify-content: flex-start;
     padding-top: calc(var(--header-h) + 24px);
     padding-bottom: max(24px, env(safe-area-inset-bottom));
+    /* Wischen auf dem Foto-Karussell darunter soll nicht vom Textcontainer abgefangen werden; Text, Mehr und Buttons bleiben bedienbar */
+    pointer-events: none;
+  }
+
+  .content > * {
+    pointer-events: auto;
   }
 
   .content > p:first-child {
@@ -247,14 +279,27 @@
     color: rgba(255, 255, 255, 0.82);
   }
 
-  /* Der Text endet über dem Foto-Motiv: unter dem Text bleibt so viel Platz, wie das Foto (Kirchturm + Häuser) braucht */
+  /* Mobil ist der Text eingeklappt (bleibt vollständig im HTML, kein display: none) und lässt sich mit "Mehr" aufklappen;
+     so bleibt das Foto-Motiv (Kirchturm + Häuser) im ersten Bildschirm frei. */
+  .textWrap {
+    margin-top: 12px;
+  }
+
   .text {
-    margin: 16px 0 max(0px, calc(100vw * 1.03 - var(--hero-actions-h)));
     max-width: none;
     font-size: 15px;
     line-height: 1.5;
     color: #fff;
     text-shadow: 0 1px 8px rgba(6, 38, 63, 0.55);
+  }
+
+  .textToggle {
+    min-height: 44px;
+    color: rgba(255, 255, 255, 0.92);
+  }
+
+  .textToggle:focus-visible {
+    outline-color: #fff;
   }
 
   .actions {
@@ -264,10 +309,14 @@
     margin-top: auto;
   }
 
+  /* Beide Schaltflächen (Hero-Button und feste "Anrufen"-Schaltfläche) mobil gleich: 48 px hoch, gleiche Rundung und Schrift */
   .actions .primary {
-    min-height: 58px;
+    position: relative;
+    top: 4px; /* Schaltfläche etwas tiefer */
+    min-height: 48px;
     padding: 0 22px;
-    font-size: 18px;
+    font-size: 17px;
+    border-radius: 6px;
   }
 
   .secondary {
@@ -276,10 +325,36 @@
 
   .callSlot {
     display: block;
-    height: 60px;
+    height: 56px;
   }
 
   /* Der Textlink "Online-Termin vereinbaren" führt auf dieselbe Seite wie der Button und entfällt mobil (Basisregel: display: none) */
+
+  /* Niedrige Bildschirme (z. B. 320 x 640): kein reservierter Platz für das Foto-Motiv unter dem Text und kompaktere Schrift,
+     damit die Schaltfläche im ersten Bildschirm sichtbar bleibt. Der Text bleibt vollständig im HTML. */
+  @media (max-height: 760px) {
+    .content {
+      padding-top: calc(var(--header-h) + 12px);
+    }
+
+    .subtitle {
+      margin-top: 8px;
+      font-size: clamp(18px, 5.4vw, 22px);
+    }
+
+    .textWrap {
+      margin-top: 8px;
+    }
+
+    .text {
+      font-size: 14px;
+      line-height: 1.4;
+    }
+
+    .actions {
+      gap: 10px;
+    }
+  }
 
   /* Sehr schmale Geräte (320-359px) */
   @media (max-width: 359px) {

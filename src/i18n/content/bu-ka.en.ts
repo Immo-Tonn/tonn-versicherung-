@@ -15,7 +15,7 @@ export const buEn: BuContent = {
     eyebrow: "Occupational disability insurance",
     title: "What if your income suddenly stops",
     text: "Occupational disability insurance (Berufsunfähigkeitsversicherung, BU) protects your income if you can no longer practise your profession for health reasons. BU stands for Berufsunfähigkeit: the loss of your professional ability to work.",
-    primary: "Free initial consultation",
+    primary: "Arrange an initial consultation",
     secondary: "Have your BU reviewed",
     imageAlt: "Bright office with a desk, a laptop and a view over the city",
   },
@@ -127,6 +127,14 @@ export const buEn: BuContent = {
         q: "How does an anonymous preliminary risk assessment work?",
         a: "Your health information is submitted to several insurers without your name – before an application is made. This way you can see in advance how your chances of cover are likely to look.",
       },
+      {
+        q: "Who needs occupational disability insurance?",
+        a: "In principle anyone who lives on their earned income, that is employees, self-employed people and those starting their careers. The statutory pension for reduced earning capacity often replaces only part of the income. Occupational disability insurance pays an agreed monthly pension if you can no longer practise your profession permanently for health reasons.",
+      },
+      {
+        q: "When is the best time to take out the policy and what matters in the health questions?",
+        a: "The earlier you take it out, the lower the premiums usually are and the better the health assessment often turns out. It is important to answer all health questions completely and truthfully, because false information can jeopardise your cover. If you have pre-existing conditions, an anonymous risk enquiry can be sent to several insurers beforehand.",
+      },
     ],
     more: "Show all questions",
   },
@@ -134,7 +142,7 @@ export const buEn: BuContent = {
     eyebrow: "Get advice now",
     title: "Let's talk about your cover",
     text: "In a non-binding initial consultation we analyse your situation and together find the right solution.",
-    cta: "Arrange a free initial consultation",
+    cta: "Arrange an initial consultation",
     checks: ["Non-binding", "Personal", "Also possible by video"],
   },
 };
@@ -152,7 +160,7 @@ export const kaEn: KaContent = {
     eyebrow: "Investment in Münster",
     title: ["Your capital.", "Your future.", "A clear plan"],
     text: "Personal advice for your goals, your time horizon and your financial situation.",
-    cta: "Free initial consultation",
+    cta: "Arrange an initial consultation",
     imageAlt: "Light natural-stone façade of a building in the sunlight",
   },
   goals: {

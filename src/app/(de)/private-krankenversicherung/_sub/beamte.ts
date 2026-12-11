@@ -2,6 +2,7 @@ import type { SubPageContent } from "./types";
 
 export const beamte: SubPageContent = {
   path: "/private-krankenversicherung/beamte",
+  updated: "Dezember 2026",
   crumb: "PKV für Beamte",
   title: "PKV für Beamte: Beihilfe, Restkostenversicherung und Familie",
   answer:
@@ -86,7 +87,7 @@ export const beamte: SubPageContent = {
         "Gesundheitsfragen: Beantworten Sie sie vollständig und wahrheitsgemäß. Bei Vorerkrankungen kann eine anonyme Risikovoranfrage helfen.",
         "Beitragsentwicklung: Fragen Sie nach Alterungsrückstellung und bisherigen Beitragsanpassungen.",
         "Fristen: Beachten Sie die Sechsmonatsfrist für die Öffnungsaktion nach der erstmaligen Verbeamtung.",
-        "Zeit nehmen: Vergleichen Sie Angebote ohne Zeitdruck.",
+        "Zeit nehmen: Prüfen Sie Angebote ohne Zeitdruck.",
       ],
     },
     { t: "link", text: "Tarifwechsel in der PKV: Möglichkeiten im bestehenden Vertrag", href: "/wissen/tarifwechsel-pkv" },
@@ -97,6 +98,28 @@ export const beamte: SubPageContent = {
     {
       t: "p",
       text: "Diese Seite ist eine allgemeine Information und ersetzt keine persönliche Beratung. Beihilfesätze und Voraussetzungen unterscheiden sich je nach Dienstherr und können sich ändern.",
+    },
+  ],
+  faq: [
+    {
+      q: "Warum sind Beamte in der gesetzlichen Krankenversicherung versicherungsfrei?",
+      a: "Beamte, Richter und Soldaten sind in der gesetzlichen Krankenversicherung versicherungsfrei, wenn sie nach beamtenrechtlichen Vorschriften Anspruch auf Fortzahlung der Bezüge und auf Beihilfe oder Heilfürsorge haben (§ 6 Abs. 1 Nr. 2 SGB V). Die Beihilfe des Dienstherrn trägt einen Teil der Krankheitskosten, den übrigen Anteil sichern Beamte selbst ab.",
+    },
+    {
+      q: "Was ist eine Restkostenversicherung?",
+      a: "So wird die private Krankenversicherung genannt, die zum Beihilfesatz passt. Übernimmt die Beihilfe zum Beispiel 50 Prozent der beihilfefähigen Kosten, sichert die PKV die übrigen 50 Prozent ab. Ändert sich der Beihilfesatz, etwa durch Kinder oder den Ruhestand, sollte sich der Tarif anpassen lassen.",
+    },
+    {
+      q: "Wie hoch sind die Beihilfesätze?",
+      a: "Für Bundesbeamte regelt § 46 BBhV die Bemessungssätze: grundsätzlich 50 Prozent für Beihilfeberechtigte, 70 Prozent für Versorgungsempfänger, Ehegatten und Lebenspartner und 80 Prozent für berücksichtigungsfähige Kinder. Bei zwei oder mehr Kindern erhöht sich der Satz für Beihilfeberechtigte auf 70 Prozent. Für Landesbeamte gelten die Vorschriften des jeweiligen Landes, die Sätze können abweichen.",
+    },
+    {
+      q: "Was ist die Öffnungsaktion für Beamte?",
+      a: "Nach Angaben des PKV-Verbands erleichtert die Öffnungsaktion Beamten und Beamtenanfängern den Einstieg in die PKV, auch bei Vorerkrankungen. Der Antrag muss innerhalb von sechs Monaten nach der erstmaligen Verbeamtung gestellt werden, Leistungsausschlüsse sind nicht vorgesehen und Risikozuschläge sind auf höchstens 30 Prozent begrenzt. Es handelt sich um eine Regelung der Versicherungsbranche, nicht um einen gesetzlichen Anspruch. Prüfen Sie die aktuellen Bedingungen und die Frist.",
+    },
+    {
+      q: "Was gilt für Beamtenanwärter und Referendare?",
+      a: "Beamtenanwärter und Beamte auf Widerruf haben in der Regel Anspruch auf Beihilfe und sollten ihren Krankenversicherungsschutz früh klären. Bei Referendaren hängt es vom Bundesland und von der Laufbahn ab, ob das Referendariat im Beamtenverhältnis auf Widerruf stattfindet. Nur dann gelten die beschriebenen Regeln. Klären Sie Ihren Status vor dem Abschluss mit Ihrem Dienstherrn.",
     },
   ],
   sources: [

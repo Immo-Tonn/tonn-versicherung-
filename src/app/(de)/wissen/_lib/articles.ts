@@ -13,8 +13,6 @@ export type Block =
   /** Zwischen-CTA im Text: Satz, dazu Button „Persönliches Gespräch vereinbaren“ (Ziel: BOOKING_HREF) und Telefonnummer */
   | { t: "cta"; text: string; label: string };
 
-export type Faq = { q: string; a: string };
-
 export type Source = { label: string; url: string };
 
 export type Article = {
@@ -28,8 +26,6 @@ export type Article = {
   blocks: Block[];
   sources: Source[];
   related: string[];
-  /** Häufige Fragen: sichtbar unter dem Text und gleichzeitig als FAQPage-JSON-LD (gleiche Quelle) */
-  faq?: Faq[];
   /** Abweichender Abschlussblock (Standard: „Noch eine Frage offen?“) */
   cta?: { title: string; text: string; label: string };
   /**
@@ -46,6 +42,8 @@ export type Article = {
    * Die Texte sind KI-gestützt erstellt, der Inhalt wurde von ihm geprüft.
    */
   review?: { by: "Andreas Tonn"; month: string; /** Zeile „… · Stand: Monat Jahr“ statt „… · Monat Jahr“ */ stand?: boolean };
+  /** Häufige Fragen: sichtbar im Beitrag und identisch als FAQPage im JSON-LD */
+  faq?: { q: string; a: string }[];
 };
 
 /** Bestätigte fachliche Prüfung aller neun Ratgeber-Beiträge im Oktober 2026 (Tag unbekannt, nicht ergänzen). */
@@ -125,12 +123,13 @@ export const articles: Article[] = [
       { t: "h2", text: "So läuft sie ab" },
       { t: "ul", items: [
         "Ihre gesundheitlichen Angaben werden gemeinsam sorgfältig zusammengestellt.",
-        "Ein Vermittler oder Dienstleister übermittelt sie ohne Ihren Namen und ohne Ihre Anschrift an mehrere Versicherer.",
+        "Ein Vermittler oder Dienstleister übermittelt sie ohne Ihren Namen und ohne Ihre Anschrift an mehrere Versicherer. Denn dieselbe Erkrankung kann je nach Versicherer unterschiedlich bewertet werden.",
         "Die Versicherer melden zurück, ob und wie sie das Risiko annehmen würden.",
         "Mögliche Ergebnisse sind Normalannahme, Risikozuschlag, Leistungsausschluss oder Ablehnung.",
         "Erst danach entscheiden Sie, ob und bei welchem Versicherer Sie einen Antrag stellen.",
       ] },
-      { t: "p", text: "Die Verbraucherzentrale beschreibt das Verfahren am Beispiel der Berufsunfähigkeitsversicherung und empfiehlt es besonders, wenn Probleme wegen Vorerkrankungen zu befürchten sind. Als Vorteil nennt sie, dass Sie mit Ihren Vorerkrankungen nicht in Datenbeständen von Versicherern landen, falls es nicht zu einem Vertrag kommt. Ergebnisse der Voranfrage gelten meist auch für die endgültige Police." },
+      { t: "p", text: "Die Verbraucherzentrale empfiehlt am Beispiel der Berufsunfähigkeitsversicherung eine anonyme Risikovoranfrage, wenn wegen Vorerkrankungen Schwierigkeiten zu erwarten sind." },
+      { t: "p", text: "Nach unserer Erfahrung kann die Antwort eines Versicherers für die Bewertung einer konkret angefragten Vorerkrankung verbindlich sein. Entscheidend sind der Wortlaut, die genannten Voraussetzungen und die eingereichten Angaben. Bei einem späteren Antrag reichen wir diese Antwort mit ein. Eine Zusage für den gesamten Vertrag ist damit nicht verbunden." },
       { t: "h3", text: "Beispiel: Rückenbehandlung vor einer BU" },
       { t: "p", text: "Eine Person hatte vor einigen Jahren eine Rückenbehandlung und möchte eine Berufsunfähigkeitsversicherung abschließen. Über die anonyme Voranfrage erfährt sie, welche Versicherer sie ohne Zuschlag, mit Zuschlag oder mit Leistungsausschluss annehmen würden, und kann dann gezielt einen Antrag bei einem passenden Anbieter stellen." },
       { t: "cta", text: "Sie haben Vorerkrankungen und möchten wissen, ob eine anonyme Risikovoranfrage in Ihrem Fall sinnvoll ist? Das besprechen wir gern persönlich.", label: "Persönliches Gespräch vereinbaren" },
@@ -138,11 +137,13 @@ export const articles: Article[] = [
       { t: "p", text: "Auch bei der Voranfrage gilt: Die Angaben müssen zu dem passen, was Sie später im Antrag machen. Nach § 19 VVG müssen Sie dem Versicherer die Ihnen bekannten Gefahrumstände mitteilen, nach denen er in Textform fragt. Bei Verletzung dieser Anzeigepflicht kann der Versicherer unter bestimmten Voraussetzungen vom Vertrag zurücktreten, ihn kündigen oder ihn anpassen. Ein günstiges Ergebnis aus unvollständigen Angaben hilft Ihnen deshalb nicht." },
       { t: "h2", text: "Grenzen der Risikovoranfrage" },
       { t: "ul", items: [
-        "Sie ist eine vorläufige Einschätzung. Die verbindliche Entscheidung trifft der Versicherer erst beim Antrag.",
+        "Die Risikovoranfrage ersetzt keinen Versicherungsantrag. Die Antwort bezieht sich auf die eingereichten Angaben und die darin genannten Voraussetzungen.",
         "Nicht jeder Versicherer nimmt anonyme Anfragen entgegen. Ein erfahrener Vermittler weiß in der Regel, welche das tun.",
         "Ergebnisse können sich ändern, wenn sich Ihre Gesundheit oder Ihre Angaben ändern.",
         "Sie ersetzt keine Beratung zu Tarif und Bedingungen. Die Annahme allein sagt noch nichts darüber aus, ob der Vertrag zu Ihnen passt.",
       ] },
+      { t: "h2", text: "Gilt das auch für die Risikolebensversicherung?" },
+      { t: "p", text: "Auch vor dem Abschluss einer Risikolebensversicherung stellt der Versicherer Gesundheitsfragen. Eine anonyme Voranfrage ist hier grundsätzlich ebenfalls möglich, ob ein Versicherer sie annimmt, ist aber je nach Anbieter unterschiedlich. Es gelten dieselben Grenzen wie bei der privaten Krankenversicherung und der Berufsunfähigkeitsversicherung: Die Antwort bezieht sich auf Ihre eingereichten Angaben, ersetzt keinen Antrag und setzt vollständige Angaben voraus." },
       { t: "h2", text: "Weiterführende Seiten" },
       { t: "link", text: "PKV für Beamte: Beihilfe, Restkostenversicherung und Familie", href: "/private-krankenversicherung/beamte" },
       { t: "link", text: "PKV für Angestellte: Wechsel, Grenze und Zuschuss", href: "/private-krankenversicherung/angestellte" },
@@ -170,6 +171,12 @@ export const articles: Article[] = [
     slug: "tarifwechsel-pkv",
     published: true,
     review: REVIEWED_OCT_2026,
+    faq: [
+      {
+        q: "Kann ich innerhalb meiner privaten Krankenversicherung den Tarif wechseln?",
+        a: "Ja. Versicherte haben nach § 204 VVG das Recht, in einen anderen Tarif desselben Versicherers mit gleichartigem Versicherungsschutz zu wechseln. Für Mehrleistungen im neuen Tarif kann der Versicherer eine Gesundheitsprüfung verlangen oder einen Risikozuschlag erheben. Ein Tarifwechsel kann helfen, Beiträge zu stabilisieren, sollte aber immer mit Blick auf die Leistungen geprüft werden.",
+      },
+    ],
     topic: "Private Krankenversicherung",
     title: "Tarifwechsel in der PKV: Möglichkeiten im bestehenden Vertrag",
     metaTitle: "Tarifwechsel in der PKV: Möglichkeiten im bestehenden Vertrag",
@@ -369,7 +376,7 @@ export const articles: Article[] = [
     cta: {
       title: "Wie gut ist Ihr Einkommen abgesichert?",
       text: "Wir betrachten gemeinsam Ihren Beruf, Ihre laufenden Verpflichtungen und Ihren bestehenden Schutz. So lässt sich klären, welche Absicherung zu Ihrer persönlichen Situation passt.",
-      label: "Kostenloses Erstgespräch vereinbaren",
+      label: "Erstgespräch vereinbaren",
     },
   },
   {

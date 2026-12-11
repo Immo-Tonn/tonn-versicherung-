@@ -14,7 +14,6 @@ export const articleLabelsEn: ArticleLabels = {
   ctaTitle: "Still have a question?",
   ctaText: "Let's discuss what this information means for your personal situation.",
   ctaButton: "Arrange a personal conversation",
-  faqTitle: "Frequently asked questions",
   phoneIntro: "Or call:",
 };
 
@@ -122,13 +121,20 @@ export const risikovoranfrageEn: ArticleTranslation = {
       t: "ul",
       items: [
         "Your health information is carefully compiled together.",
-        "An intermediary or service provider submits it to several insurers without your name and without your address.",
+        "An intermediary or service provider submits it to several insurers without your name and without your address. This is because the same condition can be assessed differently depending on the insurer.",
         "The insurers report back whether and how they would accept the risk.",
         "Possible outcomes are standard acceptance, risk surcharge, benefit exclusion or rejection.",
         "Only then do you decide whether, and with which insurer, you submit an application.",
       ],
     },
-    { t: "p", text: "The Verbraucherzentrale consumer advice centre describes the procedure using occupational disability insurance as an example and recommends it especially if problems are to be feared because of pre-existing conditions. As an advantage it mentions that, with your pre-existing conditions, you do not end up in insurers' data records if no contract comes about. Results of the preliminary assessment usually also apply to the final policy." },
+    {
+      t: "p",
+      text: "The Verbraucherzentrale consumer advice centre recommends an anonymous preliminary risk assessment, using occupational disability insurance as its example, if difficulties are to be expected because of pre-existing conditions.",
+    },
+    {
+      t: "p",
+      text: "In our experience, an insurer’s response may be binding regarding the assessment of a specific pre-existing condition included in the enquiry. This depends on the wording, the stated conditions and the information submitted. If an insurance application is submitted later, we include this response with it. The response alone does not guarantee acceptance of the application as a whole.",
+    },
     { t: "h3", text: "Example: back treatment before a BU policy" },
     { t: "p", text: "A person had back treatment some years ago and wants to take out occupational disability insurance. Through the anonymous preliminary assessment, they find out which insurers would accept them without a surcharge, with a surcharge or with a benefit exclusion, and can then submit an application to a suitable provider in a targeted way." },
     { t: "cta", text: "You have pre-existing conditions and would like to know whether an anonymous preliminary risk assessment makes sense in your case? We are happy to discuss this in person.", label: "Arrange a personal conversation" },
@@ -138,11 +144,16 @@ export const risikovoranfrageEn: ArticleTranslation = {
     {
       t: "ul",
       items: [
-        "It is a preliminary assessment. The insurer only makes the binding decision on the application.",
+        "The preliminary risk assessment does not replace an insurance application. The answer relates to the information submitted and the conditions stated in it.",
         "Not every insurer accepts anonymous enquiries. An experienced intermediary generally knows which ones do.",
         "Results can change if your health or your information changes.",
         "It does not replace advice on tariff and terms. Acceptance alone says nothing yet about whether the contract suits you.",
       ],
+    },
+    { t: "h2", text: "Does this also apply to term life insurance?" },
+    {
+      t: "p",
+      text: "Before taking out term life insurance (Risikolebensversicherung), the insurer also asks health questions. An anonymous preliminary enquiry is generally possible here too, but whether an insurer accepts one varies by provider. The same limits apply as for private health insurance and occupational disability insurance: the answer relates to the information you submit, does not replace an application and requires complete information.",
     },
     { t: "h2", text: "Further pages" },
     { t: "link", text: "PKV for civil servants (Beamte): Beihilfe, residual-cost insurance and family", href: "/private-krankenversicherung/beamte" },
@@ -169,6 +180,12 @@ sourceLabels: [
 
 export const tarifwechselEn: ArticleTranslation = {
   slug: "tarifwechsel-pkv",
+  faq: [
+    {
+      q: "Can I change the tariff within my private health insurance?",
+      a: "Yes. Under § 204 VVG, policyholders have the right to switch to another tariff of the same insurer with equivalent insurance cover. For additional benefits in the new tariff, the insurer may require a health assessment or charge a risk surcharge. A tariff change can help to stabilise premiums, but it should always be examined with a view to the benefits.",
+    },
+  ],
   topic: "Private health insurance",
   title: "Changing tariff in PKV: options within an existing contract",
   seo: {

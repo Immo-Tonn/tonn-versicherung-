@@ -1,8 +1,8 @@
+import FaqList from "@/components/faq/FaqList";
 import Link from "next/link";
 import styles from "@/app/(de)/wissen/[slug]/Article.module.css";
 import { bySlug, type Block } from "@/app/(de)/wissen/_lib/articles";
 import DeTag from "@/components/layout-i18n/DeTag";
-import PageJsonLd from "@/components/seo/PageJsonLd";
 import LocalizedArticleJsonLd from "@/components/seo/LocalizedArticleJsonLd";
 import Button from "@/components/ui/Button/Button";
 import Container from "@/components/ui/Container/Container";
@@ -116,8 +116,7 @@ export default function LocalizedArticlePage({ slug, locale }: { slug: string; l
   const guides = lk("/wissen");
   return (
     <article className={styles.page} aria-labelledby="art-title">
-      {tr.faq && <PageJsonLd path={`/wissen/${slug}`} name={tr.title} description={tr.seo.description} faq={tr.faq} locale={locale} />}
-      <LocalizedArticleJsonLd slug={slug} locale={locale} headline={tr.title} description={tr.seo.description} section={tr.topic} reviewed={Boolean(de.review)} homeName={labels.home} guidesName={labels.guides} sources={sources} />
+      <LocalizedArticleJsonLd slug={slug} locale={locale} headline={tr.title} description={tr.seo.description} section={tr.topic} reviewed={Boolean(de.review)} homeName={labels.home} guidesName={labels.guides} sources={sources} faq={tr.faq} />
       <Container>
         <div className={styles.column}>
           <nav className={styles.crumbs} aria-label={labels.breadcrumbAria}>
@@ -154,19 +153,7 @@ export default function LocalizedArticlePage({ slug, locale }: { slug: string; l
           </div>
           <div className={styles.body}>{tr.blocks.map(render)}</div>
 
-          {tr.faq && (
-            <section className={`${styles.body} ${styles.faq}`} aria-labelledby="art-faq">
-              <h2 id="art-faq" className={styles.h2}>
-                {labels.faqTitle}
-              </h2>
-              {tr.faq.map((f) => (
-                <div key={f.q}>
-                  <h3 className={styles.h3}>{f.q}</h3>
-                  <p>{f.a}</p>
-                </div>
-              ))}
-            </section>
-          )}
+          {tr.faq?.length ? <FaqList items={tr.faq} locale={locale} id="art-faq" /> : null}
 
           <section className={styles.sources} aria-labelledby="art-sources">
             <h2 id="art-sources" className={styles.h2}>

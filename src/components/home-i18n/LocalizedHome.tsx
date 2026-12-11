@@ -1,7 +1,10 @@
+import { Fragment } from "react";
 import Link from "next/link";
 import SharedDeTag from "@/components/layout-i18n/DeTag";
 import LocalizedConsentMap from "./LocalizedConsentMap";
 import Button from "@/components/ui/Button/Button";
+import HeroShine from "@/components/ui/HeroShine/HeroShine";
+import shine from "@/components/ui/HeroShine/HeroShine.module.css";
 import btn from "@/components/ui/Button/Button.module.css";
 import Container from "@/components/ui/Container/Container";
 import Icon from "@/components/ui/Icon/Icon";
@@ -20,7 +23,8 @@ import ctaStyles from "@/components/home/FinalCTA/FinalCTA.module.css";
 import heroStyles from "@/components/home/Hero/Hero.module.css";
 import "@/components/home/Hero/hero-mobile-header.css";
 import HeroHeaderTone from "@/components/home/Hero/HeroHeaderTone";
-import HeroPhoto from "@/components/home/Hero/HeroPhoto";
+import HeroCarousel from "@/components/home/Hero/HeroCarousel";
+import HeroText from "@/components/home/Hero/HeroText";
 import insStyles from "@/components/home/InsuranceSection/InsuranceSection.module.css";
 import locStyles from "@/components/home/LocationSection/LocationSection.module.css";
 import procStyles from "@/components/home/ProcessSection/ProcessSection.module.css";
@@ -58,16 +62,19 @@ export default async function LocalizedHome({ locale }: { locale: L }) {
     <>
       {/* Hero */}
       <section className={heroStyles.hero} aria-labelledby="hero-title" data-home-hero>
-        <HeroPhoto src={hero.image} mobileSrc={hero.imageMobile} alt={t.hero.imageAlt} />
+        <HeroCarousel locale={locale} />
         <div className={heroStyles.veil} aria-hidden="true" />
         <Container className={heroStyles.content}>
           <HeroEyebrow>{t.hero.eyebrow}</HeroEyebrow>
           <h1 id="hero-title" className={heroStyles.title}>
             {t.hero.title.split(" ").map((w, i, all) => (
-              <span key={w}>
-                {w}
-                {i === all.length - 1 && <i className={heroStyles.dot} aria-hidden="true" />}
-              </span>
+              <Fragment key={w}>
+                <span>
+                  {w}
+                  {i === all.length - 1 && <i className={heroStyles.dot} aria-hidden="true" />}
+                </span>
+                {i < all.length - 1 && " "}
+              </Fragment>
             ))}
           </h1>
           <p className={heroStyles.subtitle}>
@@ -75,11 +82,14 @@ export default async function LocalizedHome({ locale }: { locale: L }) {
               <span key={line}>{line}</span>
             ))}
           </p>
-          <p className={heroStyles.text}>{t.hero.text}</p>
+          <HeroText more={locale === "ru" ? "Ещё" : "More"} less={locale === "ru" ? "Меньше" : "Less"}>
+            {t.hero.text}
+          </HeroText>
           <div className={heroStyles.actions}>
-            <Button href={lk(hero.primaryCta.href).href} size="lg" className={heroStyles.primary}>
+            <Button href={lk(hero.primaryCta.href).href} size="lg" className={`${heroStyles.primary} ${shine.host}`}>
               {t.hero.primaryCta}
               {tagFor(hero.primaryCta.href)}
+              <HeroShine />
             </Button>
             <Link href={hero.secondaryCta.href} className={heroStyles.secondary}>
               <span className={heroStyles.play}>

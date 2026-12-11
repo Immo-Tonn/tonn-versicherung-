@@ -1,6 +1,7 @@
 import AboutSection from "@/components/home/AboutSection/AboutSection";
 import FinalCTA from "@/components/home/FinalCTA/FinalCTA";
 import Hero from "@/components/home/Hero/Hero";
+import ImmoSection from "@/components/home/ImmoSection/ImmoSection";
 import InsuranceSection from "@/components/home/InsuranceSection/InsuranceSection";
 import LocationSection from "@/components/home/LocationSection/LocationSection";
 import ProcessSection from "@/components/home/ProcessSection/ProcessSection";
@@ -9,7 +10,7 @@ import SituationSection from "@/components/home/SituationSection/SituationSectio
 import PageJsonLd from "@/components/seo/PageJsonLd";
 import { pageMetadata } from "@/lib/seo";
 
-const title = "Versicherungsvermittler Münster | PKV, BU, Kapitalanlage | TONN";
+const title = "Versicherungsbüro Tonn Münster: PKV, BU, Beratung";
 const description =
   "Persönliche Beratung in Münster und deutschlandweit: PKV, Berufsunfähigkeit, Kapitalanlage und weitere Versicherungen. Jetzt Erstgespräch vereinbaren.";
 
@@ -27,6 +28,7 @@ export default function HomePage() {
       <ReviewsSection />
       <LocationSection />
       <FinalCTA />
+      <ImmoSection />
     </>
   );
 }

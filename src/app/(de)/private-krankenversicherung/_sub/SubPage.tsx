@@ -1,5 +1,6 @@
 import { Fragment } from "react";
 import Link from "next/link";
+import FaqList from "@/components/faq/FaqList";
 import PageJsonLd from "@/components/seo/PageJsonLd";
 import Button from "@/components/ui/Button/Button";
 import Container from "@/components/ui/Container/Container";
@@ -67,6 +68,7 @@ export default function SubPage({ content, description }: Props) {
           { name: "Private Krankenversicherung", path: PKV_PATH },
           { name: content.crumb, path: content.path },
         ]}
+        faq={content.faq}
       />
       <Container>
         <div className={styles.column}>
@@ -97,6 +99,11 @@ export default function SubPage({ content, description }: Props) {
             {content.title}
           </h1>
 
+          <p className={styles.byline}>
+            Andreas Tonn, Versicherungsvertreter (Mehrfachagent) nach § 34d GewO
+            {content.updated && <> · Stand: {content.updated}</>}
+          </p>
+
           <div className={styles.answer}>
             <p className={styles.answerLabel}>Kurz beantwortet</p>
             <p>{content.answer}</p>
@@ -119,11 +126,13 @@ export default function SubPage({ content, description }: Props) {
             })}
           </div>
 
+          {content.faq && <FaqList items={content.faq} locale="de" id="pkv-sub-faq" />}
+
           <div className={styles.cta}>
             <h2 className={styles.h2}>Wie passt die private Krankenversicherung zu Ihrer Situation?</h2>
-            <p>Wir besprechen Ihre Situation persönlich und vergleichen gemeinsam passende Tarife unserer Versicherungspartner.</p>
+            <p>Wir besprechen Ihre Situation persönlich und vergleichen gemeinsam passende Tarife. Verglichen werden die Tarife der Versicherer, mit denen wir zusammenarbeiten.</p>
             <Button href="/kontakt" size="lg">
-              Kostenloses Erstgespräch vereinbaren
+              Erstgespräch vereinbaren
             </Button>
           </div>
 

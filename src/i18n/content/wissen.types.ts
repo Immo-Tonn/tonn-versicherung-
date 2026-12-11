@@ -1,4 +1,4 @@
-import type { Block, Faq } from "@/app/(de)/wissen/_lib/articles";
+import type { Block } from "@/app/(de)/wissen/_lib/articles";
 
 /**
  * Übersetzung eines Ratgeber-Beitrags. Struktur und Reihenfolge der Blöcke müssen exakt der deutschen Vorlage
@@ -14,8 +14,8 @@ export type ArticleTranslation = {
   blocks: Block[];
   /** Beschriftungen der Quellen in der Reihenfolge der deutschen Quellenliste */
   sourceLabels: string[];
-  /** Häufige Fragen, gleiche Reihenfolge und Anzahl wie im deutschen Beitrag */
-  faq?: Faq[];
+  /** Häufige Fragen (Übersetzung der deutschen faq-Einträge) */
+  faq?: { q: string; a: string }[];
   cta?: { title: string; text: string; label: string };
 };
 
@@ -31,7 +31,6 @@ export type ArticleLabels = {
   ctaTitle: string;
   ctaText: string;
   ctaButton: string;
-  faqTitle: string;
   /** Davor steht die Telefonnummer, z. B. „Oder rufen Sie an:“ */
   phoneIntro: string;
 };

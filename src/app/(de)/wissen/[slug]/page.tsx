@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import FaqList from "@/components/faq/FaqList";
 import Button from "@/components/ui/Button/Button";
 import Container from "@/components/ui/Container/Container";
 import SectionLabel from "@/components/ui/SectionLabel/SectionLabel";
-import PageJsonLd from "@/components/seo/PageJsonLd";
 import { BOOKING_HREF } from "@/data/booking";
 import { siteConfig } from "@/data/site";
 import { formatReviewMonth, reviewLabels } from "@/lib/article-review";
@@ -106,9 +106,9 @@ export default async function Page({ params }: Props) {
   if (a.publishedAt) articleMeta.datePublished = a.publishedAt;
   if (a.updatedAt ?? a.publishedAt) articleMeta.dateModified = a.updatedAt ?? a.publishedAt;
   const fmt = (iso: string) => new Date(iso).toLocaleDateString("de-DE", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
-  const jsonLd = [
+  // Ein @graph statt eines Arrays: sonst melden Prüfwerkzeuge für das äußere Array einen Eintrag ohne @type.
+  const graph = [
     {
-      "@context": "https://schema.org",
       "@type": "Article",
       "@id": `${url}#article`,
       headline: a.title,
@@ -124,7 +124,6 @@ export default async function Page({ params }: Props) {
       citation: a.sources.map((s) => ({ "@type": "CreativeWork", name: s.label, url: s.url })),
     },
     {
-      "@context": "https://schema.org",
       "@type": "BreadcrumbList",
       "@id": `${url}#breadcrumb`,
       itemListElement: [
@@ -133,13 +132,23 @@ export default async function Page({ params }: Props) {
         { "@type": "ListItem", position: 3, name: a.title, item: url },
       ],
     },
+    // FAQPage nur aus den sichtbaren Fragen und Antworten des Beitrags
+    ...(a.faq?.length
+      ? [
+          {
+            "@type": "FAQPage",
+            "@id": `${url}#faq`,
+            mainEntity: a.faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+          },
+        ]
+      : []),
   ];
+  const jsonLd = { "@context": "https://schema.org", "@graph": graph };
   const related = a.related.map((s) => bySlug(s)).filter((x) => x !== undefined);
 
   return (
     <article className={styles.page} aria-labelledby="art-title">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
-      {a.faq && <PageJsonLd path={`/wissen/${a.slug}`} name={a.title} description={seoDescription} faq={a.faq} />}
       <Container>
         <div className={styles.column}>
           <nav className={styles.crumbs} aria-label="Brotkrumen">
@@ -186,19 +195,7 @@ export default async function Page({ params }: Props) {
           </div>
           <div className={styles.body}>{a.blocks.map(render)}</div>
 
-          {a.faq && (
-            <section className={`${styles.body} ${styles.faq}`} aria-labelledby="art-faq">
-              <h2 id="art-faq" className={styles.h2}>
-                Häufige Fragen
-              </h2>
-              {a.faq.map((f) => (
-                <div key={f.q}>
-                  <h3 className={styles.h3}>{f.q}</h3>
-                  <p>{f.a}</p>
-                </div>
-              ))}
-            </section>
-          )}
+          {a.faq?.length ? <FaqList items={a.faq} locale="de" id="art-faq" /> : null}
 
           <section className={styles.sources} aria-labelledby="art-sources">
             <h2 id="art-sources" className={styles.h2}>

@@ -1,4 +1,4 @@
-/* Feste Anruf-Schaltfläche, nur Telefon (≤ 767 px). Höhe 52 px, Farbe wie der Hero-Button, Abstand unten + Safe-Area (iPhone). */
+/* Feste Anruf-Schaltfläche, nur Telefon (≤ 767 px). Höhe 48 px, Farbe wie der Hero-Button, Abstand unten + Safe-Area (iPhone). */
 .fab {
   display: none;
 }
@@ -14,28 +14,23 @@
     align-items: center;
     justify-content: center;
     gap: 12px;
-    height: 52px;
+    height: 48px;
     background: var(--navy-900);
     color: var(--white);
-    border-radius: var(--radius);
+    border-radius: 6px;
     font-size: 17px;
     font-weight: 500;
     line-height: 1.2;
-    border: 1px solid rgba(255, 255, 255, 0.55); /* Standard (Hintergrund unbestimmt, z. B. Foto): kontrastreicher Rahmen */
+    border: 0; /* kein Rahmen (Schatten genügt) */
     box-shadow: 0 4px 16px rgba(6, 38, 63, 0.28);
     transition: opacity 160ms ease, background-color 200ms ease, color 200ms ease, border-color 200ms ease;
   }
 
   /* Hintergrund unter der Schaltfläche (CallFab setzt data-tone, siehe fab-tone.ts): hell → bisherige dunkelblaue Schaltfläche,
      dunkelblau → helle Schaltfläche mit dunkelblauem Text und Icon */
-  .fab[data-tone="light"] {
-    border-color: rgba(255, 255, 255, 0.2);
-  }
-
   .fab[data-tone="dark"] {
     background: var(--white);
     color: var(--navy-900);
-    border-color: rgba(6, 38, 63, 0.12);
   }
 
   /* Usercentrics-Privatsphäre-Button (44 px, unten links, bis x ≈ 68 px) bleibt frei und bedienbar */
@@ -63,11 +58,11 @@
 
   /* Inhalt darunter bleibt erreichbar: Fußzeile bekommt Platz, fokussierte Felder scrollen oberhalb der Schaltfläche */
   :global(html) {
-    scroll-padding-bottom: calc(52px + 10px + env(safe-area-inset-bottom) + 16px);
+    scroll-padding-bottom: calc(48px + 10px + env(safe-area-inset-bottom) + 16px);
   }
 
   :global(body) > :global(footer[class]) {
-    padding-bottom: calc(36px + 52px + 10px + env(safe-area-inset-bottom));
+    padding-bottom: calc(36px + 48px + 10px + env(safe-area-inset-bottom));
   }
 }
 
