@@ -82,7 +82,7 @@ export const about = {
   features: [
     { icon: "shield" as IconName, title: "Mehrere Versicherer", text: "Als Versicherungsvertreter (Mehrfachagent) arbeiten wir mit mehreren Versicherungsgesellschaften zusammen. Wir vergleichen passende Angebote unserer Versicherungspartner." },
     { icon: "document" as IconName, title: "Verständlich erklärt", text: "Wir erläutern Leistungen, Beiträge und wichtige Einschränkungen – damit Sie Ihre Möglichkeiten nachvollziehen und in Ruhe entscheiden können." },
-    /** Entwurf zur Abstimmung mit dem Inhaber; ersetzt nicht die Erstinformation (§ 15 VersVermV). */
+    /** Mit dem Inhaber abgestimmt; ersetzt nicht die Erstinformation (§ 15 VersVermV). */
     { icon: "check" as IconName, title: "Transparent vergütet", text: "Für die Vermittlung von Versicherungsverträgen erhalten wir Provisionen von den Versicherern. Diese sind in der Versicherungsprämie enthalten." },
     { icon: "user" as IconName, title: "Persönlich begleitet", text: "Auch nach dem Vertragsabschluss bleiben wir Ihr Ansprechpartner – bei Fragen, Veränderungen und im Schadenfall." },
   ],
