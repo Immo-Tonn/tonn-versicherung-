@@ -24,17 +24,20 @@ export default function AboutSection() {
           <Button href={about.cta.href}>{about.cta.label}</Button>
         </div>
 
-        <ul className={styles.features}>
-          {about.features.map((f) => (
-            <li key={f.title}>
-              <Icon name={f.icon} size={28} strokeWidth={1.2} className={styles.icon} />
-              <div>
-                <h3>{f.title}</h3>
-                <p>{f.text}</p>
-              </div>
-            </li>
-          ))}
-        </ul>
+        <div className={styles.how}>
+          <h3 className={styles.howTitle}>{about.featuresTitle}</h3>
+          <ul className={styles.features}>
+            {about.features.map((f) => (
+              <li key={f.title}>
+                <Icon name={f.icon} size={28} strokeWidth={1.2} className={styles.icon} />
+                <div>
+                  <h4>{f.title}</h4>
+                  <p>{f.text}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
       </Container>
     </section>
   );

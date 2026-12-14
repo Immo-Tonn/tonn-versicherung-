@@ -57,11 +57,12 @@ export const homeEn: HomeContent = {
     experience: "Working in insurance since 1991.",
     cta: "More about me",
     imageAlt: "Andreas Tonn, insurance agent working with multiple insurers in Münster",
+    featuresTitle: "How we work",
     features: [
-      { title: "Comparison", text: "Cooperation with several insurers. The tariffs compared are those of the insurers we work with." },
-      { title: "Personal", text: "Individual advice instead of standard solutions" },
-      { title: "Long-term", text: "At your side even after the contract is concluded" },
-      { title: "Digital & flexible", text: "Advice on site in Münster or nationwide by video" },
+      { title: "Several insurers", text: "As an insurance agent working with several insurers (Mehrfachagent), we compare suitable offers from our insurance partners." },
+      { title: "Clearly explained", text: "We explain benefits, premiums and important limitations so you can understand your options and decide at your own pace." },
+      { title: "Transparent remuneration", text: "We receive commissions from insurers for arranging insurance contracts. These commissions are included in the insurance premium." },
+      { title: "Personal support", text: "We remain your point of contact after you take out a policy – for questions, changes and claims." },
     ],
   },
   insurances: {
