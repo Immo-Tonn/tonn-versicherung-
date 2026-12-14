@@ -51,7 +51,7 @@ export function KtCards() {
             <span className={styles.cardLine} aria-hidden="true" />
             <h2>Telefon</h2>
             <div className={styles.phoneOffice}>
-              <span>Büro</span>
+              <span>Büro</span>{" "}
               <a href={siteConfig.contact.phoneSecondaryHref} className={styles.phoneOfficeLink}>
                 {siteConfig.contact.phoneSecondary}
                 <Icon name="arrow" size={16} strokeWidth={1.6} />

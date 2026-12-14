@@ -22,7 +22,7 @@ export function localizedOpenGraph(germanPath: string, locale: Locale) {
   return {
     locale: localeMeta[locale].ogLocale,
     alternateLocale: publicLocales(germanPath)
-      .filter((l) => l !== locale)
+      .filter((l) => l !== locale && l !== "ru") // ru_RU wird nicht als og:locale:alternate ausgegeben
       .map((l) => localeMeta[l].ogLocale),
   };
 }
