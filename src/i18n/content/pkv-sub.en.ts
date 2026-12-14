@@ -109,6 +109,7 @@ export const angestellteEn: SubPageContent = {
       a: "A return is only possible under certain conditions, for example when compulsory insurance newly arises. With increasing age, especially from age 55, it is severely restricted. The switch to PKV should therefore be carefully considered, also with a view to family planning and the long-term development of premiums.",
     },
   ],
+  firstTalk: { title: "What we clarify in the initial consultation", text: "In the PKV initial consultation we put your situation as an employee into context.", points: ["Your income in relation to the compulsory insurance threshold", "Your current statutory health insurance and possible family co-insurance", "Which questions you should clarify before a switch"], cta: "Request a PKV initial consultation" },
   sources: [
     { label: "Federal Government: contribution assessment ceilings 2026 (compulsory insurance threshold)", url: "https://www.bundesregierung.de/breg-de/aktuelles/beitragsgemessungsgrenzen-2386514" },
     { label: "Gesetze im Internet: § 6 SGB V, exemption from compulsory insurance", url: "https://www.gesetze-im-internet.de/sgb_5/__6.html" },
@@ -207,6 +208,7 @@ export const selbststaendigeEn: SubPageContent = {
       text: "This page is general information and does not replace personal advice. Figures such as the contribution assessment ceiling change every year; the values given apply to 2026.",
     },
   ],
+  firstTalk: { title: "What we clarify in the initial consultation", text: "In the PKV initial consultation we put your situation as a self-employed person into context.", points: ["Your professional situation and how your income develops", "Your current coverage and your questions about premiums", "Which documents are needed for a further review"], cta: "Request a PKV initial consultation" },
   sources: [
     { label: "PKV-Verband: private health insurance for self-employed people (industry association)", url: "https://www.pkv.de/wissen/private-krankenversicherung/leistungen-und-erstattung/privatversichert-bei-selbststaendiger-taetigkeit/" },
     { label: "BaFin: private health and long-term care insurance", url: "https://www.bafin.de/DE/verbraucherinnen-verbraucher/themen-finanzprodukte/versicherungen/kranken-pflegeversicherung/kranken-pflegeversicherung.html" },
@@ -315,6 +317,7 @@ export const beamteEn: SubPageContent = {
       text: "This page is general information and does not replace personal advice. Beihilfe rates and conditions differ depending on the employer and can change.",
     },
   ],
+  firstTalk: { title: "What we clarify in the initial consultation", text: "In the PKV initial consultation we put your situation as a civil servant into context.", points: ["Your employer and the Beihilfe rate that applies to you", "Your family situation, for example children or a spouse", "Which documents are needed for a further review"], cta: "Request a PKV initial consultation" },
   sources: [
     { label: "Gesetze im Internet: § 6 SGB V, exemption from compulsory insurance (civil servants)", url: "https://www.gesetze-im-internet.de/sgb_5/__6.html" },
     { label: "Gesetze im Internet: § 46 BBhV, Beihilfe assessment rates (federal)", url: "https://www.gesetze-im-internet.de/bbhv/__46.html" },

@@ -1,14 +1,13 @@
 import FaqList from "@/components/faq/FaqList";
 import Link from "next/link";
 import styles from "@/app/(de)/wissen/[slug]/Article.module.css";
-import { bySlug, type Block } from "@/app/(de)/wissen/_lib/articles";
+import { articleCtaHref, bySlug, type Block } from "@/app/(de)/wissen/_lib/articles";
 import DeTag from "@/components/layout-i18n/DeTag";
 import LocalizedArticleJsonLd from "@/components/seo/LocalizedArticleJsonLd";
 import Button from "@/components/ui/Button/Button";
 import Container from "@/components/ui/Container/Container";
 import SectionLabel from "@/components/ui/SectionLabel/SectionLabel";
 import ArticleReviewNote from "@/components/wissen-i18n/ArticleReviewNote";
-import { BOOKING_HREF } from "@/data/booking";
 import { siteConfig } from "@/data/site";
 import type { Locale } from "@/i18n/config";
 import { articleLabels, articleTranslations } from "@/i18n/content";
@@ -51,6 +50,7 @@ export default function LocalizedArticlePage({ slug, locale }: { slug: string; l
   const sources = de.sources.map((s, i) => ({ label: tr.sourceLabels[i], url: s.url }));
   const related = de.related.map((s) => bySlug(s)).filter((x) => x !== undefined);
 
+  const ctaTo = articleCtaHref(bySlug(slug)!);
   function render(b: Block, i: number) {
     switch (b.t) {
       case "h2":
@@ -89,9 +89,9 @@ export default function LocalizedArticlePage({ slug, locale }: { slug: string; l
           <aside key={i} className={styles.midCta}>
             <p>{b.text}</p>
             <div className={styles.ctaRow}>
-              <Button href={lk(BOOKING_HREF).href} size="lg" arrow={false}>
+              <Button href={lk(ctaTo).href} size="lg" arrow={false}>
                 {b.label}
-                {tag(BOOKING_HREF)}
+                {tag(ctaTo)}
               </Button>
               <p>
                 {labels.phoneIntro}{" "}
@@ -197,9 +197,9 @@ export default function LocalizedArticlePage({ slug, locale }: { slug: string; l
             <h2 className={styles.h2}>{tr.cta?.title ?? labels.ctaTitle}</h2>
             <p>{tr.cta?.text ?? labels.ctaText}</p>
             <div className={styles.ctaRow}>
-              <Button href={lk(BOOKING_HREF).href} size="lg" arrow={false}>
+              <Button href={lk(ctaTo).href} size="lg" arrow={false}>
                 {tr.cta?.label ?? labels.ctaButton}
-                {tag(BOOKING_HREF)}
+                {tag(ctaTo)}
               </Button>
               <p>
                 {labels.phoneIntro}{" "}

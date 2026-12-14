@@ -9,7 +9,7 @@ import { BOOKING_HREF } from "@/data/booking";
 import { siteConfig } from "@/data/site";
 import { formatReviewMonth, reviewLabels } from "@/lib/article-review";
 import { ids, pageMetadata, SOCIAL_PREVIEW_IMAGE } from "@/lib/seo";
-import { bySlug, published, type Block } from "../_lib/articles";
+import { articleCtaHref, bySlug, published, type Block } from "../_lib/articles";
 import { articleSeo } from "../_lib/seo";
 import styles from "./Article.module.css";
 
@@ -34,7 +34,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   });
 }
 
-function render(b: Block, i: number) {
+function render(b: Block, i: number, ctaTo: string = BOOKING_HREF) {
   switch (b.t) {
     case "h2":
       return (
@@ -71,7 +71,7 @@ function render(b: Block, i: number) {
         <aside key={i} className={styles.midCta}>
           <p>{b.text}</p>
           <div className={styles.ctaRow}>
-            <Button href={BOOKING_HREF} size="lg" arrow={false}>
+            <Button href={ctaTo} size="lg" arrow={false}>
               {b.label}
             </Button>
             <p>
@@ -97,6 +97,7 @@ export default async function Page({ params }: Props) {
   const { slug } = await params;
   const a = bySlug(slug);
   if (!a) notFound();
+  const ctaTo = articleCtaHref(a);
 
   const url = `${siteConfig.url}/wissen/${a.slug}`;
   const seoDescription = articleSeo[a.slug]?.description ?? a.description;
@@ -193,7 +194,7 @@ export default async function Page({ params }: Props) {
             <p className={styles.answerLabel}>Kurz beantwortet</p>
             <p>{a.answer}</p>
           </div>
-          <div className={styles.body}>{a.blocks.map(render)}</div>
+          <div className={styles.body}>{a.blocks.map((b, i) => render(b, i, ctaTo))}</div>
 
           {a.faq?.length ? <FaqList items={a.faq} locale="de" id="art-faq" /> : null}
 
@@ -231,7 +232,7 @@ export default async function Page({ params }: Props) {
             <h2 className={styles.h2}>{a.cta?.title ?? "Noch eine Frage offen?"}</h2>
             <p>{a.cta?.text ?? "Besprechen wir, was die Informationen für Ihre persönliche Situation bedeuten."}</p>
             <div className={styles.ctaRow}>
-              <Button href={BOOKING_HREF} size="lg" arrow={false}>
+              <Button href={ctaTo} size="lg" arrow={false}>
                 {a.cta?.label ?? "Persönliches Gespräch vereinbaren"}
               </Button>
               <p>

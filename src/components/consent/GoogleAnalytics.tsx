@@ -3,6 +3,7 @@
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 import { useConsent } from "./consent-store";
+import { parseContactContext } from "@/lib/contact/context";
 import { trackEvent } from "./track";
 
 const ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
@@ -96,13 +97,19 @@ export default function GoogleAnalytics() {
     return () => window.clearTimeout(t);
   }, [on, consent, pathname]);
 
-  // Klicks auf Telefon- und E-Mail-Links (nur mit Einwilligung); der Linkinhalt selbst wird nie übertragen.
+  // Klicks auf Telefon-, E-Mail- und Formular-Links mit Kontext (nur mit Einwilligung); der Linkinhalt selbst wird nie übertragen.
   useEffect(() => {
     if (!on) return;
     const onClick = (e: MouseEvent) => {
-      const href = (e.target as Element | null)?.closest?.("a[href]")?.getAttribute("href")?.trim().toLowerCase() ?? "";
+      const raw = (e.target as Element | null)?.closest?.("a[href]")?.getAttribute("href")?.trim() ?? "";
+      const href = raw.toLowerCase();
       if (href.startsWith("tel:")) trackEvent("click_phone");
       else if (href.startsWith("mailto:")) trackEvent("click_email");
+      else if (/^\/((en|ru)\/)?kontakt\?/.test(href)) {
+        // Klick auf eine Schaltfläche zum Formular mit Kontext (nur Listenwerte aus dem Link)
+        const ctx = parseContactContext(new URL(raw, window.location.origin).searchParams);
+        if (Object.keys(ctx).length) trackEvent("click_cta", ctx);
+      }
     };
     document.addEventListener("click", onClick, true);
     return () => document.removeEventListener("click", onClick, true);

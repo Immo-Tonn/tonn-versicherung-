@@ -46,6 +46,7 @@ export const pkvOderGkvEn: ArticleTranslation = {
     { t: "link", text: "PKV for employees: switching, threshold and employer subsidy", href: "/private-krankenversicherung/angestellte" },
     { t: "link", text: "PKV for civil servants (Beamte): Beihilfe, residual-cost insurance and family", href: "/private-krankenversicherung/beamte" },
     { t: "link", text: "PKV for self-employed people and freelancers: tariffs, deductible and daily sickness allowance", href: "/private-krankenversicherung/selbststaendige" },
+    { t: "link", text: "PKV advice in Münster: initial consultation and process", href: "/private-krankenversicherung" },
     { t: "h2", text: "How contributions differ" },
     {
       t: "p",

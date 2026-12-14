@@ -9,7 +9,7 @@ import SectionLabel from "@/components/ui/SectionLabel/SectionLabel";
 import ExistingSweep from "./ExistingSweep";
 import PkvIcon from "./PkvIcon";
 import TargetCard from "./TargetCard";
-import { about, compare, faq, finalCta, hero, pay, process, risk, secondOpinion, targets, terms, trust } from "./content";
+import { about, compare, faq, finalCta, hero, pay, process, risk, secondOpinion, takeaways, targets, terms, trust } from "./content";
 import { PkvResultRef } from "./PkvTerms";
 import styles from "./Pkv.module.css";
 
@@ -50,6 +50,7 @@ export function PkvHero() {
             <Icon name="arrow" size={16} />
           </Link>
         </div>
+        <p className={styles.heroExpert}>{hero.expert}</p>
       </div>
       <Photo src={hero.image} alt={hero.imageAlt} priority sizes="(max-width: 767px) 100vw, 55vw" position="62% 25%" className={styles.heroPhoto} />
     </section>
@@ -122,6 +123,31 @@ export function PkvTargets() {
           </span>
         </Container>
       </Link>
+    </section>
+  );
+}
+
+export function PkvTakeaways() {
+  return (
+    <section className={styles.section} aria-labelledby="pkv-take">
+      <Container>
+        <h2 id="pkv-take" className={`h2 ${styles.h2}`}>
+          {takeaways.title}
+          <Dot />
+        </h2>
+        <ul className={styles.takeGrid}>
+          {takeaways.cards.map((c, i) => (
+            <li key={c.title} className={styles.takeCard}>
+              <span className={styles.takeNum} aria-hidden="true">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <h3>{c.title}</h3>
+              <p>{c.text}</p>
+            </li>
+          ))}
+        </ul>
+        <p className={styles.takeNote}>{takeaways.note}</p>
+      </Container>
     </section>
   );
 }
@@ -301,7 +327,26 @@ export function PkvAbout() {
           {about.title}
           <Dot />
         </h2>
-        <p className={styles.body}>{about.consult}</p>
+        <p className={styles.body}>
+          {about.consult} {about.office}
+        </p>
+        <ul className={styles.tasks}>
+          {about.tasks.map((t) => (
+            <li key={t.q}>
+              <strong>{t.q}</strong>
+              <span>{t.a}</span>
+              <Link href={t.link.href} className={styles.inlineLink}>
+                {t.link.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <p className={styles.body}>
+          {about.duesseldorf.text}{" "}
+          <Link href={about.duesseldorf.href} className={styles.inlineLink}>
+            {about.duesseldorf.link}
+          </Link>
+        </p>
         <p className={styles.body}>
           {about.insurers.text}{" "}
           <Link href={about.insurers.href} className={styles.inlineLink}>

@@ -1,17 +1,33 @@
 /** Inhalte der Seite „Private Krankenversicherung“ (seitenspezifisch). */
+import { siteConfig } from "@/data/site";
 import { kranken, ueTransparenz } from "@/i18n/content/ueber-transparenz";
+import { contactHref } from "@/lib/contact/context";
+
+/** Formular-Links der Hauptseite: Thema PKV, Angebotsregion Münster, Herkunft „pkv“ (Vertrag: src/lib/contact/context.ts). */
+const toForm = (intent: "consultation" | "offer-review") => contactHref({ topic: "pkv", intent, city: "muenster", source: "pkv" });
 
 export const hero = {
   eyebrow: "PKV-Beratung in Münster und deutschlandweit",
-  title: "Private Krankenversicherung in Münster: Beratung vom Versicherungsbüro Tonn", // roter Punkt (Hero) ersetzt den Satzpunkt
-  // TODO(FAKT): "seit über 25 Jahren zur PKV" und "mehr als 1.600 PKV-Kundinnen und -Kunden" stammen aus der Vorgabe; auf der Website steht nur
-  // "seit 1991 in der Versicherungsbranche" und "über 1.600 Kundinnen und Kunden" (nicht PKV-spezifisch). Vom Inhaber bestätigen lassen.
-  intro:
-    "Andreas Tonn ist Versicherungsvertreter (Mehrfachagent) nach § 34d GewO und berät seit über 25 Jahren zur privaten Krankenversicherung, bisher mehr als 1.600 PKV-Kundinnen und -Kunden. Er arbeitet mit mehreren Versicherern zusammen und erklärt, wann ein Wechsel aus der gesetzlichen Krankenversicherung sinnvoll ist – und wann nicht.",
-  primary: { label: "Erstgespräch vereinbaren", href: "/kontakt" },
-  secondary: { label: "Termin anfragen", href: "/kontakt#formular" },
+  title: "Private Krankenversicherung in Münster", // roter Punkt (Hero) ersetzt den Satzpunkt
+  intro: "Gemeinsam klären wir, ob die PKV zu Ihrer Situation passt und welche Leistungen Ihnen wichtig sind. Persönlich mit Andreas Tonn – in Münster oder per Video.",
+  // Nur bestätigte Angaben (Status § 34d GewO; „seit 1991 in der Versicherungsbranche“ steht so auf „Über uns“). Die früheren Zahlen „über 25 Jahre PKV“ und „mehr als 1.600 PKV-Kunden“
+  // waren nicht belegt (TODO(FAKT)) und stehen hier nicht mehr; vom Inhaber bestätigen lassen, bevor sie wieder erscheinen.
+  expert: "Andreas Tonn · Versicherungsvertreter (Mehrfachagent) nach § 34d GewO · seit 1991 in der Versicherungsbranche",
+  primary: { label: "PKV-Erstgespräch anfragen", href: toForm("consultation") },
+  secondary: { label: "PKV-Angebot prüfen lassen", href: toForm("offer-review") },
   image: "/images/pkv/andreas-hero.webp",
   imageAlt: "Andreas Tonn im Beratungsgespräch",
+};
+
+/** Nutzen des Erstgesprächs (vor dem Ablauf der Beratung). */
+export const takeaways = {
+  title: "Was Sie aus dem Erstgespräch mitnehmen",
+  cards: [
+    { title: "Ihre Ausgangslage einordnen", text: "Wir besprechen Ihre berufliche und familiäre Situation sowie Ihre Fragen zur privaten Krankenversicherung." },
+    { title: "Die nächsten Schritte kennen", text: "Sie erfahren, welche Angaben und Unterlagen für eine weitere Prüfung wichtig sind." },
+    { title: "Eine Grundlage für Ihre Entscheidung", text: "Wir klären, welche Fragen Sie vor einem möglichen Wechsel oder einem Tarifvergleich beantworten sollten." },
+  ],
+  note: "Verglichen werden die Tarife der Versicherer, mit denen wir zusammenarbeiten.",
 };
 
 export const trust = [
@@ -43,7 +59,7 @@ export const process = {
     { icon: "chart" as const, title: "Ergebnisse vergleichen", text: "Wir vergleichen Tarife und Leistungen passend zu Ihrer Situation. Verglichen werden die Tarife der Versicherer, mit denen wir zusammenarbeiten." },
     { icon: "check" as const, title: "Gemeinsam entscheiden", text: "In Ruhe und ohne Druck." },
   ],
-  cta: { label: "Erstgespräch vereinbaren", href: "/kontakt" },
+  cta: { label: "Erstgespräch vereinbaren", href: toForm("consultation") },
 };
 
 export const risk = {
@@ -81,9 +97,17 @@ export const compare = {
 
 export const about = {
   eyebrow: "Ihr Ansprechpartner",
-  title: "Beratung in Münster, online und in mehreren Sprachen",
+  title: "Ihre PKV-Beratung in Münster: im Büro oder per Video",
   text: "Ich bin Andreas Tonn, Versicherungsvertreter (Mehrfachagent) nach § 34d GewO mit Schwerpunkt auf private Krankenversicherung. Mein Ziel ist es, Ihnen verständlich, ehrlich und transparent eine passende Lösung für Ihre Situation zu finden.",
   consult: "Das Erstgespräch findet telefonisch, online oder persönlich im Büro oder an einem Ort Ihrer Wahl statt. Die Beratung erfolgt auf Deutsch, Englisch und Russisch.",
+  office: `Unser Versicherungsbüro: ${siteConfig.contact.address.street}, ${siteConfig.contact.address.zip} ${siteConfig.contact.address.city}.`,
+  /** Drei typische Anliegen mit dem jeweils nächsten Schritt (Formular mit Kontext bzw. Ratgeber-Beitrag) */
+  tasks: [
+    { q: "Sie überlegen, aus der GKV in die PKV zu wechseln?", a: "Im PKV-Erstgespräch ordnen wir Ihre Ausgangslage ein und klären die nächsten Schritte.", link: { label: "PKV-Erstgespräch anfragen", href: toForm("consultation") } },
+    { q: "Sie haben bereits ein PKV-Angebot?", a: "Wir sehen uns Angebot, Leistungen, Selbstbeteiligung und wichtige Vertragsdetails gemeinsam mit Ihnen an.", link: { label: "PKV-Angebot prüfen lassen", href: toForm("offer-review") } },
+    { q: "Sie sind bereits privat versichert?", a: "Welche Möglichkeiten es im bestehenden Vertrag gibt, erklärt unser Beitrag zum Tarifwechsel.", link: { label: "Tarifwechsel in der PKV", href: "/wissen/tarifwechsel-pkv" } },
+  ],
+  duesseldorf: { text: "Sie wohnen in Düsseldorf?", link: "PKV-Beratung für Düsseldorf", href: "/private-krankenversicherung/duesseldorf" },
   // Anzahl aus den vorhandenen Daten (Partner-Versicherer auf „Über uns“), nicht ein zweites Mal von Hand pflegen
   insurers: { text: `Andreas Tonn arbeitet in der Krankenversicherung mit ${kranken.length} Versicherern zusammen (Stand: November 2026, die Zusammenarbeit kann sich ändern).`, link: "Alle Partner-Versicherer ansehen", href: "/ueber-uns#ue-partners" },
   cta: { label: "Mehr über Andreas Tonn", href: "/ueber-uns" },
@@ -95,7 +119,7 @@ export const secondOpinion = {
   eyebrow: "Bereits ein Angebot?",
   title: "Holen Sie sich eine zweite Meinung",
   text: "Wir schauen uns Ihr PKV-Angebot, die Leistungen, Selbstbeteiligung und wichtige Vertragsdetails gemeinsam mit Ihnen an.",
-  cta: { label: "Angebot prüfen lassen", href: "/kontakt" },
+  cta: { label: "Angebot prüfen lassen", href: toForm("offer-review") },
   image: "/images/home/beratung.webp",
   imageAlt: "Beratungstisch mit Blick auf die Münsteraner Altstadt",
 };
@@ -160,7 +184,7 @@ export const finalCta = {
   eyebrow: "Jetzt beraten lassen",
   title: ["Noch unsicher, ob die PKV", "zu Ihnen passt?"],
   text: "Persönliches und unverbindliches Erstgespräch.",
-  cta: { label: "Erstgespräch vereinbaren", href: "/kontakt" },
+  cta: { label: "Erstgespräch vereinbaren", href: toForm("consultation") },
   checks: [
     { icon: "shield" as const, label: "Unverbindlich" },
     { icon: "people" as const, label: "Persönlich" },
