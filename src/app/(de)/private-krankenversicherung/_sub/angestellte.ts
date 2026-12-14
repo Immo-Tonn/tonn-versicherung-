@@ -107,6 +107,7 @@ export const angestellte: SubPageContent = {
       a: "Eine Rückkehr ist nur unter bestimmten Voraussetzungen möglich, etwa bei einer neu entstehenden Versicherungspflicht. Mit zunehmendem Alter, insbesondere ab 55 Jahren, ist sie stark eingeschränkt. Der Wechsel in die PKV sollte deshalb gut überlegt sein, auch mit Blick auf Familienplanung und die langfristige Beitragsentwicklung.",
     },
   ],
+  firstTalk: { title: "Was wir im Erstgespräch klären", text: "Im PKV-Erstgespräch ordnen wir Ihre Situation als Angestellte oder Angestellter ein.", points: ["Ihr Einkommen im Verhältnis zur Versicherungspflichtgrenze", "Ihre bisherige gesetzliche Krankenversicherung und mögliche Familienmitversicherung", "Welche Fragen Sie vor einem Wechsel klären sollten"], cta: "PKV-Erstgespräch anfragen" },
   sources: [
     { label: "Bundesregierung: Beitragsbemessungsgrenzen 2026 (Versicherungspflichtgrenze)", url: "https://www.bundesregierung.de/breg-de/aktuelles/beitragsgemessungsgrenzen-2386514" },
     { label: "Gesetze im Internet: § 6 SGB V, Versicherungsfreiheit", url: "https://www.gesetze-im-internet.de/sgb_5/__6.html" },

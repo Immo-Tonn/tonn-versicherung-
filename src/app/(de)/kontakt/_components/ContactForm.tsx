@@ -2,10 +2,13 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useId, useRef, useState, type FormEvent } from "react";
+import { Suspense, useId, useRef, useState, type FormEvent } from "react";
 import { trackEvent } from "@/components/consent/track";
 import CallText from "@/components/kontakt-i18n/CallText";
+import { useContactContext } from "@/components/kontakt-i18n/useContactContext";
 import Icon from "@/components/ui/Icon/Icon";
+import { presetTopic, reconcileContext, summarize, type ContactContext } from "@/lib/contact/context";
+import { submitContact } from "@/lib/contact/submit";
 import { REPLY_VIA, TOPICS, validate, type FieldErrors } from "../_lib/schema";
 import styles from "./Kontakt.module.css";
 
@@ -13,10 +16,10 @@ import styles from "./Kontakt.module.css";
 const GENERIC_ERROR = "Ihre Nachricht konnte nicht gesendet werden. Bitte versuchen Sie es erneut oder [rufen Sie uns direkt an].";
 const RESPONSE_TIME = "Während unserer Geschäftszeiten melden wir uns in der Regel innerhalb von 15 Minuten über Ihren gewählten Kontaktweg; während eines Beratungstermins kann es etwas länger dauern.";
 
-export default function ContactForm() {
+function ContactFormInner({ ctx }: { ctx: ContactContext }) {
   const router = useRouter();
   const uid = useId();
-  const [topic, setTopic] = useState("");
+  const [topic, setTopic] = useState(() => presetTopic(ctx));
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [replyVia, setReplyVia] = useState<string>("E-Mail");
@@ -30,6 +33,9 @@ export default function ContactForm() {
   const lockRef = useRef(false);
   const formRef = useRef<HTMLFormElement>(null);
 
+  // Kontext aus dem Link; passt er nicht mehr zum gewählten Thema, entfallen Kategorie, Zielgruppe, Ziel und Region (die Herkunft bleibt)
+  const eff = reconcileContext(ctx, topic);
+  const summary = summarize(eff);
   const callback = replyVia === "Rückruf";
   const id = (k: string) => `${uid}-${k}`;
 
@@ -55,26 +61,15 @@ export default function ContactForm() {
     }
     lockRef.current = true;
     setSending(true);
-    try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...input, website }),
-      });
-      const data = (await res.json().catch(() => null)) as { ok?: boolean; errors?: FieldErrors } | null;
-      if (res.ok && data?.ok) {
-        // Erst nach der Bestätigung des Servers; Bots (Honeypot ausgefüllt) werden vom Server still "bestätigt" und nicht gezählt.
-        if (website.trim() === "") trackEvent("generate_lead");
-        router.push("/kontakt/danke");
-        return;
-      }
-      if (data?.errors) {
-        setErrors(data.errors);
-        focusFirst(data.errors);
-      } else {
-        setServerError(GENERIC_ERROR);
-      }
-    } catch {
+    const result = await submitContact({ ...input, website, context: eff }, { fetch: (input, init) => fetch(input, init), track: (params) => trackEvent("generate_lead", params) });
+    if (result.ok) {
+      router.push("/kontakt/danke");
+      return;
+    }
+    if (result.errors) {
+      setErrors(result.errors as FieldErrors);
+      focusFirst(result.errors as FieldErrors);
+    } else {
       setServerError(GENERIC_ERROR);
     }
     lockRef.current = false;
@@ -85,6 +80,12 @@ export default function ContactForm() {
 
   return (
     <form ref={formRef} className={styles.form} onSubmit={onSubmit} noValidate>
+      {summary.text && (
+        <p className={styles.context} role="status">
+          <span>Ihr Anliegen:</span> <strong>{summary.text}</strong>
+          {summary.region && <span className={styles.contextRegion}> · {summary.region}</span>}
+        </p>
+      )}
       <fieldset className={styles.topics} aria-describedby={err("topic")}>
         <legend className={styles.legend}>
           Thema auswählen <span className={styles.legendOpt}>(optional)</span>
@@ -228,5 +229,19 @@ export default function ContactForm() {
         <p className={styles.hint}>{RESPONSE_TIME}</p>
       </div>
     </form>
+  );
+}
+
+function Loaded() {
+  const { ctx, key } = useContactContext();
+  return <ContactFormInner key={key} ctx={ctx} />;
+}
+
+/** useSearchParams liest den Link-Kontext erst im Browser: die Seite bleibt statisch, bis dahin steht das neutrale Formular. */
+export default function ContactForm() {
+  return (
+    <Suspense fallback={<ContactFormInner ctx={{}} />}>
+      <Loaded />
+    </Suspense>
   );
 }

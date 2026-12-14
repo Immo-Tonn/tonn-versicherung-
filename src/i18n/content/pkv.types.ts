@@ -5,11 +5,12 @@
 import type { PkvTermsContent } from "@/app/(de)/private-krankenversicherung/_components/PkvTerms";
 
 type Pair = [string, string];
+type Task = { q: string; a: string; link: string };
 type Card = { title: string; text: string };
 
 export type PkvContent = {
   meta: { title: string; description: string; name: string; crumb: string; serviceName: string; serviceType: string };
-  hero: { eyebrow: string; title: string; intro: string; primary: string; secondary: string; imageAlt: string };
+  hero: { eyebrow: string; title: string; intro: string; expert: string; primary: string; secondary: string; imageAlt: string };
   trust: { ariaLabel: string; items: [Card, Card, Card] };
   targets: {
     eyebrow: string;
@@ -22,6 +23,7 @@ export type PkvContent = {
     /** Platzhalter {title}; nur für Screenreader */
     srSuffix: string;
   };
+  takeaways: { title: string; cards: [Card, Card, Card]; note: string };
   process: { eyebrow: string; title: string; steps: [Card, Card, Card, Card]; cta: string };
   risk: {
     eyebrow: string;
@@ -46,7 +48,7 @@ export type PkvContent = {
     noteText: string;
     link: string;
   };
-  about: { eyebrow: string; title: string; text: string; consult: string; insurers: { text: string; link: string }; cta: string; imageAlt: string };
+  about: { eyebrow: string; title: string; officeLabel: string; text: string; consult: string; tasks: [Task, Task, Task]; duesseldorf: { text: string; link: string }; insurers: { text: string; link: string }; cta: string; imageAlt: string };
   secondOpinion: { eyebrow: string; title: string; text: string; cta: string; imageAlt: string };
   faq: { eyebrow: string; title: string; items: { q: string; a: string; link?: string }[]; more: string };
   pay: { eyebrow: string; title: string };

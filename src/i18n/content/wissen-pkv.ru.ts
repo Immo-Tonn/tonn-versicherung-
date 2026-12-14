@@ -46,6 +46,7 @@ export const pkvOderGkvRu: ArticleTranslation = {
     { t: "link", text: "PKV для наёмных работников: переход, порог и взнос работодателя", href: "/private-krankenversicherung/angestellte" },
     { t: "link", text: "PKV для государственных служащих (Beamte): Beihilfe, страхование остаточных расходов и семья", href: "/private-krankenversicherung/beamte" },
     { t: "link", text: "PKV для предпринимателей, самозанятых и фрилансеров: тарифы, франшиза и пособие по болезни", href: "/private-krankenversicherung/selbststaendige" },
+    { t: "link", text: "Консультация по PKV в Мюнстере: первичная консультация и порядок", href: "/private-krankenversicherung" },
     { t: "h2", text: "Чем различаются взносы" },
     {
       t: "p",

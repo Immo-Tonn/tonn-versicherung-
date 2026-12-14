@@ -3,6 +3,9 @@
  * Hinweis: Noch nicht fachlich durch Andreas Tonn geprüft – deshalb bewusst ohne Autoren- und Prüfvermerk.
  * `published: false` → keine Route, kein Sitemap-Eintrag, auf der Übersicht nur als Text.
  */
+import { contactHref, type ContactContext } from "@/lib/contact/context";
+import { BOOKING_HREF } from "@/data/booking";
+
 export type Block =
   | { t: "h2"; text: string }
   | { t: "h3"; text: string }
@@ -28,6 +31,8 @@ export type Article = {
   related: string[];
   /** Abweichender Abschlussblock (Standard: „Noch eine Frage offen?“) */
   cta?: { title: string; text: string; label: string };
+  /** Kontext für das Kontaktformular (Thema, Zielgruppe, Ziel, Herkunft). Ohne Angabe führt der Button zu BOOKING_HREF. */
+  contact?: ContactContext;
   /**
    * Redaktionsangaben – NUR eintragen, wenn sie tatsächlich zutreffen (keine Platzhalter, keine geschätzten Daten).
    * Ohne Eintrag erscheinen weder sichtbare Hinweise noch Autor/Datumsangaben im Markup.
@@ -69,6 +74,7 @@ export const articles: Article[] = [
       { t: "link", text: "PKV für Angestellte: Wechsel, Grenze und Zuschuss", href: "/private-krankenversicherung/angestellte" },
       { t: "link", text: "PKV für Beamte: Beihilfe, Restkostenversicherung und Familie", href: "/private-krankenversicherung/beamte" },
       { t: "link", text: "PKV für Selbstständige und Freiberufler: Tarife, Selbstbehalt und Krankentagegeld", href: "/private-krankenversicherung/selbststaendige" },
+      { t: "link", text: "PKV-Beratung in Münster: Erstgespräch und Ablauf", href: "/private-krankenversicherung" },
       { t: "h2", text: "So unterscheiden sich die Beiträge" },
       { t: "p", text: "In der gesetzlichen Krankenversicherung richtet sich der Beitrag nach den beitragspflichtigen Einnahmen. Berücksichtigt werden Einkünfte nur bis zur Beitragsbemessungsgrenze, 2026 sind das 69.750 Euro im Jahr. Der allgemeine Beitragssatz beträgt 14,6 Prozent, hinzu kommt ein kassenindividueller Zusatzbeitrag (durchschnittlich 2,9 Prozent). Arbeitnehmer und Arbeitgeber tragen die Beiträge je zur Hälfte. Kinder, Ehegatten und Lebenspartner können beitragsfrei familienversichert sein." },
       { t: "p", text: "In der privaten Krankenversicherung hängt der Beitrag nicht vom Einkommen ab, sondern unter anderem von Alter und Gesundheitszustand beim Eintritt, vom gewählten Tarif und Leistungsumfang und von einer möglichen Selbstbeteiligung. Eine beitragsfreie Familienversicherung wie in der GKV gibt es nicht, Familienmitglieder werden einzeln versichert. Für das Alter bilden Versicherer Alterungsrückstellungen. Beiträge können dennoch steigen: Versicherer dürfen sie bei dauerhaft gestiegenen Kosten anpassen, wenn ein unabhängiger Treuhänder zustimmt." },
@@ -170,6 +176,7 @@ export const articles: Article[] = [
   {
     slug: "tarifwechsel-pkv",
     published: true,
+    contact: { topic: "pkv", audience: "bereits-versichert", intent: "tariff-review", source: "pkv-tarifwechsel" },
     review: REVIEWED_OCT_2026,
     faq: [
       {
@@ -453,3 +460,8 @@ export const articles: Article[] = [
 
 export const published = () => articles.filter((a) => a.published);
 export const bySlug = (slug: string) => articles.find((a) => a.slug === slug && a.published);
+
+/** Ziel der Gesprächs-Buttons eines Beitrags: Kontaktformular mit Kontext oder BOOKING_HREF. */
+export function articleCtaHref(a: Pick<Article, "contact">): string {
+  return a.contact ? contactHref(a.contact) : BOOKING_HREF;
+}

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useId, useRef, useState, type FormEvent } from "react";
+import { Suspense, useId, useRef, useState, type FormEvent } from "react";
 import styles from "@/app/(de)/kontakt/_components/Kontakt.module.css";
 import { REPLY_VIA, TOPICS, validate, type FieldErrors } from "@/app/(de)/kontakt/_lib/schema";
 import { trackEvent } from "@/components/consent/track";
@@ -13,7 +13,11 @@ import type { Locale } from "@/i18n/config";
 import { kontaktContent } from "@/i18n/content";
 import { getDictionary } from "@/i18n/dictionaries";
 import { localizedHref } from "@/i18n/links";
+import { presetTopic, reconcileContext, summarize, type ContactContext } from "@/lib/contact/context";
+import { submitContact } from "@/lib/contact/submit";
+import { contextLabels } from "@/i18n/content/kontakt-context";
 import { CONTACT_OK_KEY } from "./contact-ok";
+import { useContactContext } from "./useContactContext";
 
 type L = Exclude<Locale, "de">;
 
@@ -23,13 +27,13 @@ type L = Exclude<Locale, "de">;
  * deutschen Werte für Thema und Antwortart; nur Beschriftungen und Fehlermeldungen sind übersetzt. Weiterleitung zur
  * Danke-Seite ausschließlich nach bestätigtem Erfolg des Servers (res.ok && data.ok).
  */
-export default function LocalizedContactForm({ locale }: { locale: L }) {
+function LocalizedContactFormInner({ locale, ctx }: { locale: L; ctx: ContactContext }) {
   const t = kontaktContent[locale];
   const f = t.form;
   const c = getDictionary(locale).common;
   const router = useRouter();
   const uid = useId();
-  const [topic, setTopic] = useState("");
+  const [topic, setTopic] = useState(() => presetTopic(ctx));
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [replyVia, setReplyVia] = useState<string>("E-Mail");
@@ -43,6 +47,8 @@ export default function LocalizedContactForm({ locale }: { locale: L }) {
   const lockRef = useRef(false);
   const formRef = useRef<HTMLFormElement>(null);
 
+  const eff = reconcileContext(ctx, topic);
+  const summary = summarize(eff, contextLabels[locale]);
   const callback = replyVia === "Rückruf";
   const id = (k: string) => `${uid}-${k}`;
   const privacyTarget = localizedHref("/datenschutz", locale);
@@ -103,33 +109,22 @@ export default function LocalizedContactForm({ locale }: { locale: L }) {
     }
     lockRef.current = true;
     setSending(true);
-    try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...input, website, locale }),
-      });
-      const data = (await res.json().catch(() => null)) as { ok?: boolean; errors?: FieldErrors } | null;
-      if (res.ok && data?.ok) {
-        // Erst nach der Bestätigung des Servers; Bots (Honeypot ausgefüllt) werden vom Server still "bestätigt" und nicht gezählt.
-        if (website.trim() === "") trackEvent("generate_lead");
-        // Nur nach bestätigtem Erfolg: Marker für die Danke-Seite setzen und weiterleiten
-        try {
-          window.sessionStorage.setItem(CONTACT_OK_KEY, String(Date.now()));
-        } catch {
-          /* ohne Speicher zeigt die Danke-Seite die neutrale Fassung */
-        }
-        router.push(localizedHref("/kontakt/danke", locale).href);
-        return;
+    const result = await submitContact({ ...input, website, locale, context: eff }, { fetch: (input, init) => fetch(input, init), track: (params) => trackEvent("generate_lead", params) });
+    if (result.ok) {
+      // Nur nach bestätigtem Erfolg: Marker für die Danke-Seite setzen und weiterleiten
+      try {
+        window.sessionStorage.setItem(CONTACT_OK_KEY, String(Date.now()));
+      } catch {
+        /* ohne Speicher zeigt die Danke-Seite die neutrale Fassung */
       }
-      if (data?.errors) {
-        const loc = localize(data.errors);
-        setErrors(loc);
-        focusFirst(loc);
-      } else {
-        setServerError(f.serverError);
-      }
-    } catch {
+      router.push(localizedHref("/kontakt/danke", locale).href);
+      return;
+    }
+    if (result.errors) {
+      const loc = localize(result.errors as FieldErrors);
+      setErrors(loc);
+      focusFirst(loc);
+    } else {
       setServerError(f.serverError);
     }
     lockRef.current = false;
@@ -140,6 +135,12 @@ export default function LocalizedContactForm({ locale }: { locale: L }) {
 
   return (
     <form ref={formRef} className={styles.form} onSubmit={onSubmit} noValidate>
+      {summary.text && (
+        <p className={styles.context} role="status">
+          <span>{contextLabels[locale].lead}</span> <strong>{summary.text}</strong>
+          {summary.region && <span className={styles.contextRegion}> · {summary.region}</span>}
+        </p>
+      )}
       <fieldset className={styles.topics} aria-describedby={err("topic")}>
         <legend className={styles.legend}>
           {f.topicLegend} <span className={styles.legendOpt}>{f.optional}</span>
@@ -285,5 +286,19 @@ export default function LocalizedContactForm({ locale }: { locale: L }) {
         <p className={styles.hint}>{f.responseTime}</p>
       </div>
     </form>
+  );
+}
+
+function Loaded({ locale }: { locale: L }) {
+  const { ctx, key } = useContactContext();
+  return <LocalizedContactFormInner key={key} locale={locale} ctx={ctx} />;
+}
+
+/** useSearchParams liest den Link-Kontext erst im Browser: die Seite bleibt statisch, bis dahin steht das neutrale Formular. */
+export default function LocalizedContactForm({ locale }: { locale: L }) {
+  return (
+    <Suspense fallback={<LocalizedContactFormInner locale={locale} ctx={{}} />}>
+      <Loaded locale={locale} />
+    </Suspense>
   );
 }
