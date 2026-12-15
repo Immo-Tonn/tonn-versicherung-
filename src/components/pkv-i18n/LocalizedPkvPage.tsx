@@ -366,13 +366,6 @@ export default function LocalizedPkvPage({ locale }: { locale: L }) {
               })}
             </ul>
             <p className={styles.body}>
-              {t.about.duesseldorf.text}{" "}
-              <Link href={lk(about.duesseldorf.href).href} className={styles.inlineLink}>
-                {t.about.duesseldorf.link}
-              </Link>
-              {tag(about.duesseldorf.href)}
-            </p>
-            <p className={styles.body}>
               {t.about.insurers.text}{" "}
               <Link href={lk(about.insurers.href).href} className={styles.inlineLink}>
                 {t.about.insurers.link}
@@ -388,6 +381,22 @@ export default function LocalizedPkvPage({ locale }: { locale: L }) {
           <Photo src={about.image} alt={t.about.imageAlt} position="50% 50%" sizes="(max-width: 767px) 100vw, 40vw" className={styles.bleedPhoto} />
         </Container>
       </section>
+
+      <Link href={lk(about.duesseldorf.href).href} className={`${styles.existing} ${styles.existingFlush}`}>
+        <ExistingSweep />
+        <Container>
+          <span className={styles.existingInner}>
+            <span className={styles.existingQuestion}>{t.about.duesseldorf.text}</span>
+            <span className={styles.existingLink}>
+              {t.about.duesseldorf.link.slice(0, t.about.duesseldorf.link.lastIndexOf(" ") + 1)}
+              <span className={styles.existingEnd}>
+                {t.about.duesseldorf.link.slice(t.about.duesseldorf.link.lastIndexOf(" ") + 1)}
+                <Icon name="arrow" size={16} />
+              </span>
+            </span>
+          </span>
+        </Container>
+      </Link>
 
       {/* Zweite Meinung */}
       <section className={`${styles.section} ${styles.bgOff} ${styles.tight}`} aria-labelledby="pkv-second">

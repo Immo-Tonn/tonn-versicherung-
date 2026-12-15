@@ -1573,3 +1573,8 @@
   font-weight: 600;
   color: var(--navy-900);
 }
+
+/* Düsseldorf-Zeile: gleiche Zeile wie „Bereits privat versichert?“, aber ohne Abstand nach oben (direkt unter dem Beratungsblock) */
+.existingFlush {
+  margin-top: 0;
+}
