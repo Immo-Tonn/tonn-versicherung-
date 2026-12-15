@@ -319,6 +319,7 @@ export function PkvCompare() {
 
 export function PkvAbout() {
   return (
+    <>
     <section className={`${styles.bleed} ${styles.bgOff}`} aria-labelledby="pkv-about">
       <Container className={`${styles.bleedGrid} ${styles.bleedRight}`}>
       <div className={styles.bleedCopy}>
@@ -342,12 +343,6 @@ export function PkvAbout() {
           ))}
         </ul>
         <p className={styles.body}>
-          {about.duesseldorf.text}{" "}
-          <Link href={about.duesseldorf.href} className={styles.inlineLink}>
-            {about.duesseldorf.link}
-          </Link>
-        </p>
-        <p className={styles.body}>
           {about.insurers.text}{" "}
           <Link href={about.insurers.href} className={styles.inlineLink}>
             {about.insurers.link}
@@ -359,6 +354,22 @@ export function PkvAbout() {
       <Photo src={about.image} alt={about.imageAlt} position="50% 50%" sizes="(max-width: 767px) 100vw, 40vw" className={styles.bleedPhoto} />
       </Container>
     </section>
+      <Link href={about.duesseldorf.href} className={`${styles.existing} ${styles.existingFlush}`}>
+        <ExistingSweep />
+        <Container>
+          <span className={styles.existingInner}>
+            <span className={styles.existingQuestion}>{about.duesseldorf.text}</span>
+            <span className={styles.existingLink}>
+              {about.duesseldorf.link.slice(0, about.duesseldorf.link.lastIndexOf(" ") + 1)}
+              <span className={styles.existingEnd}>
+                {about.duesseldorf.link.slice(about.duesseldorf.link.lastIndexOf(" ") + 1)}
+                <Icon name="arrow" size={16} />
+              </span>
+            </span>
+          </span>
+        </Container>
+      </Link>
+    </>
   );
 }
 
