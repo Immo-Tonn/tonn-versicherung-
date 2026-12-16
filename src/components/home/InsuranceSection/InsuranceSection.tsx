@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { insurances } from "@/data/home";
+import { insurances as defaultInsurances } from "@/data/home";
 import Button from "@/components/ui/Button/Button";
 import Container from "@/components/ui/Container/Container";
 import Icon from "@/components/ui/Icon/Icon";
@@ -7,7 +7,7 @@ import Photo from "@/components/ui/Photo/Photo";
 import SectionLabel from "@/components/ui/SectionLabel/SectionLabel";
 import styles from "./InsuranceSection.module.css";
 
-export default function InsuranceSection() {
+export default function InsuranceSection({ content: insurances = defaultInsurances }: { content?: typeof defaultInsurances } = {}) {
   return (
     <section className={styles.section} aria-labelledby="insurance-title">
       <Container className={styles.inner}>

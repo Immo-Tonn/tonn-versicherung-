@@ -1,4 +1,4 @@
-import { about } from "@/data/home";
+import { about as defaultAbout } from "@/data/home";
 import Button from "@/components/ui/Button/Button";
 import Container from "@/components/ui/Container/Container";
 import Icon from "@/components/ui/Icon/Icon";
@@ -6,7 +6,7 @@ import Photo from "@/components/ui/Photo/Photo";
 import SectionLabel from "@/components/ui/SectionLabel/SectionLabel";
 import styles from "./AboutSection.module.css";
 
-export default function AboutSection() {
+export default function AboutSection({ content: about = defaultAbout }: { content?: typeof defaultAbout } = {}) {
   return (
     <section className={styles.section} aria-labelledby="about-title">
       <Container className={styles.inner}>

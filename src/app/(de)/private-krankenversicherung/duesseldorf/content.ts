@@ -44,6 +44,7 @@ export const question = {
       a: "Unser Beitrag zum Tarifwechsel erklärt, welche Möglichkeiten es innerhalb des bestehenden Vertrags gibt.",
       link: { label: "Tarifwechsel in der PKV", href: "/wissen/tarifwechsel-pkv" },
     },
+    { q: "Geht es Ihnen um mehr als die PKV?", a: "Auf unserer Seite für Düsseldorf finden Sie auch BU, Haftpflicht und Hausrat.", link: { label: "Versicherungsberatung für Düsseldorf", href: "/duesseldorf" } },
   ],
 };
 

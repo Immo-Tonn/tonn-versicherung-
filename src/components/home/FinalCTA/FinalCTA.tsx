@@ -1,10 +1,10 @@
-import { finalCta } from "@/data/home";
+import { finalCta as defaultFinalCta } from "@/data/home";
 import Button from "@/components/ui/Button/Button";
 import Container from "@/components/ui/Container/Container";
 import SectionLabel from "@/components/ui/SectionLabel/SectionLabel";
 import styles from "./FinalCTA.module.css";
 
-export default function FinalCTA() {
+export default function FinalCTA({ content: finalCta = defaultFinalCta }: { content?: typeof defaultFinalCta } = {}) {
   return (
     <section className={styles.section} aria-labelledby="cta-title">
       <div className={styles.veil} aria-hidden="true" />

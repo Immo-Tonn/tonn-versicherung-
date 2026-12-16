@@ -1,11 +1,11 @@
-import { processSection as process } from "@/data/home";
+import { processSection as defaultProcess } from "@/data/home";
 import Button from "@/components/ui/Button/Button";
 import Container from "@/components/ui/Container/Container";
 import Icon from "@/components/ui/Icon/Icon";
 import SectionLabel from "@/components/ui/SectionLabel/SectionLabel";
 import styles from "./ProcessSection.module.css";
 
-export default function ProcessSection() {
+export default function ProcessSection({ content: process = defaultProcess }: { content?: typeof defaultProcess } = {}) {
   return (
     <section id="ablauf" className={styles.section} aria-labelledby="process-title">
       <Container className={styles.inner}>

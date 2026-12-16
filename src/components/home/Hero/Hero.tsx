@@ -1,6 +1,9 @@
 import { Fragment } from "react";
 import Link from "next/link";
-import { hero } from "@/data/home";
+import { hero as defaultHero } from "@/data/home";
+import type { HeroSlide } from "@/data/hero-slides";
+import type { CarouselLabels } from "./HeroCarouselClient";
+import type { TrustItem } from "../TrustBar/TrustBar";
 import Button from "@/components/ui/Button/Button";
 import HeroShine from "@/components/ui/HeroShine/HeroShine";
 import shine from "@/components/ui/HeroShine/HeroShine.module.css";
@@ -14,10 +17,10 @@ import HeroText from "./HeroText";
 import "./hero-mobile-header.css";
 import styles from "./Hero.module.css";
 
-export default function Hero() {
+export default function Hero({ content: hero = defaultHero, trust, slides, labels }: { content?: typeof defaultHero; trust?: TrustItem[]; slides?: HeroSlide[]; labels?: Partial<CarouselLabels> } = {}) {
   return (
     <section className={styles.hero} aria-labelledby="hero-title" data-home-hero>
-      <HeroCarousel locale="de" />
+      <HeroCarousel locale="de" slides={slides} labels={labels} />
       <div className={styles.veil} aria-hidden="true" />
 
       <Container className={styles.content}>
@@ -60,7 +63,7 @@ export default function Hero() {
         </div>
       </Container>
 
-      <TrustBar />
+      <TrustBar items={trust} />
       <HeroHeaderTone />
     </section>
   );

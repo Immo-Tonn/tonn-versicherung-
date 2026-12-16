@@ -1,4 +1,4 @@
-import { reviews } from "@/data/home";
+import { reviews as defaultReviews } from "@/data/home";
 import { getGoogleReviews } from "@/lib/google-reviews";
 import Container from "@/components/ui/Container/Container";
 import Icon from "@/components/ui/Icon/Icon";
@@ -20,7 +20,7 @@ function Stars({ value, className }: { value: number; className?: string }) {
   );
 }
 
-export default async function ReviewsSection() {
+export default async function ReviewsSection({ content: reviews = defaultReviews }: { content?: typeof defaultReviews } = {}) {
   const google = await getGoogleReviews();
   // Ohne echte Google-Daten wird nichts erfunden: der Bereich entfällt.
   if (!google || google.reviews.length === 0) return null;

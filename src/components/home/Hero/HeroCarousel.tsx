@@ -1,5 +1,5 @@
 import { getImageProps } from "next/image";
-import { heroSlides } from "@/data/hero-slides";
+import { heroSlides, type HeroSlide } from "@/data/hero-slides";
 import type { Locale } from "@/i18n/config";
 import HeroCarouselClient, { type CarouselLabels, type CarouselSlide } from "./HeroCarouselClient";
 
@@ -17,9 +17,9 @@ const labels: Record<Locale, CarouselLabels> = {
  * nur das erste Foto wird mit hoher Priorität geladen und vorgeladen (je Breakpoint nur die passende Version). Die übrigen Fotos lädt
  * der Client-Teil nacheinander nach. Ohne JavaScript bleibt das erste Foto sichtbar.
  */
-export default function HeroCarousel({ locale }: { locale: Locale }) {
+export default function HeroCarousel({ locale, slides: slideData = heroSlides, labels: labelOverride }: { locale: Locale; slides?: HeroSlide[]; labels?: Partial<CarouselLabels> }) {
   const common = { alt: "", sizes: "100vw", quality: 80, fill: true as const };
-  const slides: CarouselSlide[] = heroSlides.map((s) => {
+  const slides: CarouselSlide[] = slideData.map((s) => {
     const d = getImageProps({ ...common, src: s.desktop }).props;
     const m = getImageProps({ ...common, src: s.mobile }).props;
     return { id: s.id, alt: s.alt[locale], desktopSrc: d.src, desktopSrcSet: d.srcSet ?? "", mobileSrcSet: m.srcSet ?? "", desktopPos: s.desktopPos, motion: s.motion ?? [] };
@@ -29,7 +29,7 @@ export default function HeroCarousel({ locale }: { locale: Locale }) {
     <>
       <link rel="preload" as="image" imageSrcSet={first.mobileSrcSet} imageSizes="100vw" media={MOBILE_MQ} fetchPriority="high" />
       <link rel="preload" as="image" imageSrcSet={first.desktopSrcSet} imageSizes="100vw" media={DESKTOP_MQ} fetchPriority="high" />
-      <HeroCarouselClient slides={slides} labels={labels[locale]} />
+      <HeroCarouselClient slides={slides} labels={labelOverride ? { ...labels[locale], ...labelOverride } : labels[locale]} />
     </>
   );
 }

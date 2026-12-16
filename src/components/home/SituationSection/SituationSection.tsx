@@ -1,12 +1,12 @@
 import Link from "next/link";
-import { situations } from "@/data/home";
+import { situations as defaultSituations } from "@/data/home";
 import Container from "@/components/ui/Container/Container";
 import Icon from "@/components/ui/Icon/Icon";
 import Photo from "@/components/ui/Photo/Photo";
 import SectionLabel from "@/components/ui/SectionLabel/SectionLabel";
 import styles from "./SituationSection.module.css";
 
-export default function SituationSection() {
+export default function SituationSection({ content: situations = defaultSituations }: { content?: typeof defaultSituations } = {}) {
   return (
     <section className={styles.section} aria-labelledby="situation-title">
       <Container>
