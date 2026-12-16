@@ -12,6 +12,7 @@ const routes = [
   "/private-krankenversicherung/selbststaendige",
   "/private-krankenversicherung/beamte",
   "/private-krankenversicherung/duesseldorf",
+  "/duesseldorf",
   "/berufsunfaehigkeitsversicherung",
   "/versicherungen",
   "/kapitalanlage",

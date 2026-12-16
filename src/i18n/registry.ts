@@ -44,6 +44,7 @@ export const routes: RouteEntry[] = [
   { path: "/private-krankenversicherung/selbststaendige", status: { ...de, en: "live", ru: "live" } },
   { path: "/private-krankenversicherung/beamte", status: { ...de, en: "live", ru: "live" } },
   { path: "/private-krankenversicherung/duesseldorf", status: { ...de } },
+  { path: "/duesseldorf", status: { ...de } },
   { path: "/berufsunfaehigkeitsversicherung", status: { ...de, en: "live", ru: "live" } },
   { path: "/kapitalanlage", status: { ...de, en: "live", ru: "live" } },
   { path: "/versicherungen", status: { ...de, en: "live", ru: "live" } },

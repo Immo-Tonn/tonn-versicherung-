@@ -1,11 +1,11 @@
-import { location } from "@/data/home";
+import { location as defaultLocation } from "@/data/home";
 import Container from "@/components/ui/Container/Container";
 import Icon from "@/components/ui/Icon/Icon";
 import ConsentMap from "@/components/consent/ConsentMap";
 import SectionLabel from "@/components/ui/SectionLabel/SectionLabel";
 import styles from "./LocationSection.module.css";
 
-export default function LocationSection() {
+export default function LocationSection({ content: location = defaultLocation }: { content?: typeof defaultLocation } = {}) {
   const key = process.env.NEXT_PUBLIC_GOOGLE_MAPS_EMBED_KEY;
   const placeId = process.env.GOOGLE_PLACE_ID;
   const embedSrc =

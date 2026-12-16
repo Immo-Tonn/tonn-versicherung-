@@ -39,6 +39,8 @@ export function GET() {
 - [Private Krankenversicherung](${u}/private-krankenversicherung)
 - [Berufsunfähigkeitsversicherung](${u}/berufsunfaehigkeitsversicherung)
 - [Kapitalanlage](${u}/kapitalanlage)
+- [Versicherungsberatung für Düsseldorf (online aus Münster)](${u}/duesseldorf)
+- [Private Krankenversicherung für Düsseldorf](${u}/private-krankenversicherung/duesseldorf)
 - [Weitere Versicherungen](${u}/versicherungen)
 - [Über uns, Status, Partner-Versicherer](${u}/ueber-uns)
 - [Ratgeber](${u}/wissen)

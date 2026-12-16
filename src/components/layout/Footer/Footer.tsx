@@ -16,6 +16,7 @@ export default function Footer() {
       social={{ label: "Soziale Netzwerke und Kontakt", linkedin: "LinkedIn", google: "Google-Profil", email: "E-Mail" }}
       legalLabel={legal.title}
       legal={legal.links}
+      areas={{ title: "Beratungsgebiete", links: [{ label: "Münster & Münsterland", href: "/" }, { label: "Düsseldorf", href: "/duesseldorf" }] }}
     />
   );
 }
