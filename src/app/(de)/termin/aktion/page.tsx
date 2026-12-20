@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Container from "@/components/ui/Container/Container";
-import { MEETING_TYPES } from "@/lib/termin/config";
-import { typeLabels } from "@/lib/termin/labels";
+import { typeName } from "@/lib/termin/labels";
 import { whenText } from "@/lib/termin/mails";
 import { getTermin } from "@/lib/termin/store";
 import { verifyToken } from "@/lib/termin/token";
@@ -48,7 +47,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
   } else {
     const v = verifyToken(token);
     const t = v.ok ? getTermin(v.id) : null;
-    if (!v.ok || !t || v.action === "kunde") {
+    if (!v.ok || !t || (v.action !== "absagen" && v.action !== "verschieben")) {
       const r = RESULT[v.ok ? "invalid_link" : v.reason === "expired" ? "expired_link" : "invalid_link"];
       body = (
         <>
@@ -66,8 +65,8 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
     } else {
       const a = ACTION[v.action];
       const rows: [string, string][] = [
-        ["Termin", `${whenText(t.start_utc, "de")} (${MEETING_TYPES[t.type].minutes} Minuten)`],
-        ["Art", typeLabels.de[t.type]],
+        ["Termin", `${whenText(t.start_utc, "de")} (${Math.round((t.end_utc - t.start_utc) / 60_000)} Minuten)`],
+        ["Art", typeName(t.type, "de")],
         ["Name", t.name],
         ["Telefon", t.phone],
         ["E-Mail", t.email],

@@ -49,5 +49,7 @@ export type TerminContent = {
   };
   /** Seite hinter dem Bestätigungslink aus der E-Mail */
   confirm: Record<"pending" | "ok" | "already" | "expired" | "inactive" | "invalid" | "rate", { title: string; text: string }> & { button: string; again: string };
+  /** Seite zur Absage durch den Kunden (Link aus der E-Mail) */
+  cancel: Record<"open" | "ok" | "already" | "started" | "inactive" | "invalid" | "rate", { title: string; text: string }> & { button: string; again: string; name: string };
   danke: { title: string; eyebrow: string; heading: string; lead: string; next: string; home: string };
 };

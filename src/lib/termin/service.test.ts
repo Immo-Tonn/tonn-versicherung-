@@ -21,9 +21,13 @@ const now = zonedToUtc("2027-01-04", "09:00", TZ);
 const base = { type: "kurz", date: "2027-01-12", time: "10:00", name: "Erika Muster", phone: "+49 251 123456", email: "erika@example.org", comment: "", privacy: true, locale: "de" };
 const OK = { ok: true } as const;
 
+const { writeSettings } = await import("./settings.ts");
+const { OPENING_HOURS } = await import("./config.ts");
+
 beforeEach(() => {
   store.closeStore();
   outbox().length = 0;
+  writeSettings(store.getDb(), { windows: OPENING_HOURS, pause: ["13:00", "14:30"], bufferMinutes: 15, holdMinutes: 30 });
 });
 
 const book = (over: Partial<typeof base> = {}, at = now, ip = "") => service.submitBooking({ ...base, ...over }, at, ip);
@@ -242,13 +246,13 @@ test("Beratungsgespräch 45 Minuten: Raster, E-Mail und .ics", async () => {
   assert.match(icsOf(customer), /DTEND:20270112T094500Z/);
 });
 
-test("Erinnerung 24 Stunden vorher: genau einmal, nur für bestätigte Termine", async () => {
+test("Erinnerung am Vortag um 09:00: genau einmal, nur für bestätigte Termine", async () => {
   await book({ email: "offen@example.org", time: "15:00" });
   await confirmed();
-  const start = zonedToUtc("2027-01-12", "10:00", TZ);
-  assert.equal((await service.runMaintenance(start - 25 * 3_600_000)).reminded, 0);
-  assert.equal((await service.runMaintenance(start - 23 * 3_600_000)).reminded, 1);
-  assert.equal((await service.runMaintenance(start - 22 * 3_600_000)).reminded, 0);
+  const due = zonedToUtc("2027-01-11", "09:00", TZ);
+  assert.equal((await service.runMaintenance(due - 60_000)).reminded, 0);
+  assert.equal((await service.runMaintenance(due)).reminded, 1);
+  assert.equal((await service.runMaintenance(due + 3_600_000)).reminded, 0);
   assert.equal(outbox().length, 1);
   assert.match(outbox()[0].subject, /Erinnerung/);
 });

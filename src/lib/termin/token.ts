@@ -1,8 +1,8 @@
-// Signierte Links (HMAC-SHA256): Bestätigung durch den Kunden, Verschieben/Absagen durch das Büro. Kein Login, begrenzte Gültigkeit, keine Personendaten im Link.
+// Signierte Links (HMAC-SHA256): Bestätigung und Absage durch den Kunden ("kunde", "storno"), Verschieben/Absagen durch das Büro. Kein Login, begrenzte Gültigkeit, keine Personendaten im Link.
 import { createHmac, timingSafeEqual } from "node:crypto";
 
-export type TokenAction = "kunde" | "verschieben" | "absagen";
-export const TOKEN_ACTIONS: readonly TokenAction[] = ["kunde", "verschieben", "absagen"];
+export type TokenAction = "kunde" | "storno" | "verschieben" | "absagen";
+export const TOKEN_ACTIONS: readonly TokenAction[] = ["kunde", "storno", "verschieben", "absagen"];
 
 const b64 = (b: Buffer) => b.toString("base64url");
 

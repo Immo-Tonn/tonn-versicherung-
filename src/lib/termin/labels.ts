@@ -8,3 +8,6 @@ export const typeLabels: Record<L, Record<MeetingType, string>> = {
   en: { kurz: "Short call", beratung: "Consultation" },
   ru: { kurz: "Короткая беседа", beratung: "Консультация" },
 };
+
+/** Bezeichnung eines Termins; im internen Bereich eingetragene Termine haben nicht immer eine Art. */
+export const typeName = (type: string, lang: L): string => (type === "kurz" || type === "beratung" ? typeLabels[lang][type] : { de: "Termin", en: "Appointment", ru: "Встреча" }[lang]);

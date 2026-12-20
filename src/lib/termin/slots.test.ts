@@ -1,7 +1,7 @@
 // Tests der Zeitberechnung: node --experimental-strip-types --test src/lib/termin/*.test.ts  (npm run test:termin)
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { BREAKS, OPENING_HOURS } from "./config.ts";
+import { OPENING_HOURS } from "./config.ts";
 import { addDays, availableSlots, conflicts, daySlotGrid, isSlotAvailable, utcToZoned, weekday, zonedToUtc, type SlotConfig } from "./slots.ts";
 
 const TZ = "Europe/Berlin";
@@ -129,7 +129,7 @@ test("Anzeige-Raster: alle Zeiten der Öffnungszeiten, belegte sind darin enthal
 });
 
 test("Mittagspause 13:00–14:30: keine Termine, die hineinragen; im Anzeige-Raster bleiben die Zeiten sichtbar", () => {
-  const c = { ...cfg, breaks: BREAKS };
+  const c = { ...cfg, breaks: [["13:00", "14:30"]] as [string, string][] };
   const now = at("2027-01-08", "12:00");
   const free = (minutes: number) => availableSlots("2027-01-11", "2027-01-11", minutes, [], now, c)["2027-01-11"];
   assert.ok(free(15).includes("12:45") && free(15).includes("14:30"));

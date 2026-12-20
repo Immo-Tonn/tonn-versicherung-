@@ -9,13 +9,13 @@ import CallText from "@/components/kontakt-i18n/CallText";
 import Icon from "@/components/ui/Icon/Icon";
 import type { TerminContent } from "@/i18n/content/termin.types";
 import { addMonth, monthCells, monthOf } from "@/lib/termin/calendar";
-import { LIMITS, MEETING_TYPE_KEYS, MEETING_TYPES } from "@/lib/termin/config";
+import { LIMITS, MEETING_TYPE_KEYS, HOLD_MINUTES, MEETING_TYPES } from "@/lib/termin/config";
 import { typeLabels, type L } from "@/lib/termin/labels";
 import { validateBooking, type BookingErrors } from "@/lib/termin/validate";
 import styles from "./Termin.module.css";
 
 type Props = { locale: L; t: TerminContent["form"]; /** Begrüßung über den Karten anzeigen (im Fenster ja, auf der Seite steht sie links) */ welcome?: boolean; /** wird nach erfolgreichem Absenden aufgerufen (z. B. Fenster schließen) */ onDone?: () => void };
-type SlotsResponse = { ok: boolean; days?: Record<string, string[]>; grid?: Record<string, string[]>; from?: string; to?: string };
+type SlotsResponse = { ok: boolean; holdMinutes?: number; days?: Record<string, string[]>; grid?: Record<string, string[]>; from?: string; to?: string };
 
 const INTL: Record<L, string> = { de: "de-DE", en: "en-GB", ru: "ru-RU" };
 const asDate = (d: string) => new Date(`${d}T00:00:00Z`);
@@ -43,6 +43,7 @@ export default function BookingForm({ locale, t, onDone, welcome = true }: Props
 
   const [days, setDays] = useState<Record<string, string[]> | null>(null);
   const [grid, setGrid] = useState<Record<string, string[]>>({}); // alle Zeiten eines Tages (belegte erscheinen ausgegraut)
+  const [holdMinutes, setHoldMinutes] = useState(HOLD_MINUTES);
   const [range, setRange] = useState<{ from: string; to: string } | null>(null);
   const [slotError, setSlotError] = useState(false);
   const [month, setMonth] = useState(""); // angezeigter Monat "JJJJ-MM"
@@ -63,6 +64,7 @@ export default function BookingForm({ locale, t, onDone, welcome = true }: Props
         if (!d.ok || !d.days || !d.from || !d.to) throw new Error("slots");
         setDays(d.days);
         setGrid(d.grid ?? d.days);
+        if (d.holdMinutes) setHoldMinutes(d.holdMinutes);
         setRange({ from: d.from, to: d.to });
         setSlotError(false);
         // Gewählten Tag und gewählte Zeit nur behalten, wenn sie weiterhin buchbar sind
@@ -356,7 +358,7 @@ export default function BookingForm({ locale, t, onDone, welcome = true }: Props
           </button>
           <p className={k.req}>{t.required}</p>
         </div>
-        <p className={k.hint}>{t.note}</p>
+        <p className={k.hint}>{t.note.replace("{n}", String(holdMinutes))}</p>
       </div>
     </form>
   );

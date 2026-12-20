@@ -23,8 +23,20 @@ export const OPENING_HOURS: Record<number, [string, string][]> = {
   6: [["08:00", "14:00"]],
 };
 
-/** Pausen an jedem Öffnungstag (Mittagspause): Termine dürfen sich damit nicht überschneiden; die Zeiten erscheinen im Formular ausgegraut. */
-export const BREAKS: [string, string][] = [["13:00", "14:30"]];
+/**
+ * Zeiten für die Online-Buchung, solange im internen Bereich nichts anderes gespeichert ist: Montag bis Freitag 9–17 Uhr,
+ * Mittagspause 12–13 Uhr, Wochenende geschlossen. Änderbar unter /admin/einstellungen.
+ */
+export const DEFAULT_WINDOWS: Record<number, [string, string][]> = {
+  1: [["09:00", "17:00"]],
+  2: [["09:00", "17:00"]],
+  3: [["09:00", "17:00"]],
+  4: [["09:00", "17:00"]],
+  5: [["09:00", "17:00"]],
+};
+
+/** Mittagspause an jedem Buchungstag: Termine dürfen sich damit nicht überschneiden; die Zeiten erscheinen im Formular ausgegraut. */
+export const DEFAULT_PAUSE: [string, string] = ["12:00", "13:00"];
 
 /**
  * Gesperrte Tage (JJJJ-MM-TT): Urlaub und Feiertage (NRW). Die Liste von Zeit zu Zeit ergänzen (Urlaub hier eintragen).
@@ -62,8 +74,8 @@ export const TERMIN_CONFIG = {
   minLeadHours: 24,
   /** höchstens so viele Tage im Voraus (3 Monate) */
   maxDaysAhead: 92,
-  /** Erinnerung an den Kunden so viele Stunden vor dem Termin */
-  reminderHoursBefore: 24,
+  /** Erinnerung an den Kunden: am Tag vor dem Termin zu dieser Uhrzeit (deutsche Ortszeit) */
+  reminderTime: "09:00",
   /** Aufbewahrung der Anfragen in Monaten (ab Termin- bzw. Anfragedatum, je nachdem, was später ist), danach automatische Löschung */
   retentionMonths: 12,
   /** höchstens so viele gleichzeitig offene Reservierungen je E-Mail-Adresse und je IP-Adresse */

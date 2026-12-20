@@ -87,6 +87,9 @@ RUN addgroup -S -g 1001 nodejs && adduser -S -u 1001 -G nodejs nextjs
 COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
 COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
 COPY --from=builder --chown=nextjs:nodejs /app/public ./public
+# Konten für den internen Bereich anlegen: docker compose exec <dienst> npm run admin:create -- <email>
+COPY --from=builder --chown=nextjs:nodejs /app/scripts/admin-create.ts ./scripts/admin-create.ts
+COPY --from=builder --chown=nextjs:nodejs /app/src/lib/admin/account.ts ./src/lib/admin/account.ts
 
 # Schreibbare Cache-Verzeichnisse (ISR, Bildoptimierung) für den unprivilegierten Nutzer
 RUN mkdir -p /app/.next/cache && chown -R nextjs:nodejs /app/.next

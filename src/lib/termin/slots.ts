@@ -13,8 +13,8 @@ export type SlotConfig = {
   maxDaysAhead: number;
 };
 
-/** belegter Zeitraum (UTC-Millisekunden) */
-export type Busy = { start: number; end: number };
+/** belegter Zeitraum (UTC-Millisekunden); `exact` = ohne Pause davor und danach (Sperren und Abwesenheiten) */
+export type Busy = { start: number; end: number; exact?: boolean };
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
@@ -64,7 +64,7 @@ export const isTime = (s: unknown): s is string => typeof s === "string" && /^([
 /** Überschneidet sich [start, start+Dauer] (mit Pause) mit einem belegten Zeitraum? */
 export function conflicts(start: number, end: number, busy: Busy[], bufferMinutes: number): boolean {
   const buf = bufferMinutes * 60_000;
-  return busy.some((b) => start < b.end + buf && end + buf > b.start);
+  return busy.some((b) => start < b.end + (b.exact ? 0 : buf) && end + (b.exact ? 0 : buf) > b.start);
 }
 
 /** Ist genau diese Startzeit buchbar? (Gleiche Regeln wie in der Liste; der Server prüft damit jede Buchung erneut.) */

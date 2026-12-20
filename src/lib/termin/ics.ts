@@ -16,13 +16,13 @@ function fold(line: string): string {
   return out.join("\r\n");
 }
 
-export function buildIcs(e: { uid: string; startMs: number; endMs: number; summary: string; description: string; location: string; organizerEmail: string; stampMs?: number }): string {
+export function buildIcs(e: { uid: string; startMs: number; endMs: number; summary: string; description: string; location: string; organizerEmail: string; stampMs?: number; cancelled?: boolean }): string {
   const lines = [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
     "PRODID:-//Versicherungsbuero Tonn//Termin//DE",
     "CALSCALE:GREGORIAN",
-    "METHOD:PUBLISH",
+    e.cancelled ? "METHOD:CANCEL" : "METHOD:PUBLISH",
     "BEGIN:VEVENT",
     `UID:${e.uid}@tonn-versicherung.de`,
     `DTSTAMP:${fmt(e.stampMs ?? Date.now())}`,
@@ -32,12 +32,7 @@ export function buildIcs(e: { uid: string; startMs: number; endMs: number; summa
     `DESCRIPTION:${esc(e.description)}`,
     `LOCATION:${esc(e.location)}`,
     `ORGANIZER:mailto:${e.organizerEmail}`,
-    "STATUS:CONFIRMED",
-    "BEGIN:VALARM",
-    "TRIGGER:-PT1H",
-    "ACTION:DISPLAY",
-    `DESCRIPTION:${esc(e.summary)}`,
-    "END:VALARM",
+    ...(e.cancelled ? ["STATUS:CANCELLED", "SEQUENCE:1"] : ["STATUS:CONFIRMED", "BEGIN:VALARM", "TRIGGER:-PT1H", "ACTION:DISPLAY", `DESCRIPTION:${esc(e.summary)}`, "END:VALARM"]),
     "END:VEVENT",
     "END:VCALENDAR",
   ];

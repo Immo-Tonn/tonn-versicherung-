@@ -1,0 +1,97 @@
+// Einzelheiten und Aktionen zu einem Termin oder einer Sperre (Inhalt der Fenster).
+import { decideAction, unblockAction } from "@/app/(admin)/admin/actions";
+import { isFullDay, type Block } from "@/lib/termin/blocks";
+import { typeName } from "@/lib/termin/labels";
+import type { Termin } from "@/lib/termin/store";
+import styles from "./admin.module.css";
+import { dayLong, dayShort, STATUS_LABEL, time } from "./format";
+
+export const nameOf = (t: Termin) => t.name || "Ohne Name";
+export const blockLabel = (b: Block) => (b.kind === "abwesenheit" ? "Abwesend" : "Gesperrt");
+export const blockRange = (b: Block) =>
+  isFullDay(b) ? (b.end_utc - b.start_utc > 26 * 3_600_000 ? `${dayShort(b.start_utc)} – ${dayShort(b.end_utc - 1)}` : "ganzer Tag") : `${time(b.start_utc)}–${time(b.end_utc) === "00:00" ? "24:00" : time(b.end_utc)}`;
+export const statusClass = (status: string) => (status === "bestaetigt" ? styles.ok : status === "wartet_auf_bestaetigung" ? styles.waiting : styles.off);
+
+export function TerminDetails({ t, back, actions = true }: { t: Termin; back: string; actions?: boolean }) {
+  return (
+    <>
+      <p className={styles.when}>
+        {dayLong(t.start_utc)}, {time(t.start_utc)}–{time(t.end_utc)}
+      </p>
+      <p className={styles.who}>{nameOf(t)}</p>
+      <p className={styles.meta}>
+        {typeName(t.type, "de")} · {STATUS_LABEL[t.status] ?? t.status}
+        {t.cancelled_by === "kunde" ? " vom Kunden" : ""}
+        {t.source === "manual" ? " · von Hand eingetragen" : ""}
+      </p>
+      {t.phone && (
+        <a className={styles.call} href={`tel:${t.phone.replace(/[^+\d]/g, "")}`}>
+          {t.phone} anrufen
+        </a>
+      )}
+      {t.email && (
+        <p className={styles.meta}>
+          <a href={`mailto:${t.email}`}>{t.email}</a>
+        </p>
+      )}
+      {t.comment && <p className={styles.meta}>{t.comment}</p>}
+      {actions && t.status === "bestaetigt" && (
+        <div className={styles.actions}>
+          <details>
+            <summary className={styles.secondary}>Verschieben</summary>
+            <form action={decideAction} className={styles.form}>
+              <input type="hidden" name="id" value={t.id} />
+              <input type="hidden" name="status" value="verschoben" />
+              <input type="hidden" name="zurueck" value={back} />
+              <p>{t.email ? "Der Kunde wird per E-Mail gebeten, eine neue Zeit zu wählen. Diese Zeit wird wieder buchbar." : "Keine E-Mail-Adresse: bitte rufen Sie an. Diese Zeit wird wieder buchbar."}</p>
+              {t.email && (
+                <label>
+                  Hinweis an den Kunden (optional)
+                  <textarea name="note" rows={3} maxLength={1000} />
+                </label>
+              )}
+              <button type="submit" className={styles.primary}>Ja, verschieben</button>
+            </form>
+          </details>
+          <details>
+            <summary className={styles.danger}>Absagen</summary>
+            <form action={decideAction} className={styles.form}>
+              <input type="hidden" name="id" value={t.id} />
+              <input type="hidden" name="status" value="abgesagt" />
+              <input type="hidden" name="zurueck" value={back} />
+              <p>{t.email ? "Der Kunde erhält eine E-Mail mit Entschuldigung und dem Link zur Terminauswahl." : "Keine E-Mail-Adresse: bitte rufen Sie an."}</p>
+              <button type="submit" className={styles.dangerSolid}>Ja, absagen</button>
+            </form>
+          </details>
+        </div>
+      )}
+    </>
+  );
+}
+
+export function BlockDetails({ b, back }: { b: Block; back: string }) {
+  return (
+    <>
+      <p className={styles.when}>
+        {dayLong(b.start_utc)}, {blockRange(b)}
+      </p>
+      <p className={styles.meta}>
+        {blockLabel(b)}
+        {b.note ? ` · ${b.note}` : ""}
+        {b.series_id ? " · wiederkehrend" : ""}
+      </p>
+      <details>
+        <summary className={styles.danger}>Sperre aufheben</summary>
+        <form action={unblockAction} className={styles.form}>
+          <input type="hidden" name="zurueck" value={back} />
+          <input type="hidden" name="id" value={b.id} />
+          <p>Die Website bietet diese Zeit danach wieder an.</p>
+          <button type="submit" className={styles.dangerSolid}>Ja, aufheben</button>
+          {b.series_id && (
+            <button type="submit" name="series" value={b.series_id} className={styles.danger}>Ganze Serie aufheben</button>
+          )}
+        </form>
+      </details>
+    </>
+  );
+}

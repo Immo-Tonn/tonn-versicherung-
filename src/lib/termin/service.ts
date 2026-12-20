@@ -1,31 +1,38 @@
 // Ablauf der Terminbuchung: Slots, Reservierung, Bestätigung durch den Kunden, Absage/Verschiebung, Erinnerungen, Aufräumen. Keine Personendaten in Logs oder URLs.
-import { MEETING_TYPES, OPENING_HOURS, BREAKS, BLOCKED_DATES, HOLD_MINUTES, TERMIN_CONFIG, TIME_ZONE, type MeetingType } from "./config.ts";
-import { mailCancelled, mailConfirmed, mailPleaseConfirm, mailReminder, mailReschedule, mailToOffice, SITE } from "./mails.ts";
+import { MEETING_TYPES, BLOCKED_DATES, TERMIN_CONFIG, TIME_ZONE, type MeetingType } from "./config.ts";
+import { readSettings } from "./settings.ts";
+import { mailCancelled, mailConfirmed, mailOfficeCancelled, mailOwnCancel, mailPleaseConfirm, mailReminder, mailReschedule, mailToOffice, SITE } from "./mails.ts";
 import { sendMail } from "./mail.ts";
-import { availableSlots, daySlotGrid, addDays, isSlotAvailable, utcToZoned, zonedToUtc, type SlotConfig } from "./slots.ts";
-import { busyIntervals, cancelTermin, confirmHold, createTermin, deleteTermin, dueReminders, expireHolds, getTermin, markReminderSent, markSent, purgeOld, unsentMails, type ConfirmState, type Termin } from "./store.ts";
+import { notifyAdmins } from "../push/push.ts";
+import { availableSlots, daySlotGrid, addDays, isDate, isSlotAvailable, isTime, utcToZoned, zonedToUtc, type SlotConfig } from "./slots.ts";
+import { busyIntervals, cancelByCustomer, cancelTermin, claimReminder, confirmHold, releaseReminder, createManual, createTermin, getDb, deleteTermin, dueReminders, expireHolds, getTermin, markSent, purgeOld, unsentMails, type ConfirmState, type Termin } from "./store.ts";
 import { createToken, fingerprint, verifyToken } from "./token.ts";
 import { validateBooking, type BookingErrors, type BookingInput } from "./validate.ts";
 
-export const slotConfig: SlotConfig = {
-  timeZone: TIME_ZONE,
-  openingHours: OPENING_HOURS,
-  breaks: BREAKS,
-  blockedDates: BLOCKED_DATES,
-  slotStepMinutes: TERMIN_CONFIG.slotStepMinutes,
-  bufferMinutes: TERMIN_CONFIG.bufferMinutes,
-  minLeadHours: TERMIN_CONFIG.minLeadHours,
-  maxDaysAhead: TERMIN_CONFIG.maxDaysAhead,
-};
+/** Aktuelle Buchungsregeln: feste Werte aus config.ts, Zeitfenster, Mittagspause und Puffer aus den Einstellungen des internen Bereichs. */
+export function slotConfig(): SlotConfig {
+  const settings = readSettings(getDb());
+  return {
+    timeZone: TIME_ZONE,
+    openingHours: settings.windows,
+    breaks: settings.pause ? [settings.pause] : [],
+    blockedDates: BLOCKED_DATES,
+    slotStepMinutes: TERMIN_CONFIG.slotStepMinutes,
+    bufferMinutes: settings.bufferMinutes,
+    minLeadHours: TERMIN_CONFIG.minLeadHours,
+    maxDaysAhead: TERMIN_CONFIG.maxDaysAhead,
+  };
+}
 
 /** Buchbare Zeiten je Tag für die Terminart; Zeitraum auf das Buchungsfenster begrenzt. */
-export function getSlots(type: string, now = Date.now()): { days: Record<string, string[]>; grid: Record<string, string[]>; from: string; to: string } | null {
+export function getSlots(type: string, now = Date.now()): { days: Record<string, string[]>; grid: Record<string, string[]>; from: string; to: string; holdMinutes: number } | null {
   if (!Object.prototype.hasOwnProperty.call(MEETING_TYPES, type)) return null;
   const minutes = MEETING_TYPES[type as MeetingType].minutes;
   const from = utcToZoned(now, TIME_ZONE).date;
   const to = addDays(from, TERMIN_CONFIG.maxDaysAhead + 1);
   const busy = busyIntervals(zonedToUtc(from, "00:00", TIME_ZONE), zonedToUtc(to, "23:59", TIME_ZONE), now);
-  return { days: availableSlots(from, to, minutes, busy, now, slotConfig), grid: daySlotGrid(from, to, minutes, slotConfig), from, to };
+  const cfg = slotConfig();
+  return { days: availableSlots(from, to, minutes, busy, now, cfg), grid: daySlotGrid(from, to, minutes, cfg), from, to, holdMinutes: readSettings(getDb()).holdMinutes };
 }
 
 export type SubmitResult = { ok: true } | { ok: false; error: "invalid"; fields: BookingErrors } | { ok: false; error: "taken" | "too_many" | "send_failed" | "not_configured" };
@@ -55,6 +62,7 @@ export async function submitBooking(input: BookingInput & { locale: string }, no
   const type = input.type as MeetingType;
   const minutes = MEETING_TYPES[type].minutes;
   const start = zonedToUtc(input.date, input.time, TIME_ZONE);
+  const cfg = slotConfig();
   const res = createTermin(
     {
       start_utc: start,
@@ -67,11 +75,11 @@ export async function submitBooking(input: BookingInput & { locale: string }, no
       ip_hash: ip && ip !== "unknown" ? fingerprint(ip) : "",
     },
     now,
-    (busy) => isSlotAvailable(input.date, input.time, minutes, busy, now, slotConfig),
+    (busy) => isSlotAvailable(input.date, input.time, minutes, busy, now, cfg),
   );
   if (!res.ok) return { ok: false, error: res.reason };
   const t = res.termin;
-  const link = `${SITE}/termin/bestaetigen?t=${createToken(t.id, "kunde", now + HOLD_MINUTES * 60_000)}`;
+  const link = `${SITE}/termin/bestaetigen?t=${createToken(t.id, "kunde", t.hold_until)}`;
   if (!(await sendMail(mailPleaseConfirm(t, link)))) {
     deleteTermin(t.id); // ohne E-Mail kann niemand bestätigen: Zeitraum nicht blockieren
     return { ok: false, error: "send_failed" };
@@ -107,10 +115,11 @@ const officeLinks = (t: Termin) => ({
   absagen: `${SITE}/termin/aktion?t=${createToken(t.id, "absagen", t.end_utc)}`,
 });
 
-/** Versendet die noch fehlenden E-Mails zu einem bestätigten Termin (Kunde und Büro). */
-async function sendConfirmedMails(t: Termin): Promise<void> {
-  if (!t.confirmation_sent && (await sendMail(mailConfirmed(t)))) markSent(t.id, "confirmation_sent");
-  if (!t.office_sent && (await sendMail(mailToOffice(t, officeLinks(t))))) markSent(t.id, "office_sent");
+/** Versendet die noch fehlenden E-Mails (Kunde und Büro) zu einem bestätigten oder vom Kunden abgesagten Termin. */
+async function sendPendingMails(t: Termin): Promise<void> {
+  const cancelled = t.status === "abgesagt";
+  if (!t.confirmation_sent && (await sendMail(cancelled ? mailOwnCancel(t) : mailConfirmed(t)))) markSent(t.id, "confirmation_sent");
+  if (!t.office_sent && (await sendMail(cancelled ? mailOfficeCancelled(t) : mailToOffice(t, officeLinks(t))))) markSent(t.id, "office_sent");
 }
 
 /** Klick des Kunden auf den Bestätigungslink. */
@@ -119,8 +128,77 @@ export async function confirmByToken(token: string, now = Date.now()): Promise<C
   if (before.state !== "pending") return before;
   const t = checkCustomerToken(token, now)!.t;
   const state = confirmHold(t.id, now);
-  if (state === "ok") await sendConfirmedMails(getTermin(t.id)!); // Fehlschläge holt der Wartungslauf nach
+  if (state === "ok") {
+    const fresh = getTermin(t.id)!;
+    await Promise.all([sendPendingMails(fresh), notifyAdmins("confirmed", fresh)]); // E-Mail-Fehlschläge holt der Wartungslauf nach
+  }
   return { state, locale: before.locale };
+}
+
+export type CancelState = "open" | "ok" | "already" | "started" | "inactive" | "invalid";
+export type CancelPreview = { state: CancelState; locale: "de" | "en" | "ru"; termin?: Termin };
+
+/** Zustand eines Absagelinks, ohne etwas zu ändern: Das bloße Öffnen sagt nichts ab. Der Termin wird nur im Zustand "open" mitgegeben. */
+export function previewCancel(token: string, now = Date.now()): CancelPreview {
+  const v = verifyToken(token, now);
+  if ((!v.ok && v.reason !== "expired") || v.action !== "storno") return { state: "invalid", locale: "de" };
+  const t = getTermin(v.id);
+  if (!t) return { state: "invalid", locale: "de" };
+  const locale = localeOf(t);
+  if (t.status === "abgesagt" && t.cancelled_by === "kunde") return { state: "already", locale };
+  if (t.status !== "bestaetigt") return { state: "inactive", locale };
+  if (!v.ok || t.start_utc <= now) return { state: "started", locale };
+  return { state: "open", locale, termin: t };
+}
+
+/** Klick auf "Termin verbindlich absagen": Zeitraum wird wieder buchbar, Kunde und Büro erhalten E-Mails, beide Konten eine Benachrichtigung. */
+export async function cancelByToken(token: string, now = Date.now()): Promise<CancelPreview> {
+  const before = previewCancel(token, now);
+  if (before.state !== "open") return before;
+  const id = before.termin!.id;
+  if (!cancelByCustomer(id, now)) return previewCancel(token, now);
+  const t = getTermin(id)!;
+  await Promise.all([sendPendingMails(t), notifyAdmins("cancelled", t)]);
+  return { state: "ok", locale: before.locale };
+}
+
+export type OfficeStatus = "abgesagt" | "verschoben";
+
+/** Absagen oder Verschieben durch das Büro (interner Bereich oder Link in der E-Mail). Der Zeitraum wird wieder buchbar. */
+export async function officeDecide(id: string, status: OfficeStatus, note = "", now = Date.now()): Promise<"ok" | "ok_no_mail" | "already_decided" | "send_failed"> {
+  const t = getTermin(id);
+  const cleanNote = note.trim().slice(0, 1000);
+  if (!t || !cancelTermin(t.id, status, cleanNote, now)) return "already_decided";
+  if (!t.email) return "ok_no_mail";
+  const mail = status === "abgesagt" ? mailCancelled(t) : mailReschedule(t, cleanNote);
+  return (await sendMail(mail)) ? "ok" : "send_failed"; // Entscheidung ist gespeichert
+}
+
+export const MANUAL_MINUTES = [15, 30, 45, 60, 90, 120, 180];
+export const DEFAULT_MANUAL_MINUTES = 30;
+
+/** Pflicht sind nur Datum und Uhrzeit. */
+export type ManualInput = { date: string; time: string; name?: string; phone?: string; email?: string; type?: string; minutes?: number; note?: string };
+
+/** Termin von Hand eintragen. Ohne E-Mail-Adresse geht keine Nachricht an den Kunden. */
+export async function manualEntry(input: ManualInput, now = Date.now()): Promise<"ok" | "ok_mailed" | "invalid" | "past" | "taken" | "send_failed"> {
+  const name = (input.name ?? "").trim().replace(/\s+/g, " ");
+  const email = (input.email ?? "").trim();
+  const phone = (input.phone ?? "").trim();
+  const note = (input.note ?? "").trim();
+  const type = input.type ?? "";
+  const minutes = input.minutes ?? DEFAULT_MANUAL_MINUTES;
+  if (!isDate(input.date) || !isTime(input.time) || !MANUAL_MINUTES.includes(minutes)) return "invalid";
+  if (type && !Object.prototype.hasOwnProperty.call(MEETING_TYPES, type)) return "invalid";
+  if (name.length > 100 || phone.length > 40 || note.length > 1000) return "invalid";
+  if (email && (email.length > 200 || !/^[^\s@<>,;]+@[^\s@<>,;]+\.[A-Za-z]{2,}$/.test(email))) return "invalid";
+  if (input.date < utcToZoned(now, TIME_ZONE).date) return "past";
+  const res = createManual({ start_utc: zonedToUtc(input.date, input.time, TIME_ZONE), minutes, type: type as MeetingType | "", name, phone, email, comment: note }, now);
+  if (!res.ok) return "taken";
+  if (!email) return "ok";
+  if (!(await sendMail(mailConfirmed(res.termin)))) return "send_failed"; // holt der Wartungslauf nach
+  markSent(res.termin.id, "confirmation_sent");
+  return "ok_mailed";
 }
 
 export type DecisionResult = { ok: true; status: "abgesagt" | "verschoben" } | { ok: false; error: "invalid_link" | "expired_link" | "already_decided" | "send_failed" };
@@ -129,26 +207,23 @@ export type DecisionResult = { ok: true; status: "abgesagt" | "verschoben" } | {
 export async function decideByToken(token: string, note: string, now = Date.now()): Promise<DecisionResult> {
   const v = verifyToken(token, now);
   if (!v.ok) return { ok: false, error: v.reason === "expired" ? "expired_link" : "invalid_link" };
-  const t = v.action === "kunde" ? null : getTermin(v.id);
+  const t = v.action === "absagen" || v.action === "verschieben" ? getTermin(v.id) : null;
   if (!t) return { ok: false, error: "invalid_link" };
-  const cleanNote = note.trim().slice(0, 1000);
   const status = v.action === "absagen" ? "abgesagt" : "verschoben";
-  if (!cancelTermin(t.id, status, cleanNote, now)) return { ok: false, error: "already_decided" };
-  const mail = status === "abgesagt" ? mailCancelled(t) : mailReschedule(t, cleanNote);
-  if (!(await sendMail(mail))) return { ok: false, error: "send_failed" }; // Entscheidung ist gespeichert; Hinweis auf der Seite
+  const result = await officeDecide(t.id, status, note, now);
+  if (result === "already_decided" || result === "send_failed") return { ok: false, error: result };
   return { ok: true, status };
 }
 
-/** Periodische Wartung: abgelaufene Reservierungen, nicht versendete E-Mails, Erinnerungen (24 h vorher), Löschung nach Aufbewahrungsfrist. */
+/** Periodische Wartung: abgelaufene Reservierungen, nicht versendete E-Mails, Erinnerungen (am Vortag ab 09:00), Löschung nach Aufbewahrungsfrist. */
 export async function runMaintenance(now = Date.now()): Promise<{ expired: number; reminded: number; purged: number }> {
   const expired = expireHolds(now);
-  for (const t of unsentMails(now)) await sendConfirmedMails(t);
+  for (const t of unsentMails(now)) await sendPendingMails(t);
   let reminded = 0;
   for (const t of dueReminders(now)) {
-    if (await sendMail(mailReminder(t))) {
-      markReminderSent(t.id);
-      reminded++;
-    }
+    if (!claimReminder(t.id, now)) continue; // schon von einem anderen Lauf übernommen oder inzwischen geändert
+    if (await sendMail(mailReminder(t))) reminded++;
+    else releaseReminder(t.id);
   }
   return { expired, reminded, purged: purgeOld(now) };
 }
