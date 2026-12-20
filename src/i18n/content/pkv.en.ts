@@ -14,11 +14,12 @@ export const pkvEn: PkvContent = {
   },
   hero: {
     eyebrow: "PKV advice in Münster and throughout Germany",
-    title: "Private health insurance in Münster: advice from the Tonn insurance office",
+    title: "Private health insurance in Münster",
     intro:
-      "Andreas Tonn is an insurance agent (Versicherungsvertreter, Mehrfachagent) under § 34d GewO and has advised on private health insurance for more than 25 years, so far more than 1,600 PKV clients. He works with several insurers and explains when a switch from statutory health insurance makes sense – and when it does not.",
-    primary: "Arrange an initial consultation",
-    secondary: "Request an appointment",
+      "Together we clarify whether PKV suits your situation and which benefits matter to you. Personally with Andreas Tonn – in Münster or by video.",
+    expert: "Andreas Tonn · Insurance agent (Mehrfachagent) under § 34d GewO · in the insurance industry since 1991",
+    primary: "Request a PKV initial consultation",
+    secondary: "Have a PKV offer reviewed",
     imageAlt: "Andreas Tonn in a consultation",
   },
   trust: {
@@ -41,6 +42,15 @@ export const pkvEn: PkvContent = {
     existing: { question: "Already have private health insurance?", link: "Changing tariff in PKV" },
     cta: "Learn more",
     srSuffix: "",
+  },
+  takeaways: {
+    title: "What you take away from the initial consultation",
+    cards: [
+      { title: "Understand your starting point", text: "We discuss your professional and family situation and your questions about private health insurance." },
+      { title: "Know the next steps", text: "You learn which information and documents matter for a further review." },
+      { title: "A basis for your decision", text: "We clarify which questions you should answer before a possible switch or a tariff comparison." },
+    ],
+    note: "Only the tariffs of the insurers we work with are compared.",
   },
   process: {
     eyebrow: "Check first. Then decide",
@@ -83,8 +93,15 @@ export const pkvEn: PkvContent = {
   },
   about: {
     eyebrow: "Your contact person",
-    title: "Consultations in Münster, online and in several languages",
+    title: "Your PKV consultation in Münster: at the office or by video",
+    officeLabel: "Our insurance office:",
     consult: "The initial consultation takes place by phone, online or in person at the office or at a place of your choice. Advice is given in German, English and Russian.",
+    tasks: [
+      { q: "Are you thinking about switching from GKV to PKV?", a: "In the PKV initial consultation we put your starting point in context and clarify the next steps.", link: "Request a PKV initial consultation" },
+      { q: "Do you already have a PKV offer?", a: "Together with you, we look at the offer, the benefits, the deductible and important contract details.", link: "Have a PKV offer reviewed" },
+      { q: "Are you already privately insured?", a: "Our article on changing tariff explains which options exist within your current contract.", link: "Changing tariff in PKV" },
+    ],
+    duesseldorf: { text: "Do you live in Düsseldorf?", link: "PKV advice for Düsseldorf" },
     insurers: {
       text: `Andreas Tonn works with ${kranken.length} insurers in health insurance (as of November 2026; the cooperation may change).`,
       link: "See all partner insurers",

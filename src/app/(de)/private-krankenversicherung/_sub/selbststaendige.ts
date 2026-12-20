@@ -88,6 +88,7 @@ export const selbststaendige: SubPageContent = {
       text: "Diese Seite ist eine allgemeine Information und ersetzt keine persönliche Beratung. Zahlen wie die Beitragsbemessungsgrenze ändern sich jedes Jahr, die genannten Werte gelten für 2026.",
     },
   ],
+  firstTalk: { title: "Was wir im Erstgespräch klären", text: "Im PKV-Erstgespräch ordnen wir Ihre Situation als Selbstständige oder Selbstständiger ein.", points: ["Ihre berufliche Situation und die Entwicklung Ihres Einkommens", "Ihre bisherige Absicherung und Ihre Fragen zu den Beiträgen", "Welche Unterlagen für eine weitere Prüfung nötig sind"], cta: "PKV-Erstgespräch anfragen" },
   sources: [
     { label: "PKV-Verband: Die private Krankenversicherung für Selbstständige (Branchenverband)", url: "https://www.pkv.de/wissen/private-krankenversicherung/leistungen-und-erstattung/privatversichert-bei-selbststaendiger-taetigkeit/" },
     { label: "BaFin: Private Kranken- und Pflegepflichtversicherung", url: "https://www.bafin.de/DE/verbraucherinnen-verbraucher/themen-finanzprodukte/versicherungen/kranken-pflegeversicherung/kranken-pflegeversicherung.html" },

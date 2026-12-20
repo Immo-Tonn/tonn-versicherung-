@@ -16,7 +16,8 @@
     "dev:account": "node --experimental-strip-types --experimental-sqlite --no-warnings scripts/dev-account.ts",
     "dev:reset": "node --experimental-strip-types --experimental-sqlite --no-warnings scripts/dev-reset.ts",
     "push:keys": "node scripts/push-keys.mjs",
-    "admin:create": "node --experimental-strip-types --experimental-sqlite --no-warnings scripts/admin-create.ts"
+    "admin:create": "node --experimental-strip-types --experimental-sqlite --no-warnings scripts/admin-create.ts",
+    "test:contact": "node --experimental-strip-types --no-warnings --test src/lib/contact/*.test.ts"
   },
   "dependencies": {
     "next": "^16.3.8",

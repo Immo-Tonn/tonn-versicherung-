@@ -31,4 +31,6 @@ export type ArticleLabels = {
   ctaTitle: string;
   ctaText: string;
   ctaButton: string;
+  /** Davor steht die Telefonnummer, z. B. „Oder rufen Sie an:“ */
+  phoneIntro: string;
 };

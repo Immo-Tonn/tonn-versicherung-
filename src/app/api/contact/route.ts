@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { LIMITS, validate, type ContactInput } from "@/app/(de)/kontakt/_lib/schema";
+import { buildContactMail, LOCALE_LABELS, type RequestLocale } from "@/lib/contact/mail";
 
 /** Empfänger ist fest auf dem Server hinterlegt und kommt nie aus dem Browser. */
 const RECIPIENT = "andreas@tonn-versicherung.de";
@@ -17,13 +18,6 @@ function rateLimited(ip: string): boolean {
   if (hits.size > 5000) for (const [k, v] of hits) if (v.every((t) => now - t >= WINDOW_MS)) hits.delete(k);
   return list.length > MAX_HITS;
 }
-
-const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
-const oneLine = (s: string) => s.replace(/[\r\n\t]+/g, " ").trim();
-
-// Sprache der Anfrage: optional (fehlt = Deutsch); nur diese festen Werte, die Bezeichnung im Mail-Text kommt nie aus der Anfrage
-const LOCALE_LABELS = { de: "Deutsch (de)", en: "Englisch (en)", ru: "Russisch (ru)" } as const;
-type RequestLocale = keyof typeof LOCALE_LABELS;
 
 export async function POST(req: Request) {
   let body: Record<string, unknown>;
@@ -65,25 +59,8 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: false, error: "not_configured" }, { status: 503 });
   }
 
-  const name = oneLine(input.name);
   const email = input.email.trim();
-  const phone = oneLine(input.phone);
-  const message = input.message.trim() || "Keine zusätzliche Nachricht angegeben.";
-  const topic = input.topic || "Kein Thema ausgewählt";
-  const rows: [string, string][] = [
-    ["Thema", topic],
-    ["Name", name],
-    ["E-Mail", email],
-    ["Antwort per", input.replyVia],
-    ["Sprache der Anfrage", LOCALE_LABELS[locale]],
-    ...(phone ? ([["Telefon", phone]] as [string, string][]) : []),
-  ];
-
-  const text = [...rows.map(([k, v]) => `${k}: ${v}`), "", "Nachricht:", message].join("\n");
-  const html =
-    `<table cellpadding="6" style="font-family:Arial,sans-serif;font-size:14px">` +
-    rows.map(([k, v]) => `<tr><td><strong>${esc(k)}</strong></td><td>${esc(v)}</td></tr>`).join("") +
-    `</table><p style="font-family:Arial,sans-serif;font-size:14px"><strong>Nachricht:</strong><br>${esc(message).replace(/\n/g, "<br>")}</p>`;
+  const mail = buildContactMail(input, locale, body.context);
 
   try {
     const res = await fetch(process.env.CONTACT_MAIL_API_URL ?? "https://api.resend.com/emails", {
@@ -93,9 +70,9 @@ export async function POST(req: Request) {
         from,
         to: [RECIPIENT],
         reply_to: email,
-        subject: `Kontaktanfrage: ${topic}`, // Thema stammt aus der erlaubten Liste, kein freier Text
-        text,
-        html,
+        subject: mail.subject, // nur feste Listenwerte (Thema, Ziel), kein freier Text
+        text: mail.text,
+        html: mail.html,
       }),
     });
     if (!res.ok) {

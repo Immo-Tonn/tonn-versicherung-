@@ -105,6 +105,7 @@ export const gesundheitsfragenBuEn: ArticleTranslation = {
       t: "p",
       text: "If you have pre-existing conditions, an anonymous preliminary risk assessment can help. It shows how insurers are likely to assess your information before an application is made. The Verbraucherzentrale recommends the support of an experienced intermediary or an independent insurance adviser (unabhängiger Versicherungsberater) for this.",
     },
+    { t: "link", text: "Anonymous preliminary risk assessment: process, benefits and limits", href: "/wissen/anonyme-risikovoranfrage" },
     {
       t: "example",
       text: "A person has been taking medication occasionally for years for complaints. The application question asks which medication was taken regularly in recent years. They look up the prescriptions, check whether their use falls under it, and give the answer completely.",

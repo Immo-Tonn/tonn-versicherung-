@@ -22,6 +22,8 @@ export type SubPageContent = {
   blocks: SubBlock[];
   /** Häufige Fragen: sichtbar auf der Seite und identisch als FAQPage im JSON-LD */
   faq?: { q: string; a: string }[];
+  /** Kurzer Block „Was wir im Erstgespräch klären“ vor dem Abschluss-CTA */
+  firstTalk?: { title: string; text: string; points: string[]; cta: string };
   sources: SubSource[];
 };
 

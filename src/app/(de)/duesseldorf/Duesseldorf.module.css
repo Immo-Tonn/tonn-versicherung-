@@ -1,0 +1,38 @@
+/* Düsseldorf-Seite: nur der Rahmen um die FAQ und die Prüfzeile; alle anderen Blöcke kommen unverändert von der Startseite */
+.faq {
+  padding-block: var(--section-y);
+  background: var(--white);
+}
+
+.faqInner {
+  max-width: 880px;
+}
+
+.faqInner > section {
+  margin-top: 0;
+}
+
+.review {
+  margin: 0;
+  padding-block: 24px;
+  font-size: 14px;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.review a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Kennzeichnung der Hero-Bilder (KI-Illustrationen): kleine, ruhige Zeile direkt unter dem Hero, gleicher Hintergrund wie der folgende Block */
+.credit {
+  margin: 0;
+  padding: 10px 24px;
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: var(--text-muted);
+  text-align: right;
+  background: var(--off-white);
+}

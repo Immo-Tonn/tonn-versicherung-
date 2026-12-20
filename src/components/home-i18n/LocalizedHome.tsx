@@ -224,17 +224,20 @@ export default async function LocalizedHome({ locale }: { locale: L }) {
               {tagFor(about.cta.href)}
             </Button>
           </div>
-          <ul className={aboutStyles.features}>
-            {about.features.map((f, i) => (
-              <li key={f.icon + i}>
-                <Icon name={f.icon} size={28} strokeWidth={1.2} className={aboutStyles.icon} />
-                <div>
-                  <h3>{t.about.features[i].title}</h3>
-                  <p>{t.about.features[i].text}</p>
-                </div>
-              </li>
-            ))}
-          </ul>
+          <div className={aboutStyles.how}>
+            <h3 className={aboutStyles.howTitle}>{t.about.featuresTitle}</h3>
+            <ul className={aboutStyles.features}>
+              {about.features.map((f, i) => (
+                <li key={f.icon + i}>
+                  <Icon name={f.icon} size={28} strokeWidth={1.2} className={aboutStyles.icon} />
+                  <div>
+                    <h4>{t.about.features[i].title}</h4>
+                    <p>{t.about.features[i].text}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
         </Container>
       </section>
 

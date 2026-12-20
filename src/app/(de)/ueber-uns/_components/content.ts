@@ -33,7 +33,7 @@ export const people = {
     alt: "Andreas Tonn",
     paragraphs: [
       ["Andreas Tonn ist seit 1991 in der Versicherungsbranche tätig. Nach seiner Ausbildung zum Versicherungsfachmann (BWV) bei der Continentale arbeitete er in der Generalagentur Wolfgang Tonn und anschließend als Versicherungsvertreter (Mehrfachagent) in Münster. Von Mai 2006 bis 2022 führte er die Generalagentur Alte Leipziger in Münster mit Büros in Dülmen und Rhede. Seit 2022 ist er als Versicherungsvertreter (Mehrfachagent) tätig und arbeitet mit mehreren Versicherungsgesellschaften zusammen."],
-      ["Seine Beratungsschwerpunkte sind die ", { text: "private Krankenversicherung", href: "/private-krankenversicherung" }, " und die ", { text: "Berufsunfähigkeitsversicherung", href: "/berufsunfaehigkeitsversicherung" }, ". Er begleitet Kundinnen und Kunden aus Münster und dem Münsterland bei Fragen zur passenden Absicherung und zu bestehenden Verträgen."],
+      ["Seine Beratungsschwerpunkte sind die ", { text: "PKV-Beratung in Münster", href: "/private-krankenversicherung" }, " und die ", { text: "Berufsunfähigkeitsversicherung", href: "/berufsunfaehigkeitsversicherung" }, ". Er begleitet Kundinnen und Kunden aus Münster und dem Münsterland bei Fragen zur passenden Absicherung und zu bestehenden Verträgen."],
       ["Im persönlichen Gespräch werden Ihre Lebenssituation, Ihre Wünsche und die jeweiligen Vertragsbedingungen gemeinsam betrachtet. Auch zu ", { text: "Kapitalanlage", href: "/kapitalanlage" }, " und ", { text: "weiteren Versicherungen", href: "/versicherungen" }, " können Sie Ihre Fragen mitbringen. Ziel ist eine verständliche Grundlage für Ihre Entscheidung."],
     ],
     accordion: "Beruflicher Weg",

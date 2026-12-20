@@ -1,12 +1,15 @@
 /** Inhalte der Seite „Berufsunfähigkeitsversicherung“ (seitenspezifisch). Bilder: vorhandene Projekt-Assets. */
+import { contactHref } from "@/lib/contact/context";
 import type { BuIconName } from "./BuIcon";
+
+const BU_CONTACT = contactHref({ topic: "bu", intent: "consultation", source: "bu" });
 
 export const hero = {
   eyebrow: "Berufsunfähigkeitsversicherung",
   title: "Was, wenn Ihr Einkommen plötzlich wegfällt",
   text: "Eine Berufsunfähigkeitsversicherung schützt Ihr Einkommen, wenn Sie Ihren Beruf aus gesundheitlichen Gründen nicht mehr ausüben können.",
-  primary: { label: "Erstgespräch vereinbaren", href: "/kontakt" },
-  secondary: { label: "Online-Termin vereinbaren", href: "/termin" },
+  primary: { label: "Erstgespräch vereinbaren", href: BU_CONTACT },
+  secondary: { label: "BU prüfen lassen", href: BU_CONTACT },
   image: "/images/pkv/bu-hero-office.webp",
   imageAlt: "Helles Büro mit Schreibtisch, Laptop und Blick über die Stadt",
 };
@@ -64,7 +67,7 @@ export const rente = {
   eyebrow: "Orientierung",
   title: "Wie viel Einkommen möchten Sie absichern?",
   text: "Die passende BU-Rente hängt von Ihrer persönlichen Einkommens- und Ausgabensituation ab. Gemeinsam ermitteln wir, welche Absicherung zu Ihrem Leben passt.",
-  cta: { label: "BU-Rente berechnen lassen", href: "/kontakt" },
+  cta: { label: "BU-Rente berechnen lassen", href: BU_CONTACT },
   card: {
     title: "Beispielrechnung",
     rows: [
@@ -102,7 +105,7 @@ export const existing = {
   eyebrow: "Bereits eine Versicherung?",
   title: "Wir prüfen Ihren bestehenden Vertrag",
   text: "Gern analysieren wir Ihre aktuelle Berufsunfähigkeitsversicherung und prüfen, ob sie noch zu Ihrer heutigen Lebenssituation passt.",
-  cta: { label: "Vertrag prüfen lassen", href: "/kontakt" },
+  cta: { label: "Vertrag prüfen lassen", href: BU_CONTACT },
 };
 
 /** Antworttexte bewusst allgemein formuliert – vor Livegang fachlich prüfen lassen. */
@@ -158,7 +161,7 @@ export const finalCta = {
   eyebrow: "Jetzt beraten lassen",
   title: "Lassen Sie uns über Ihre Absicherung sprechen",
   text: "In einem unverbindlichen Erstgespräch analysieren wir Ihre Situation und finden gemeinsam die passende Lösung.",
-  cta: { label: "Erstgespräch vereinbaren", href: "/kontakt" },
+  cta: { label: "Erstgespräch vereinbaren", href: BU_CONTACT },
   checks: [
     { icon: "shield" as BuIconName, label: "Unverbindlich" },
     { icon: "people" as BuIconName, label: "Persönlich" },

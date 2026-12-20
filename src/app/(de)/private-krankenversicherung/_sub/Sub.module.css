@@ -196,6 +196,24 @@
   overflow-wrap: anywhere;
 }
 
+.firstTalk {
+  margin-top: clamp(40px, 5vw, 64px);
+}
+
+.firstTalk .h2 {
+  margin-top: 0;
+}
+
+.firstTalk ul {
+  margin: 0 0 26px;
+  padding-left: 1.2em;
+  line-height: 1.72;
+}
+
+.firstTalk li {
+  margin-bottom: 8px;
+}
+
 .cta {
   margin-top: clamp(52px, 6vw, 80px);
   padding: clamp(28px, 4vw, 48px);

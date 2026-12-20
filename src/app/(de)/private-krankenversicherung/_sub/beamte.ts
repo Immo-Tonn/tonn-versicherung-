@@ -91,6 +91,7 @@ export const beamte: SubPageContent = {
       ],
     },
     { t: "link", text: "Tarifwechsel in der PKV: Möglichkeiten im bestehenden Vertrag", href: "/wissen/tarifwechsel-pkv" },
+    { t: "link", text: "Anonyme Risikovoranfrage: Ablauf, Nutzen und Grenzen", href: "/wissen/anonyme-risikovoranfrage" },
     { t: "link", text: "PKV für Angestellte: Wechsel, Grenze und Zuschuss", href: "/private-krankenversicherung/angestellte" },
     { t: "link", text: "PKV für Selbstständige und Freiberufler: Tarife, Selbstbehalt und Krankentagegeld", href: "/private-krankenversicherung/selbststaendige" },
     { t: "link", text: "PKV oder GKV: Unterschiede und Entscheidungskriterien", href: "/wissen/pkv-oder-gkv" },
@@ -121,6 +122,7 @@ export const beamte: SubPageContent = {
       a: "Beamtenanwärter und Beamte auf Widerruf haben in der Regel Anspruch auf Beihilfe und sollten ihren Krankenversicherungsschutz früh klären. Bei Referendaren hängt es vom Bundesland und von der Laufbahn ab, ob das Referendariat im Beamtenverhältnis auf Widerruf stattfindet. Nur dann gelten die beschriebenen Regeln. Klären Sie Ihren Status vor dem Abschluss mit Ihrem Dienstherrn.",
     },
   ],
+  firstTalk: { title: "Was wir im Erstgespräch klären", text: "Im PKV-Erstgespräch ordnen wir Ihre Situation als Beamtin oder Beamter ein.", points: ["Ihr Dienstherr und der für Sie geltende Beihilfesatz", "Ihre Familiensituation, zum Beispiel Kinder oder Ehepartner", "Welche Unterlagen für eine weitere Prüfung nötig sind"], cta: "PKV-Erstgespräch anfragen" },
   sources: [
     { label: "Gesetze im Internet: § 6 SGB V, Versicherungsfreiheit (Beamte)", url: "https://www.gesetze-im-internet.de/sgb_5/__6.html" },
     { label: "Gesetze im Internet: § 46 BBhV, Bemessungssätze der Beihilfe (Bund)", url: "https://www.gesetze-im-internet.de/bbhv/__46.html" },

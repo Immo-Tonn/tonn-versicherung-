@@ -54,7 +54,7 @@ export default function LocalizedKontaktPage({ locale }: { locale: L }) {
               <span className={styles.cardLine} aria-hidden="true" />
               <h2>{t.cards.phone}</h2>
               <div className={styles.phoneOffice}>
-                <span>{t.cards.office}</span>
+                <span>{t.cards.office}</span>{" "}
                 <a href={contact.phoneSecondaryHref} className={styles.phoneOfficeLink}>
                   {contact.phoneSecondary}
                   <Icon name="arrow" size={16} strokeWidth={1.6} />

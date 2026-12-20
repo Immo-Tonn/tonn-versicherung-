@@ -1,4 +1,4 @@
-import { trustItems } from "@/data/home";
+import { trustItems as defaultTrustItems } from "@/data/home";
 import { getGoogleReviews } from "@/lib/google-reviews";
 import { reviewSourceLine } from "@/lib/review-count";
 import Container from "@/components/ui/Container/Container";
@@ -9,15 +9,19 @@ import styles from "./TrustBar.module.css";
  * Gesamtbewertung aus derselben Quelle wie der Bewertungsbereich (Google Places API). Ohne echte Google-Daten wird keine Zahl
  * angezeigt, es bleibt nur der Text; es wird nichts erfunden.
  */
-export default async function TrustBar() {
+/** Eintrag der Vertrauensleiste. Optionale Schalter (nur für Seiten mit eigener Leiste): hideWithoutData = ohne echte Google-Daten ausblenden; fallback = nur dann statt dessen anzeigen. */
+export type TrustItem = (typeof defaultTrustItems)[number] & { hideWithoutData?: boolean; fallback?: boolean };
+
+export default async function TrustBar({ items: trustItems = defaultTrustItems }: { items?: TrustItem[] } = {}) {
   const google = await getGoogleReviews();
   const value = google ? google.rating.toLocaleString("de-DE", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) : null;
   const sourceLine = reviewSourceLine(google?.count, "de"); // Anzahl aus derselben Places-Antwort wie die Sterne
+  const shown = (trustItems as TrustItem[]).filter((i) => (i.hideWithoutData && !value ? false : i.fallback ? !value : true));
   return (
     <div className={styles.bar}>
       <Container>
         <ul className={styles.list}>
-          {trustItems.map((item, i) => (
+          {shown.map((item, i) => (
             <li key={i} className={styles.item}>
               <Icon name={item.icon} size={44} strokeWidth={1.1} className={styles.icon} />
               <div>

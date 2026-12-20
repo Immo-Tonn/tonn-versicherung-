@@ -5,10 +5,11 @@ import FaqList from "@/components/faq/FaqList";
 import Button from "@/components/ui/Button/Button";
 import Container from "@/components/ui/Container/Container";
 import SectionLabel from "@/components/ui/SectionLabel/SectionLabel";
+import { BOOKING_HREF } from "@/data/booking";
 import { siteConfig } from "@/data/site";
 import { formatReviewMonth, reviewLabels } from "@/lib/article-review";
 import { ids, pageMetadata, SOCIAL_PREVIEW_IMAGE } from "@/lib/seo";
-import { bySlug, published, type Block } from "../_lib/articles";
+import { articleCtaHref, bySlug, published, type Block } from "../_lib/articles";
 import { articleSeo } from "../_lib/seo";
 import styles from "./Article.module.css";
 
@@ -33,7 +34,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   });
 }
 
-function render(b: Block, i: number) {
+function render(b: Block, i: number, ctaTo: string = BOOKING_HREF) {
   switch (b.t) {
     case "h2":
       return (
@@ -65,6 +66,23 @@ function render(b: Block, i: number) {
           </Link>
         </p>
       );
+    case "cta":
+      return (
+        <aside key={i} className={styles.midCta}>
+          <p>{b.text}</p>
+          <div className={styles.ctaRow}>
+            <Button href={ctaTo} size="lg" arrow={false}>
+              {b.label}
+            </Button>
+            <p>
+              Oder rufen Sie an:{" "}
+              <a className={styles.phone} href={siteConfig.contact.phoneHref}>
+                {siteConfig.contact.phone}
+              </a>
+            </p>
+          </div>
+        </aside>
+      );
     case "example":
       return (
         <aside key={i} className={styles.example}>
@@ -79,6 +97,7 @@ export default async function Page({ params }: Props) {
   const { slug } = await params;
   const a = bySlug(slug);
   if (!a) notFound();
+  const ctaTo = articleCtaHref(a);
 
   const url = `${siteConfig.url}/wissen/${a.slug}`;
   const seoDescription = articleSeo[a.slug]?.description ?? a.description;
@@ -163,7 +182,8 @@ export default async function Page({ params }: Props) {
               {a.review && (
                 <span>
                   {reviewLabels.de.before}
-                  <Link href={reviewLabels.de.href}>{reviewLabels.de.name}</Link> · {formatReviewMonth(a.review.month, "de")}
+                  <Link href={reviewLabels.de.href}>{reviewLabels.de.name}</Link> · {a.review.stand ? reviewLabels.de.stand : ""}
+                  {formatReviewMonth(a.review.month, "de")}
                 </span>
               )}
               {a.publishedAt && <span>Veröffentlicht: {fmt(a.publishedAt)}</span>}
@@ -174,7 +194,7 @@ export default async function Page({ params }: Props) {
             <p className={styles.answerLabel}>Kurz beantwortet</p>
             <p>{a.answer}</p>
           </div>
-          <div className={styles.body}>{a.blocks.map(render)}</div>
+          <div className={styles.body}>{a.blocks.map((b, i) => render(b, i, ctaTo))}</div>
 
           {a.faq?.length ? <FaqList items={a.faq} locale="de" id="art-faq" /> : null}
 
@@ -211,9 +231,17 @@ export default async function Page({ params }: Props) {
           <div className={styles.cta}>
             <h2 className={styles.h2}>{a.cta?.title ?? "Noch eine Frage offen?"}</h2>
             <p>{a.cta?.text ?? "Besprechen wir, was die Informationen für Ihre persönliche Situation bedeuten."}</p>
-            <Button href="/kontakt" size="lg" arrow={false}>
-              {a.cta?.label ?? "Persönliches Gespräch vereinbaren"}
-            </Button>
+            <div className={styles.ctaRow}>
+              <Button href={ctaTo} size="lg" arrow={false}>
+                {a.cta?.label ?? "Persönliches Gespräch vereinbaren"}
+              </Button>
+              <p>
+                Oder rufen Sie an:{" "}
+                <a className={styles.phone} href={siteConfig.contact.phoneHref}>
+                  {siteConfig.contact.phone}
+                </a>
+              </p>
+            </div>
           </div>
         </div>
       </Container>

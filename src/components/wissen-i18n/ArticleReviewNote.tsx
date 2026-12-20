@@ -11,7 +11,8 @@ export default function ArticleReviewNote({ review, locale }: { review: NonNulla
     <p className={styles.editorial}>
       <span>
         {l.before}
-        <Link href={l.href}>{l.name}</Link> · {formatReviewMonth(review.month, locale)}
+        <Link href={l.href}>{l.name}</Link> · {review.stand ? l.stand : ""}
+        {formatReviewMonth(review.month, locale)}
       </span>
     </p>
   );

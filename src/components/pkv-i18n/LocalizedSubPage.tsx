@@ -1,6 +1,7 @@
 import { Fragment } from "react";
 import Link from "next/link";
 import styles from "@/app/(de)/private-krankenversicherung/_sub/Sub.module.css";
+import { contactHref } from "@/lib/contact/context";
 import { MID_CTA_AFTER_SECTIONS, type SubBlock, type SubPageContent } from "@/app/(de)/private-krankenversicherung/_sub/types";
 import FaqList from "@/components/faq/FaqList";
 import DeTag from "@/components/layout-i18n/DeTag";
@@ -69,6 +70,8 @@ export default function LocalizedSubPage({ content, description, locale }: { con
     }
   }
 
+  const slug = (content.path.split("/").pop() ?? "beamte") as "beamte" | "angestellte" | "selbststaendige";
+  const consultHref = contactHref({ topic: "pkv", audience: slug, intent: "consultation", source: `pkv-${slug}` });
   const midAfter = MID_CTA_AFTER_SECTIONS[content.path.split("/").pop() ?? ""] ?? 0;
   const midIndex = content.blocks.map((b, i) => (b.t === "h2" ? i : -1)).filter((i) => i >= 0)[midAfter];
   const home = lk("/");
@@ -129,7 +132,7 @@ export default function LocalizedSubPage({ content, description, locale }: { con
                 <Fragment key={i}>
                   {i === midIndex && (
                     <div className={styles.midCta}>
-                      <Button href={lk("/kontakt#formular").href} size="lg">
+                      <Button href={lk(consultHref).href} size="lg">
                         {labels.earlyCta}
                       </Button>
                     </div>
@@ -142,12 +145,29 @@ export default function LocalizedSubPage({ content, description, locale }: { con
 
           {content.faq && <FaqList items={content.faq} locale={locale} id="pkv-sub-faq" />}
 
+          {content.firstTalk && (
+            <section className={styles.firstTalk} aria-labelledby="pkv-sub-first">
+              <h2 id="pkv-sub-first" className={styles.h2}>
+                {content.firstTalk.title}
+              </h2>
+              <p>{content.firstTalk.text}</p>
+              <ul>
+                {content.firstTalk.points.map((p) => (
+                  <li key={p}>{p}</li>
+                ))}
+              </ul>
+              <Button href={lk(consultHref).href} size="lg">
+                {content.firstTalk.cta}
+              </Button>
+            </section>
+          )}
+
           <div className={styles.cta}>
             <h2 className={styles.h2}>{labels.ctaTitle}</h2>
             <p>{labels.ctaText}</p>
-            <Button href={lk("/kontakt").href} size="lg">
+            <Button href={lk(consultHref).href} size="lg">
               {labels.ctaButton}
-              {tag("/kontakt")}
+              {tag(consultHref)}
             </Button>
           </div>
 

@@ -5,10 +5,15 @@ import PageJsonLd from "@/components/seo/PageJsonLd";
 import Button from "@/components/ui/Button/Button";
 import Container from "@/components/ui/Container/Container";
 import SectionLabel from "@/components/ui/SectionLabel/SectionLabel";
+import { contactHref } from "@/lib/contact/context";
 import { MID_CTA_AFTER_SECTIONS, type SubBlock, type SubPageContent } from "./types";
 import styles from "./Sub.module.css";
 
 const PKV_PATH = "/private-krankenversicherung";
+
+const AUD = { beamte: "beamte", angestellte: "angestellte", selbststaendige: "selbststaendige" } as const;
+const SRC = { beamte: "pkv-beamte", angestellte: "pkv-angestellte", selbststaendige: "pkv-selbststaendige" } as const;
+type Slug = keyof typeof AUD;
 
 function render(b: SubBlock, i: number) {
   switch (b.t) {
@@ -55,6 +60,8 @@ function render(b: SubBlock, i: number) {
 type Props = { content: SubPageContent; description: string };
 
 export default function SubPage({ content, description }: Props) {
+  const slug = (content.path.split("/").pop() ?? "beamte") as Slug;
+  const consultHref = contactHref({ topic: "pkv", audience: AUD[slug], intent: "consultation", source: SRC[slug] });
   const midAfter = MID_CTA_AFTER_SECTIONS[content.path.split("/").pop() ?? ""] ?? 0;
   const midIndex = content.blocks.map((b, i) => (b.t === "h2" ? i : -1)).filter((i) => i >= 0)[midAfter];
   return (
@@ -115,7 +122,7 @@ export default function SubPage({ content, description }: Props) {
                 <Fragment key={i}>
                   {i === midIndex && (
                     <div className={styles.midCta}>
-                      <Button href="/kontakt#formular" size="lg">
+                      <Button href={consultHref} size="lg">
                         Persönliches Gespräch anfragen
                       </Button>
                     </div>
@@ -128,10 +135,27 @@ export default function SubPage({ content, description }: Props) {
 
           {content.faq && <FaqList items={content.faq} locale="de" id="pkv-sub-faq" />}
 
+          {content.firstTalk && (
+            <section className={styles.firstTalk} aria-labelledby="pkv-sub-first">
+              <h2 id="pkv-sub-first" className={styles.h2}>
+                {content.firstTalk.title}
+              </h2>
+              <p>{content.firstTalk.text}</p>
+              <ul>
+                {content.firstTalk.points.map((p) => (
+                  <li key={p}>{p}</li>
+                ))}
+              </ul>
+              <Button href={consultHref} size="lg">
+                {content.firstTalk.cta}
+              </Button>
+            </section>
+          )}
+
           <div className={styles.cta}>
             <h2 className={styles.h2}>Wie passt die private Krankenversicherung zu Ihrer Situation?</h2>
             <p>Wir besprechen Ihre Situation persönlich und vergleichen gemeinsam passende Tarife. Verglichen werden die Tarife der Versicherer, mit denen wir zusammenarbeiten.</p>
-            <Button href="/kontakt" size="lg">
+            <Button href={consultHref} size="lg">
               Erstgespräch vereinbaren
             </Button>
           </div>

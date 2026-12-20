@@ -20,13 +20,15 @@ type Props = {
   immo?: { label: string; newTab: string };
   /** Link zur Online-Terminbuchung (Kontaktspalte) */
   termin?: { label: string; href: string };
+  /** Beratungsgebiete (nur Deutsch): Titel und Links; ohne Angabe wird nichts angezeigt */
+  areas?: { title: string; links: { label: string; href: string }[] };
 };
 
 /**
  * Gemeinsame, rein CSS-gesteuerte Footer-Struktur für DE/EN/RU (Desktop, Tablet, Mobil):
  * drei Spalten (rechtliche Links + Symbole · Geschäftszeiten · Kontakt), darunter Linie und Copyright.
  */
-export default function FooterLayout({ contactTitle, hours, social, legalLabel, legal, tag, immo = { label: immoTonn.footerLabel, newTab: immoTonn.newTab }, termin = { label: "Online-Termin vereinbaren", href: "/termin" } }: Props) {
+export default function FooterLayout({ contactTitle, hours, social, legalLabel, legal, tag, immo = { label: immoTonn.footerLabel, newTab: immoTonn.newTab }, termin = { label: "Online-Termin vereinbaren", href: "/termin" }, areas }: Props) {
   const { contact, profiles } = siteConfig;
   const link = (l: FooterLinkItem) =>
     l.cookie || l.href === "#cookie-einstellungen" ? (
@@ -124,6 +126,19 @@ export default function FooterLayout({ contactTitle, hours, social, legalLabel, 
             </ul>
           </div>
         </div>
+
+        {areas && (
+          <nav className={styles.areas} aria-label={areas.title}>
+            <h2>{areas.title}</h2>
+            <ul>
+              {areas.links.map((l) => (
+                <li key={l.href}>
+                  <Link href={l.href}>{l.label}</Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )}
 
         <p className={styles.copy}>
           © {new Date().getFullYear()} {contact.name}

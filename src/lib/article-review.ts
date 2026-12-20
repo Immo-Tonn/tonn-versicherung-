@@ -1,10 +1,10 @@
 import type { Locale } from "@/i18n/config";
 
 /** Sichtbare Prüfhinweis-Texte je Sprache: "<davor><Name> · <Monat Jahr>". Der Name wird zur Über-uns-Seite verlinkt. */
-export const reviewLabels: Record<Locale, { before: string; name: string; href: string }> = {
-  de: { before: "Fachlich geprüft von ", name: "Andreas Tonn", href: "/ueber-uns" },
-  en: { before: "Reviewed for accuracy by ", name: "Andreas Tonn", href: "/en/ueber-uns" },
-  ru: { before: "Проверено специалистом ", name: "Андреасом Тонном", href: "/ru/ueber-uns" },
+export const reviewLabels: Record<Locale, { before: string; name: string; href: string; stand: string }> = {
+  de: { before: "Fachlich geprüft von ", name: "Andreas Tonn", href: "/ueber-uns", stand: "Stand: " },
+  en: { before: "Reviewed for accuracy by ", name: "Andreas Tonn", href: "/en/ueber-uns", stand: "As of: " },
+  ru: { before: "Проверено специалистом ", name: "Андреасом Тонном", href: "/ru/ueber-uns", stand: "Актуально на: " },
 };
 
 const MONTHS: Record<Locale, string[]> = {

@@ -79,11 +79,13 @@ export const about = {
   cta: { label: "Mehr über mich", href: "/ueber-uns" },
   image: "/images/home/andreas-tonn.webp",
   imageAlt: "Andreas Tonn, Versicherungsvermittler in Münster",
+  featuresTitle: "Wie wir arbeiten",
   features: [
-    { icon: "shield" as IconName, title: "Vergleich", text: "Zusammenarbeit mit mehreren Versicherern. Verglichen werden die Tarife der Versicherer, mit denen wir zusammenarbeiten." },
-    { icon: "user" as IconName, title: "Persönlich", text: "Individuelle Beratung statt Standardlösungen" },
-    { icon: "clock" as IconName, title: "Langfristig", text: "Auch nach Vertragsabschluss an Ihrer Seite" },
-    { icon: "laptop" as IconName, title: "Digital & flexibel", text: "Beratung vor Ort in Münster oder deutschlandweit per Video" },
+    { icon: "shield" as IconName, title: "Mehrere Versicherer", text: "Als Versicherungsvertreter (Mehrfachagent) arbeiten wir mit mehreren Versicherungsgesellschaften zusammen. Wir vergleichen passende Angebote unserer Versicherungspartner." },
+    { icon: "document" as IconName, title: "Verständlich erklärt", text: "Wir erläutern Leistungen, Beiträge und wichtige Einschränkungen – damit Sie Ihre Möglichkeiten nachvollziehen und in Ruhe entscheiden können." },
+    /** Mit dem Inhaber abgestimmt; ersetzt nicht die Erstinformation (§ 15 VersVermV). */
+    { icon: "check" as IconName, title: "Transparent vergütet", text: "Für die Vermittlung von Versicherungsverträgen erhalten wir Provisionen von den Versicherern. Diese sind in der Versicherungsprämie enthalten." },
+    { icon: "user" as IconName, title: "Persönlich begleitet", text: "Auch nach dem Vertragsabschluss bleiben wir Ihr Ansprechpartner – bei Fragen, Veränderungen und im Schadenfall." },
   ],
 };
 

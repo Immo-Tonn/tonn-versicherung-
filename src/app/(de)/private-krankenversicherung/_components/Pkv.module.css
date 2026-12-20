@@ -1487,3 +1487,94 @@
   text-decoration-thickness: var(--accent-line-thickness);
   text-underline-offset: 3px;
 }
+
+/* ===== Kurzzeile unter den Hero-Schaltflächen ===== */
+.heroExpert {
+  margin: 22px 0 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+/* ===== Was Sie aus dem Erstgespräch mitnehmen ===== */
+.takeGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.takeCard {
+  padding: 24px 24px 26px;
+  background: var(--off-white);
+  border-top: var(--accent-line-thickness) solid var(--red);
+}
+
+.takeNum {
+  display: block;
+  margin-bottom: 10px;
+  font-family: var(--font-serif);
+  font-size: 15px;
+  color: var(--text-muted);
+}
+
+.takeCard h3 {
+  margin: 0 0 10px;
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: clamp(19px, 1.6vw, 22px);
+  line-height: 1.25;
+  color: var(--navy-900);
+}
+
+.takeCard p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+.takeNote {
+  margin: 20px 0 0;
+  font-size: 13.5px;
+  color: var(--text-muted);
+}
+
+@media (max-width: 899px) {
+  .takeGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+}
+
+/* ===== Drei typische Anliegen mit nächstem Schritt (Beratungsblock) ===== */
+.tasks {
+  display: grid;
+  gap: 16px;
+  max-width: 520px;
+  margin: 0 0 24px;
+  padding: 0;
+  list-style: none;
+}
+
+.tasks li {
+  display: grid;
+  gap: 4px;
+  padding-left: 14px;
+  border-left: var(--accent-line-thickness) solid var(--gray-100);
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--text-muted);
+}
+
+.tasks strong {
+  font-weight: 600;
+  color: var(--navy-900);
+}
+
+/* Düsseldorf-Zeile: gleiche Zeile wie „Bereits privat versichert?“, aber ohne Abstand nach oben (direkt unter dem Beratungsblock) */
+.existingFlush {
+  margin-top: 0;
+}

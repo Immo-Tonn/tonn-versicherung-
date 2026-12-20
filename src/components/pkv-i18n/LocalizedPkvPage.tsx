@@ -4,7 +4,7 @@ import styles from "@/app/(de)/private-krankenversicherung/_components/Pkv.modul
 import ExistingSweep from "@/app/(de)/private-krankenversicherung/_components/ExistingSweep";
 import PkvIcon from "@/app/(de)/private-krankenversicherung/_components/PkvIcon";
 import PkvTerms, { PkvResultRef } from "@/app/(de)/private-krankenversicherung/_components/PkvTerms";
-import { about, compare, faq, finalCta, hero, pay, process, risk, secondOpinion, targets, trust } from "@/app/(de)/private-krankenversicherung/_components/content";
+import { about, compare, faq, finalCta, hero, pay, process, risk, secondOpinion, takeaways, targets, trust } from "@/app/(de)/private-krankenversicherung/_components/content";
 import DeTag from "@/components/layout-i18n/DeTag";
 import LocalizedPageJsonLd from "@/components/seo/LocalizedPageJsonLd";
 import Button from "@/components/ui/Button/Button";
@@ -14,6 +14,7 @@ import Container from "@/components/ui/Container/Container";
 import Icon from "@/components/ui/Icon/Icon";
 import Photo from "@/components/ui/Photo/Photo";
 import SectionLabel from "@/components/ui/SectionLabel/SectionLabel";
+import { siteConfig } from "@/data/site";
 import type { Locale } from "@/i18n/config";
 import { pkvContent } from "@/i18n/content";
 import { ueTransparenz } from "@/i18n/content/ueber-transparenz";
@@ -72,6 +73,7 @@ export default function LocalizedPkvPage({ locale }: { locale: L }) {
             </span>
           </h1>
           <p className={styles.heroSub}>{t.hero.intro}</p>
+          <p className={styles.heroExpert}>{t.hero.expert}</p>
           <div className={styles.heroActions}>
             <Button href={lk(hero.primary.href).href} className={shine.host}>
               {t.hero.primary}
@@ -154,6 +156,28 @@ export default function LocalizedPkvPage({ locale }: { locale: L }) {
             </span>
           </Container>
         </Link>
+      </section>
+
+      {/* Mitnahme aus dem Erstgespräch */}
+      <section className={styles.section} aria-labelledby="pkv-take">
+        <Container>
+          <h2 id="pkv-take" className={`h2 ${styles.h2}`}>
+            {t.takeaways.title}
+            <Dot />
+          </h2>
+          <ul className={styles.takeGrid}>
+            {t.takeaways.cards.map((c, i) => (
+              <li key={takeaways.cards[i].title} className={styles.takeCard}>
+                <span className={styles.takeNum} aria-hidden="true">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <h3>{c.title}</h3>
+                <p>{c.text}</p>
+              </li>
+            ))}
+          </ul>
+          <p className={styles.takeNote}>{t.takeaways.note}</p>
+        </Container>
       </section>
 
       {/* Ablauf */}
@@ -323,7 +347,24 @@ export default function LocalizedPkvPage({ locale }: { locale: L }) {
               {t.about.title}
               <Dot />
             </h2>
-            <p className={styles.body}>{t.about.consult}</p>
+            <p className={styles.body}>
+              {t.about.consult} {t.about.officeLabel} {siteConfig.contact.address.street}, {siteConfig.contact.address.zip} {siteConfig.contact.address.city}.
+            </p>
+            <ul className={styles.tasks}>
+              {t.about.tasks.map((task, i) => {
+                const href = about.tasks[i].link.href;
+                return (
+                  <li key={about.tasks[i].q}>
+                    <strong>{task.q}</strong>
+                    <span>{task.a}</span>
+                    <Link href={lk(href).href} className={styles.inlineLink}>
+                      {task.link}
+                    </Link>
+                    {tag(href)}
+                  </li>
+                );
+              })}
+            </ul>
             <p className={styles.body}>
               {t.about.insurers.text}{" "}
               <Link href={lk(about.insurers.href).href} className={styles.inlineLink}>
@@ -340,6 +381,22 @@ export default function LocalizedPkvPage({ locale }: { locale: L }) {
           <Photo src={about.image} alt={t.about.imageAlt} position="50% 50%" sizes="(max-width: 767px) 100vw, 40vw" className={styles.bleedPhoto} />
         </Container>
       </section>
+
+      <Link href={lk(about.duesseldorf.href).href} className={`${styles.existing} ${styles.existingFlush}`}>
+        <ExistingSweep />
+        <Container>
+          <span className={styles.existingInner}>
+            <span className={styles.existingQuestion}>{t.about.duesseldorf.text}</span>
+            <span className={styles.existingLink}>
+              {t.about.duesseldorf.link.slice(0, t.about.duesseldorf.link.lastIndexOf(" ") + 1)}
+              <span className={styles.existingEnd}>
+                {t.about.duesseldorf.link.slice(t.about.duesseldorf.link.lastIndexOf(" ") + 1)}
+                <Icon name="arrow" size={16} />
+              </span>
+            </span>
+          </span>
+        </Container>
+      </Link>
 
       {/* Zweite Meinung */}
       <section className={`${styles.section} ${styles.bgOff} ${styles.tight}`} aria-labelledby="pkv-second">

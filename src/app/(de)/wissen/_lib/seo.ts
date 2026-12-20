@@ -12,8 +12,8 @@ export const articleSeo: Record<string, ArticleSeo> = {
   },
   "anonyme-risikovoranfrage": {
     title: "Anonyme Risikovoranfrage bei PKV und BU: Ablauf | TONN",
-    description: "Was ist eine anonyme Risikovoranfrage? Ablauf, Nutzen und Grenzen bei privater Krankenversicherung und Berufsunfähigkeitsversicherung verständlich erklärt.",
-    query: "Anonyme Risikovoranfrage PKV",
+    description: "Anonyme Risikovoranfrage bei PKV und BU: Was sie ist, wie sie abläuft, welche Angaben nötig sind und wo ihre Grenzen liegen. Mit häufigen Fragen.",
+    query: "anonyme Risikovoranfrage",
   },
   "tarifwechsel-pkv": {
     title: "PKV-Tarifwechsel nach § 204 VVG: Möglichkeiten | TONN",
