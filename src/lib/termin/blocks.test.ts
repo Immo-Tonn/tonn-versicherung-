@@ -27,19 +27,19 @@ beforeEach(() => {
   writeSettings(store.getDb(), { windows: OPENING_HOURS, pause: ["13:00", "14:30"], bufferMinutes: 15, holdMinutes: 30 });
 });
 
-test("Standard: Montag bis Freitag 9–17 Uhr mit Pause 12–13, Wochenende geschlossen; änderbar", () => {
+test("Standard: Montag bis Freitag 9–19:15 Uhr (letzte Startzeit 19:00) mit Pause 12–13, Wochenende geschlossen; änderbar", () => {
   store.closeStore();
   const slots = service.getSlots("kurz", now)!;
   for (const d of ["2027-01-11", day, "2027-01-13", "2027-01-14", "2027-01-15"]) {
     assert.equal(slots.days[d][0], "09:00", d);
-    assert.equal(slots.days[d].at(-1), "16:45", d);
+    assert.equal(slots.days[d].at(-1), "19:00", d);
     assert.ok(slots.days[d].includes("11:45") && slots.days[d].includes("13:00"), d);
     for (const t of ["12:00", "12:30", "12:45"]) assert.ok(!slots.days[d].includes(t), `${d} ${t}`);
   }
   assert.ok(slots.grid[day].includes("12:00")); // sichtbar, aber nicht wählbar
   assert.equal(slots.days["2027-01-16"], undefined); // Samstag
   assert.equal(slots.days["2027-01-17"], undefined); // Sonntag
-  assert.deepEqual(week.dayViews(day, 1, now)[0].open, [{ from: "09:00", to: "12:00" }, { from: "13:00", to: "17:00" }]);
+  assert.deepEqual(week.dayViews(day, 1, now)[0].open, [{ from: "09:00", to: "12:00" }, { from: "13:00", to: "19:15" }]);
   assert.ok(writeSettings(store.getDb(), { windows: { 3: [["15:00", "16:00"]] }, pause: null, bufferMinutes: 0, holdMinutes: 60 }));
   assert.deepEqual(times("2027-01-13"), ["15:00", "15:15", "15:30", "15:45"]);
   assert.deepEqual(times(), []);

@@ -43,12 +43,15 @@ type Row = Record<string, unknown>;
 
 let db: Db | null = null;
 
+/** Pfad der Datenbankdatei (":memory:" in Tests) */
+export const dbPath = () => process.env.TERMIN_DB_PATH ?? (process.env.NODE_ENV === "production" ? "/data/termin.sqlite" : ".data/termin.sqlite");
+
 function open(): Db {
   if (db) return db;
   const getBuiltin = (process as unknown as { getBuiltinModule?: (id: string) => unknown }).getBuiltinModule;
   const sqlite = getBuiltin?.("node:sqlite") as typeof import("node:sqlite") | undefined;
   if (!sqlite) throw new Error("node:sqlite nicht verfügbar (Node.js 22.13 oder neuer; lokal ältere Versionen mit --experimental-sqlite)");
-  const path = process.env.TERMIN_DB_PATH ?? (process.env.NODE_ENV === "production" ? "/data/termin.sqlite" : ".data/termin.sqlite");
+  const path = dbPath();
   if (path !== ":memory:") mkdirSync(dirname(path), { recursive: true });
   const d = new sqlite.DatabaseSync(path);
   d.exec(`

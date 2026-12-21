@@ -44,7 +44,8 @@ services:
       - /tmp:size=64m,mode=1777
 
     # Terminbuchung: SQLite-Datei /data/termin.sqlite. Benanntes Volume, überlebt Deploys und Rollbacks.
-    # Sicherung: docker run --rm -v tonn-versicherung_termin-data:/data -v "$PWD":/backup alpine cp -a /data /backup/termin-data
+    # Sicherung: die Anwendung legt täglich ab 03:00 Uhr eine Kopie in /data/backups an (14 Tage); deploy/backup-termin.sh holt sie aus dem Volume auf die Server-Platte.
+    # Komplett-Kopie von Hand: docker run --rm -v tonn-versicherung_termin-data:/data -v "$PWD":/backup alpine cp -a /data /backup/termin-data
     volumes:
       - termin-data:/data
 

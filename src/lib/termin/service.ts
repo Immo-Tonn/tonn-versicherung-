@@ -2,6 +2,7 @@
 import { MEETING_TYPES, BLOCKED_DATES, TERMIN_CONFIG, TIME_ZONE, type MeetingType } from "./config.ts";
 import { readSettings } from "./settings.ts";
 import { mailCancelled, mailDigest, mailConfirmed, mailOfficeCancelled, mailOwnCancel, mailPleaseConfirm, mailReminder, mailReschedule, mailToOffice, SITE } from "./mails.ts";
+import { runBackup } from "./backup.ts";
 import { sendMail } from "./mail.ts";
 import { DEFAULT_MANUAL_MINUTES, MANUAL_MINUTES } from "./minutes.ts";
 import { notifyAdmins } from "../push/push.ts";
@@ -247,5 +248,10 @@ export async function runMaintenance(now = Date.now()): Promise<{ expired: numbe
     else releaseReminder(t.id);
   }
   const digests = await sendDigests(now);
+  try {
+    runBackup(now);
+  } catch {
+    console.error("[termin] Sicherung der Datenbank fehlgeschlagen"); // beim nächsten Lauf erneut versuchen
+  }
   return { expired, reminded, digests, purged: purgeOld(now) };
 }

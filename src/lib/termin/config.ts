@@ -24,15 +24,15 @@ export const OPENING_HOURS: Record<number, [string, string][]> = {
 };
 
 /**
- * Zeiten für die Online-Buchung, solange im internen Bereich nichts anderes gespeichert ist: Montag bis Freitag 9–17 Uhr,
- * Mittagspause 12–13 Uhr, Wochenende geschlossen. Änderbar unter /admin/einstellungen.
+ * Zeiten für die Online-Buchung, solange im internen Bereich nichts anderes gespeichert ist: Montag bis Freitag 9 Uhr bis 19:15 Uhr
+ * (letzte Startzeit 19:00 Uhr für ein Kurzgespräch), Mittagspause 12–13 Uhr, Wochenende geschlossen. Änderbar unter /admin/einstellungen.
  */
 export const DEFAULT_WINDOWS: Record<number, [string, string][]> = {
-  1: [["09:00", "17:00"]],
-  2: [["09:00", "17:00"]],
-  3: [["09:00", "17:00"]],
-  4: [["09:00", "17:00"]],
-  5: [["09:00", "17:00"]],
+  1: [["09:00", "19:15"]],
+  2: [["09:00", "19:15"]],
+  3: [["09:00", "19:15"]],
+  4: [["09:00", "19:15"]],
+  5: [["09:00", "19:15"]],
 };
 
 /** Mittagspause an jedem Buchungstag: Termine dürfen sich damit nicht überschneiden; die Zeiten erscheinen im Formular ausgegraut. */
