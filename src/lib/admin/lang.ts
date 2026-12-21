@@ -8,6 +8,7 @@ export const locale = (lang: Lang) => (lang === "ru" ? "ru-RU" : "de-DE");
 const RU: Record<string, string> = {
   // Navigation und Rahmen
   "Interner Bereich": "Внутренний раздел",
+  "Zur Website": "На сайт",
   "TONN · Intern": "TONN · Внутренний раздел",
   Woche: "Неделя",
   Monat: "Месяц",

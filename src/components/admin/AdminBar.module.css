@@ -1,0 +1,51 @@
+/* Leiste für angemeldete Mitarbeiter auf der öffentlichen Website: klein, unten links, über dem Inhalt */
+.bar {
+  position: fixed;
+  left: 12px;
+  bottom: calc(12px + env(safe-area-inset-bottom));
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 6px 4px 12px;
+  background: var(--navy-900);
+  border-left: var(--accent-line-thickness) solid var(--red);
+  border-radius: var(--radius);
+  box-shadow: 0 6px 20px rgba(10, 21, 36, 0.25);
+  color: var(--white);
+  font-size: 13px;
+}
+
+.bar form {
+  margin: 0;
+}
+
+.label {
+  margin-right: 6px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+
+.link {
+  min-height: 36px;
+  padding: 0 10px;
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius);
+  font: inherit;
+  font-weight: 600;
+  color: inherit;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.link:hover,
+.link:focus-visible {
+  background: rgba(255, 255, 255, 0.14);
+  outline: none;
+}
