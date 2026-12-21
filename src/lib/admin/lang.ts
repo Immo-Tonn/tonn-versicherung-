@@ -150,6 +150,8 @@ const RU: Record<string, string> = {
   "Nächster Monat ›": "Следующий месяц ›",
   "Diese Woche": "Эта неделя",
   "Nächste 30 Tage": "Ближайшие 30 дней",
+  "Weitere 30 Tage anzeigen": "Посмотреть ещё (следующие 30 дней)",
+  "Ab ": "С ",
   Wochenende: "Выходной",
   "Feiertag: ": "Праздник: ",
   "geschlossen": "закрыто",

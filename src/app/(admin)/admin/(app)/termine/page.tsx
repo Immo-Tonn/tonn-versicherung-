@@ -11,10 +11,12 @@ import { requireUser } from "@/lib/admin/session";
 import { BLOCKED_DATES, HOLIDAY_NAMES, TIME_ZONE } from "@/lib/termin/config";
 import { typeName } from "@/lib/termin/labels";
 import type { Termin } from "@/lib/termin/store";
-import { utcToZoned } from "@/lib/termin/slots";
+import { addDays, utcToZoned } from "@/lib/termin/slots";
 import { dayViews, filterTermine, MONTH_AHEAD_DAYS, today, TERMINE_FILTERS, type TermineFilter } from "@/lib/termin/week";
 
 export const metadata: Metadata = { title: "Termine" };
+
+const MAX_BLOCKS = 60; // 60 × 30 Tage: praktisch unbegrenzt
 
 const FILTER_LABEL: Record<TermineFilter, string> = { heute: "Heute", woche: "Diese Woche", monat: "Nächste 30 Tage", alle: "Alle kommenden", vergangen: "Vergangene" };
 
@@ -28,11 +30,20 @@ export default async function Page({ searchParams }: { searchParams: SearchParam
   const back = filter === "monat" ? "/admin/termine" : `/admin/termine?f=${filter}`;
   const days = new Map<string, Termin[]>();
   const now = today();
-  // Nächste 30 Tage: jeder Tag mit Terminen sowie alle Wochenenden und Feiertage (auch ohne Termine)
+  // Nächste 30 Tage (Schaltfläche "Weitere 30 Tage anzeigen" hängt jeweils 30 Tage an): jeder Tag mit Terminen sowie alle Wochenenden und Feiertage
+  const blocks = Math.min(MAX_BLOCKS, Math.max(1, Math.floor(Number(param(sp, "n"))) || 1));
+  const blockStart = new Map<string, number>(); // erster angezeigter Tag je angehängtem Abschnitt -> Nummer des Abschnitts
   if (filter === "monat") {
-    for (const d of dayViews(now, MONTH_AHEAD_DAYS)) {
+    const all = dayViews(now, MONTH_AHEAD_DAYS * blocks);
+    let nextBlock = 1;
+    for (const [i, d] of all.entries()) {
       const weekend = [0, 6].includes(new Date(`${d.date}T12:00:00Z`).getUTCDay());
-      if (d.termine.length || weekend || d.closed) days.set(d.date, d.termine);
+      if (!(d.termine.length || weekend || d.closed)) continue;
+      if (i >= nextBlock * MONTH_AHEAD_DAYS && nextBlock < blocks) {
+        blockStart.set(d.date, nextBlock);
+        nextBlock++;
+      }
+      days.set(d.date, d.termine);
     }
   } else {
     for (const t of filterTermine(filter)) {
@@ -59,7 +70,8 @@ export default async function Page({ searchParams }: { searchParams: SearchParam
       </nav>
       {!days.size && <p className={styles.calm}>{x("Keine Termine")}</p>}
       {[...days].map(([date, termine]) => (
-        <section key={date} className={styles.group}>
+        <section key={date} id={blockStart.has(date) ? `mehr-${blockStart.get(date)}` : undefined} className={styles.group}>
+          {blockStart.has(date) && <p className={styles.blockStart}>{x("Ab ")}{dayLong(noon(addDays(now, blockStart.get(date)! * MONTH_AHEAD_DAYS)), lang)}</p>}
           <h2>
             {dayLong(noon(date), lang)}
             {date === now && <em>{x("Heute")}</em>}
@@ -87,6 +99,13 @@ export default async function Page({ searchParams }: { searchParams: SearchParam
           ))}
         </section>
       ))}
+      {filter === "monat" && blocks < MAX_BLOCKS && (
+        <div className={styles.more}>
+          <Link className={styles.secondary} href={`/admin/termine?n=${blocks + 1}#mehr-${blocks}`} prefetch={false}>
+            {x("Weitere 30 Tage anzeigen")}
+          </Link>
+        </div>
+      )}
     </>
   );
 }
