@@ -3,6 +3,7 @@ import { MEETING_TYPES, BLOCKED_DATES, TERMIN_CONFIG, TIME_ZONE, type MeetingTyp
 import { readSettings } from "./settings.ts";
 import { mailCancelled, mailConfirmed, mailOfficeCancelled, mailOwnCancel, mailPleaseConfirm, mailReminder, mailReschedule, mailToOffice, SITE } from "./mails.ts";
 import { sendMail } from "./mail.ts";
+import { DEFAULT_MANUAL_MINUTES, MANUAL_MINUTES } from "./minutes.ts";
 import { notifyAdmins } from "../push/push.ts";
 import { availableSlots, daySlotGrid, addDays, isDate, isSlotAvailable, isTime, utcToZoned, zonedToUtc, type SlotConfig } from "./slots.ts";
 import { busyIntervals, cancelByCustomer, cancelTermin, claimReminder, confirmHold, releaseReminder, createManual, createTermin, getDb, deleteTermin, dueReminders, expireHolds, getTermin, markSent, purgeOld, unsentMails, type ConfirmState, type Termin } from "./store.ts";
@@ -174,8 +175,7 @@ export async function officeDecide(id: string, status: OfficeStatus, note = "", 
   return (await sendMail(mail)) ? "ok" : "send_failed"; // Entscheidung ist gespeichert
 }
 
-export const MANUAL_MINUTES = [15, 30, 45, 60, 90, 120, 180];
-export const DEFAULT_MANUAL_MINUTES = 30;
+export { DEFAULT_MANUAL_MINUTES, MANUAL_MINUTES };
 
 /** Pflicht sind nur Datum und Uhrzeit. */
 export type ManualInput = { date: string; time: string; name?: string; phone?: string; email?: string; type?: string; minutes?: number; note?: string };

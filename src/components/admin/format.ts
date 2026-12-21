@@ -1,11 +1,12 @@
 // Deutsche Anzeige von Datum und Uhrzeit (Europe/Berlin) und die Meldungen des internen Bereichs.
+import { locale, type Lang } from "@/lib/admin/lang";
 import { TIME_ZONE } from "@/lib/termin/config";
 
-const f = (o: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat("de-DE", { timeZone: TIME_ZONE, ...o });
+const f = (o: Intl.DateTimeFormatOptions, lang: Lang = "de") => new Intl.DateTimeFormat(locale(lang), { timeZone: TIME_ZONE, ...o });
 export const time = (ms: number) => f({ hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(ms);
-export const dayLong = (ms: number) => f({ weekday: "long", day: "numeric", month: "long" }).format(ms);
-export const dayShort = (ms: number) => f({ weekday: "short", day: "2-digit", month: "2-digit" }).format(ms);
-export const weekdayShort = (ms: number) => f({ weekday: "short" }).format(ms).replace(".", "");
+export const dayLong = (ms: number, lang: Lang = "de") => f({ weekday: "long", day: "numeric", month: "long" }, lang).format(ms);
+export const dayShort = (ms: number, lang: Lang = "de") => f({ weekday: "short", day: "2-digit", month: "2-digit" }, lang).format(ms);
+export const weekdayShort = (ms: number, lang: Lang = "de") => f({ weekday: "short" }, lang).format(ms).replace(".", "");
 /** Kalenderdatum JJJJ-MM-TT als Zeitpunkt für die Anzeige (Mittag, damit kein Zeitzonenwechsel stört) */
 export const noon = (date: string) => Date.parse(`${date}T11:00:00Z`);
 

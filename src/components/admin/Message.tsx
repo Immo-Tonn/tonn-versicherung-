@@ -1,3 +1,5 @@
+import { tr } from "@/lib/admin/lang";
+import { getLang } from "@/lib/admin/lang-server";
 import styles from "./admin.module.css";
 import { MESSAGES } from "./format";
 
@@ -7,12 +9,12 @@ export const param = (sp: Record<string, string | string[] | undefined>, name: s
   return (Array.isArray(v) ? v[0] : v) ?? "";
 };
 
-export default function Message({ code }: { code: string }) {
+export default async function Message({ code }: { code: string }) {
   if (!Object.prototype.hasOwnProperty.call(MESSAGES, code)) return null;
   const [text, error] = MESSAGES[code];
   return (
     <p className={error ? styles.error : styles.success} role={error ? "alert" : "status"}>
-      {text}
+      {tr(await getLang(), text)}
     </p>
   );
 }

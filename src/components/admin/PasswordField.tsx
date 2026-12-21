@@ -1,16 +1,17 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
+import { tr, type Lang } from "@/lib/admin/lang";
 import styles from "./admin.module.css";
 
-type Props = { label: string; name: string; autoComplete: "current-password" | "new-password"; minLength?: number };
+type Props = { label: string; name: string; autoComplete: "current-password" | "new-password"; minLength?: number; lang: Lang };
 
 /**
  * Passwortfeld mit Auge: schaltet zwischen Punkten und Klartext. Standard ist verborgen; beim Absenden und beim Verlassen der Seite
  * wird wieder verborgen. Der Button liegt neben dem Feld (nicht im Label), damit der Name des Feldes nur „<label>“ bleibt.
  * autoComplete bleibt unverändert, damit Passwortmanager weiter funktionieren.
  */
-export default function PasswordField({ label, name, autoComplete, minLength }: Props) {
+export default function PasswordField({ label, name, autoComplete, minLength, lang }: Props) {
   const id = useId();
   const input = useRef<HTMLInputElement>(null);
   const [shown, setShown] = useState(false);
@@ -34,7 +35,7 @@ export default function PasswordField({ label, name, autoComplete, minLength }: 
         <button
           type="button"
           className={styles.pwToggle}
-          aria-label={shown ? "Passwort verbergen" : "Passwort anzeigen"}
+          aria-label={tr(lang, shown ? "Passwort verbergen" : "Passwort anzeigen")}
           aria-pressed={shown}
           onMouseDown={(e) => e.preventDefault()}
           onClick={() => setShown((v) => !v)}

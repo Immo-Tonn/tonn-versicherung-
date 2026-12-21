@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Inter, Source_Serif_4 } from "next/font/google";
 import "../globals.css";
 import styles from "@/components/admin/admin.module.css";
+import { getLang } from "@/lib/admin/lang-server";
 
 const serif = Source_Serif_4({ subsets: ["latin"], variable: "--font-source-serif", display: "swap" });
 const sans = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
@@ -17,9 +18,10 @@ export const metadata: Metadata = {
 };
 export const viewport: Viewport = { themeColor: "#ffffff", width: "device-width", initialScale: 1, viewportFit: "cover" };
 
-export default function AdminRootLayout({ children }: { children: React.ReactNode }) {
+export default async function AdminRootLayout({ children }: { children: React.ReactNode }) {
+  const lang = await getLang();
   return (
-    <html lang="de" className={`${serif.variable} ${sans.variable}`}>
+    <html lang={lang} className={`${serif.variable} ${sans.variable}`}>
       <body className={styles.body}>{children}</body>
     </html>
   );

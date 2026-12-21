@@ -6,6 +6,8 @@ import { dayShort, noon } from "@/components/admin/format";
 import Message, { param, type SearchParams } from "@/components/admin/Message";
 import Sheet from "@/components/admin/Sheet";
 import SlotForms from "@/components/admin/SlotForms";
+import { tr } from "@/lib/admin/lang";
+import { getLang } from "@/lib/admin/lang-server";
 import { requireUser } from "@/lib/admin/session";
 import { addDays, isDate } from "@/lib/termin/slots";
 import { dayViews, mondayOf, nextQuarter, today } from "@/lib/termin/week";
@@ -14,6 +16,8 @@ export const metadata: Metadata = { title: "Woche" };
 
 export default async function Page({ searchParams }: { searchParams: SearchParams }) {
   await requireUser();
+  const lang = await getLang();
+  const x = (s: string) => tr(lang, s);
   const sp = await searchParams;
   const w = param(sp, "w");
   const now = today();
@@ -23,23 +27,23 @@ export default async function Page({ searchParams }: { searchParams: SearchParam
   return (
     <>
       <Message code={param(sp, "m")} />
-      <h1>Woche</h1>
+      <h1>{x("Woche")}</h1>
       <p className={styles.sub}>
-        {dayShort(noon(monday))} – {dayShort(noon(addDays(monday, 6)))}
+        {dayShort(noon(monday), lang)} – {dayShort(noon(addDays(monday, 6)), lang)}
       </p>
       <div className={styles.pager}>
-        <Link href={`/admin/woche?w=${addDays(monday, -7)}`} prefetch={false}>‹ Vorherige Woche</Link>
-        <Link href={`/admin/woche?w=${addDays(monday, 7)}`} prefetch={false}>Nächste Woche ›</Link>
+        <Link href={`/admin/woche?w=${addDays(monday, -7)}`} prefetch={false}>{x("‹ Vorherige Woche")}</Link>
+        <Link href={`/admin/woche?w=${addDays(monday, 7)}`} prefetch={false}>{x("Nächste Woche ›")}</Link>
       </div>
       {monday !== mondayOf(now) && (
-        <Link className={styles.secondary} href="/admin/woche" prefetch={false}>Zur aktuellen Woche</Link>
+        <Link className={styles.secondary} href="/admin/woche" prefetch={false}>{x("Zur aktuellen Woche")}</Link>
       )}
-      <Sheet title="Zeit sperren" trigger="Zeit sperren" className={styles.primary}>
-        <SlotForms date={next.date} time={next.time} back={back} entry={false} />
+      <Sheet lang={lang} title={x("Zeit sperren")} trigger={x("Zeit sperren")} className={styles.primary}>
+        <SlotForms date={next.date} time={next.time} back={back} entry={false} lang={lang} />
       </Sheet>
       <div className={styles.dayList}>
         {dayViews(monday, 7).map((d) => (
-          <DayRow key={d.date} day={d} today={now} />
+          <DayRow key={d.date} day={d} today={now} lang={lang} />
         ))}
       </div>
     </>

@@ -155,3 +155,8 @@ summary.secondary::-webkit-details-marker, summary.danger::-webkit-details-marke
   .dayRow { grid-template-columns: 4.5rem minmax(0, 1fr) auto; gap: 16px; }
   .sheet { margin: auto; border-radius: 6px; }
 }
+
+/* Sprachumschalter DE / RU */
+.lang { display: flex; justify-content: center; gap: 4px; padding: 4px 18px 0; background: var(--paper); }
+.lang button { min-width: 44px; min-height: 32px; padding: 0 10px; border: 1px solid var(--line, #d8d8d8); border-radius: 6px; background: transparent; font: inherit; font-size: 12px; font-weight: 500; letter-spacing: 0.08em; cursor: pointer; }
+.lang button[aria-pressed="true"] { background: var(--red); border-color: var(--red); color: #fff; }

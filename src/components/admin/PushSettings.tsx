@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { pushRemoveAction, pushStatusAction, pushSubscribeAction } from "@/app/(admin)/admin/actions";
+import { tr, type Lang } from "@/lib/admin/lang";
 import styles from "./admin.module.css";
 import { registerAdminWorker } from "./ServiceWorker";
 
@@ -37,7 +38,7 @@ async function check(): Promise<State> {
 }
 
 /** Benachrichtigungen für dieses Gerät ein- und ausschalten. */
-export default function PushSettings({ publicKey }: { publicKey: string }) {
+export default function PushSettings({ publicKey, lang }: { publicKey: string; lang: Lang }) {
   const [state, setState] = useState<State>("loading");
   const [busy, setBusy] = useState(false);
 
@@ -77,15 +78,15 @@ export default function PushSettings({ publicKey }: { publicKey: string }) {
 
   return (
     <>
-      <p role="status">{TEXT[state]}</p>
+      <p role="status">{tr(lang, TEXT[state])}</p>
       {state === "on" ? (
         <button type="button" className={styles.secondary} onClick={deactivate} disabled={busy}>
-          Benachrichtigungen deaktivieren
+          {tr(lang, "Benachrichtigungen deaktivieren")}
         </button>
       ) : (
         (state === "off" || state === "error") && (
           <button type="button" className={styles.primary} onClick={activate} disabled={busy}>
-            Benachrichtigungen aktivieren
+            {tr(lang, "Benachrichtigungen aktivieren")}
           </button>
         )
       )}

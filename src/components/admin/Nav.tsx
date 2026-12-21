@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
+import { tr, type Lang } from "@/lib/admin/lang";
 import styles from "./admin.module.css";
 
 const ITEMS = [
@@ -15,7 +16,7 @@ const ITEMS = [
 ] as const;
 
 /** Reiter oben, bleiben beim Blättern stehen; am Handy seitlich verschiebbar. Die Tagesansicht zählt zur Woche. */
-export default function Nav() {
+export default function Nav({ lang }: { lang: Lang }) {
   const path = usePathname();
   const tabs = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -25,11 +26,11 @@ export default function Nav() {
     if (box && active) box.scrollLeft = active.offsetLeft - (box.clientWidth - active.offsetWidth) / 2;
   }, [path]);
   return (
-    <nav className={styles.nav} aria-label="Interner Bereich">
+    <nav className={styles.nav} aria-label={tr(lang, "Interner Bereich")}>
       <div ref={tabs} className={styles.tabs}>
         {ITEMS.map(([href, label]) => (
           <Link key={href} href={href} prefetch={false} aria-current={path === href ? "page" : href === "/admin/woche" && path === "/admin/tag" ? "true" : undefined}>
-            {label}
+            {tr(lang, label)}
           </Link>
         ))}
       </div>

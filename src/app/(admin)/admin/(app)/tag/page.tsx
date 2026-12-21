@@ -6,6 +6,8 @@ import { dayLong, noon, time } from "@/components/admin/format";
 import Message, { param, type SearchParams } from "@/components/admin/Message";
 import Sheet from "@/components/admin/Sheet";
 import SlotForms from "@/components/admin/SlotForms";
+import { tr } from "@/lib/admin/lang";
+import { getLang } from "@/lib/admin/lang-server";
 import { requireUser } from "@/lib/admin/session";
 import { TIME_ZONE } from "@/lib/termin/config";
 import { typeName } from "@/lib/termin/labels";
@@ -16,6 +18,8 @@ export const metadata: Metadata = { title: "Tag" };
 
 export default async function Page({ searchParams }: { searchParams: SearchParams }) {
   await requireUser();
+  const lang = await getLang();
+  const x = (s: string) => tr(lang, s);
   const sp = await searchParams;
   const requested = param(sp, "d");
   const now = today();
@@ -31,27 +35,27 @@ export default async function Page({ searchParams }: { searchParams: SearchParam
     if (p.kind === "termin") {
       const t = p.termin;
       return (
-        <Sheet key={`t${t.id}${p.from}`} title="Termin" className={`${styles.part} ${statusClass(t.status)}`} trigger={p.first ? <><strong>{time(t.start_utc)}–{time(t.end_utc)}</strong> {nameOf(t)} <span>{typeName(t.type, "de")}</span></> : <span>{nameOf(t)} (bis {time(t.end_utc)})</span>}>
-          <TerminDetails t={t} back={back} />
+        <Sheet key={`t${t.id}${p.from}`} lang={lang} title={x("Termin")} className={`${styles.part} ${statusClass(t.status)}`} trigger={p.first ? <><strong>{time(t.start_utc)}–{time(t.end_utc)}</strong> {nameOf(t, lang)} <span>{typeName(t.type, lang)}</span></> : <span>{nameOf(t, lang)} ({lang === "ru" ? "до" : "bis"} {time(t.end_utc)})</span>}>
+          <TerminDetails t={t} back={back} lang={lang} />
         </Sheet>
       );
     }
     if (p.kind === "block") {
       const b = p.block;
       return (
-        <Sheet key={`b${b.id}${p.from}`} title="Sperre" className={`${styles.part} ${styles.blockItem}`} trigger={p.first ? <><strong>{blockRange(b)}</strong> {blockLabel(b)} <span>{b.note}</span></> : <span>{blockLabel(b)}</span>}>
-          <BlockDetails b={b} back={back} />
+        <Sheet key={`b${b.id}${p.from}`} lang={lang} title={x("Sperre")} className={`${styles.part} ${styles.blockItem}`} trigger={p.first ? <><strong>{blockRange(b, lang)}</strong> {blockLabel(b, lang)} <span>{b.note}</span></> : <span>{blockLabel(b, lang)}</span>}>
+          <BlockDetails b={b} back={back} lang={lang} />
         </Sheet>
       );
     }
-    const label = p.kind === "pause" ? `${range} Mittagspause` : range;
+    const label = p.kind === "pause" ? `${range} ${x("Mittagspause")}` : range;
     // Vergangene Zeiten lassen sich nicht mehr belegen
     // Ende um Mitternacht zählt als 24:00; liegt das nächste Viertel schon morgen, ist heute vorbei
     const end = clock(p.to) === "00:00" ? "24:00" : clock(p.to);
     if (date < now || (date === now && (next.date !== date || end <= next.time))) return <span key={p.from} className={styles.gone}>{label}</span>;
     return (
-      <Sheet key={p.from} title={`${time(p.from)} Uhr`} className={`${styles.gap} ${p.kind === "pause" ? styles.pause : ""}`} label={`${label}: sperren oder Termin eintragen`} trigger={<><span>{label}</span><b aria-hidden="true">+</b></>}>
-        <SlotForms date={date} time={clock(p.from)} back={back} />
+      <Sheet key={p.from} lang={lang} title={lang === "ru" ? `${time(p.from)}` : `${time(p.from)} Uhr`} className={`${styles.gap} ${p.kind === "pause" ? styles.pause : ""}`} label={`${label}${x(": sperren oder Termin eintragen")}`} trigger={<><span>{label}</span><b aria-hidden="true">+</b></>}>
+        <SlotForms date={date} time={clock(p.from)} back={back} lang={lang} />
       </Sheet>
     );
   };
@@ -59,21 +63,21 @@ export default async function Page({ searchParams }: { searchParams: SearchParam
   return (
     <>
       <Message code={param(sp, "m")} />
-      <h1>{dayLong(noon(date))}</h1>
+      <h1>{dayLong(noon(date), lang)}</h1>
       <div className={styles.pager}>
-        <Link href={`/admin/tag?d=${addDays(date, -1)}`} prefetch={false}>‹ Vorheriger Tag</Link>
-        <Link href={`/admin/tag?d=${addDays(date, 1)}`} prefetch={false}>Nächster Tag ›</Link>
+        <Link href={`/admin/tag?d=${addDays(date, -1)}`} prefetch={false}>{x("‹ Vorheriger Tag")}</Link>
+        <Link href={`/admin/tag?d=${addDays(date, 1)}`} prefetch={false}>{x("Nächster Tag ›")}</Link>
       </div>
       <div className={styles.pager}>
-        <Link href={`/admin/woche?w=${mondayOf(date)}`} prefetch={false}>Zur Woche</Link>
-        <Link href={`/admin/tag?d=${date}${whole ? "" : "&ganz=1"}`} prefetch={false}>{whole ? "9–20 Uhr" : "Ganzer Tag"}</Link>
+        <Link href={`/admin/woche?w=${mondayOf(date)}`} prefetch={false}>{x("Zur Woche")}</Link>
+        <Link href={`/admin/tag?d=${date}${whole ? "" : "&ganz=1"}`} prefetch={false}>{whole ? x("9–20 Uhr") : x("Ganzer Tag")}</Link>
       </div>
       {date >= now && (
-        <Sheet title="Zeit sperren" trigger="Zeit sperren" className={styles.primary}>
-          <SlotForms date={date} time={date === now && next.date === now ? next.time : "09:00"} back={back} entry={false} />
+        <Sheet lang={lang} title={x("Zeit sperren")} trigger={x("Zeit sperren")} className={styles.primary}>
+          <SlotForms date={date} time={date === now && next.date === now ? next.time : "09:00"} back={back} entry={false} lang={lang} />
         </Sheet>
       )}
-      {view.closed && <p className={styles.empty}>Feiertag oder geschlossen: Die Website bietet an diesem Tag nichts an.</p>}
+      {view.closed && <p className={styles.empty}>{x("Feiertag oder geschlossen: Die Website bietet an diesem Tag nichts an.")}</p>}
       <div className={styles.hours}>
         {hours.map((h) => (
           <div key={h.label} className={styles.hour}>

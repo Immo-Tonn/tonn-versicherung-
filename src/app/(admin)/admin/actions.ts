@@ -1,7 +1,9 @@
 "use server";
 
+import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { after } from "next/server";
+import { isLang, LANG_COOKIE } from "@/lib/admin/lang";
 import { changePassword, completeRegistration, confirmEmailChange, login, logout, passwordProblem, requestEmailChange, requestPasswordReset, requestRegistration, resetPassword } from "@/lib/admin/auth";
 import { assertSameOrigin, clearSessionCookie, requestIp, requireAction, sessionToken, setSessionCookie } from "@/lib/admin/session";
 import { hasSubscription, removeSubscription, saveSubscription } from "@/lib/push/push";
@@ -17,6 +19,17 @@ const back = (f: FormData) => {
   return /^\/admin\/(woche(\?w=\d{4}-\d{2}-\d{2})?|tag\?d=\d{4}-\d{2}-\d{2}(&ganz=1)?|termine(\?f=(heute|woche|vergangen))?|abwesenheit)$/.test(target) ? target : "/admin/woche";
 };
 const withMessage = (path: string, code: string) => `${path}${path.includes("?") ? "&" : "?"}m=${code}`;
+
+// Sprache wählen: Cookie setzen und zur selben Seite zurück (nur Pfade im internen Bereich; Meldungen aus der Adresse entfallen).
+export async function langAction(f: FormData) {
+  await assertSameOrigin();
+  const lang = text(f, "lang");
+  if (isLang(lang)) (await cookies()).set(LANG_COOKIE, lang, { sameSite: "lax", path: "/admin", maxAge: 365 * 24 * 3600 });
+  const url = new URL(text(f, "pfad") || "/admin/woche", "http://x");
+  url.searchParams.delete("m");
+  redirect(pathOk(url.pathname + url.search));
+}
+const pathOk = (p: string) => (/^\/admin(\/[a-z-]+)?(\?[\w=&%.~-]*)?$/.test(p) ? p : "/admin/woche");
 
 export async function loginAction(f: FormData) {
   await assertSameOrigin();
