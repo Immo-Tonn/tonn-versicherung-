@@ -93,8 +93,8 @@ export const TERMIN_CONFIG = {
   bufferMinutes: 15,
   /** frühestens in so vielen Stunden */
   minLeadHours: 24,
-  /** höchstens so viele Tage im Voraus (3 Monate) */
-  maxDaysAhead: 92,
+  /** höchstens so viele Tage im Voraus (4 Monate) */
+  maxDaysAhead: 123,
   /** Erinnerung an den Kunden: am Tag vor dem Termin zu dieser Uhrzeit (deutsche Ortszeit) */
   reminderTime: "09:00",
   /** Sammelmail an Andreas Tonn: am Vorabend um diese Uhrzeit (Termine von morgen) … */
