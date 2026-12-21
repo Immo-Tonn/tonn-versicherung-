@@ -76,6 +76,11 @@ export const TERMIN_CONFIG = {
   maxDaysAhead: 92,
   /** Erinnerung an den Kunden: am Tag vor dem Termin zu dieser Uhrzeit (deutsche Ortszeit) */
   reminderTime: "09:00",
+  /** Sammelmail an Andreas Tonn: am Vorabend um diese Uhrzeit (Termine von morgen) … */
+  digestEveningTime: "17:00",
+  /** … und am Tag selbst um diese Uhrzeit (Termine von heute); nachgeholt nur bis zur Uhrzeit "digestMorningUntil" (deutsche Ortszeit) */
+  digestMorningTime: "08:00",
+  digestMorningUntil: "13:00",
   /** Aufbewahrung der Anfragen in Monaten (ab Termin- bzw. Anfragedatum, je nachdem, was später ist), danach automatische Löschung */
   retentionMonths: 12,
   /** höchstens so viele gleichzeitig offene Reservierungen je E-Mail-Adresse und je IP-Adresse */

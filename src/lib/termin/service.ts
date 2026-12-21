@@ -1,12 +1,12 @@
 // Ablauf der Terminbuchung: Slots, Reservierung, Bestätigung durch den Kunden, Absage/Verschiebung, Erinnerungen, Aufräumen. Keine Personendaten in Logs oder URLs.
 import { MEETING_TYPES, BLOCKED_DATES, TERMIN_CONFIG, TIME_ZONE, type MeetingType } from "./config.ts";
 import { readSettings } from "./settings.ts";
-import { mailCancelled, mailConfirmed, mailOfficeCancelled, mailOwnCancel, mailPleaseConfirm, mailReminder, mailReschedule, mailToOffice, SITE } from "./mails.ts";
+import { mailCancelled, mailDigest, mailConfirmed, mailOfficeCancelled, mailOwnCancel, mailPleaseConfirm, mailReminder, mailReschedule, mailToOffice, SITE } from "./mails.ts";
 import { sendMail } from "./mail.ts";
 import { DEFAULT_MANUAL_MINUTES, MANUAL_MINUTES } from "./minutes.ts";
 import { notifyAdmins } from "../push/push.ts";
 import { availableSlots, daySlotGrid, addDays, isDate, isSlotAvailable, isTime, utcToZoned, zonedToUtc, type SlotConfig } from "./slots.ts";
-import { busyIntervals, cancelByCustomer, cancelTermin, claimReminder, confirmHold, releaseReminder, createManual, createTermin, getDb, deleteTermin, dueReminders, expireHolds, getTermin, markSent, purgeOld, unsentMails, type ConfirmState, type Termin } from "./store.ts";
+import { busyIntervals, cancelByCustomer, cancelTermin, claimDigest, claimReminder, confirmHold, listTermine, releaseDigest, releaseReminder, createManual, createTermin, getDb, deleteTermin, dueReminders, expireHolds, getTermin, markSent, purgeOld, unsentMails, type ConfirmState, type Termin } from "./store.ts";
 import { createToken, fingerprint, verifyToken } from "./token.ts";
 import { validateBooking, type BookingErrors, type BookingInput } from "./validate.ts";
 
@@ -215,8 +215,29 @@ export async function decideByToken(token: string, note: string, now = Date.now(
   return { ok: true, status };
 }
 
+/**
+ * Sammelmail an Andreas Tonn: um 17:00 die Termine von morgen, um 08:00 die Termine von heute (bestätigte Termine, auch von Hand eingetragene).
+ * Ohne Termine wird nichts gesendet. Je Art und Tag genau einmal; verpasste Läufe werden nur im Zeitfenster nachgeholt.
+ */
+export async function sendDigests(now = Date.now()): Promise<number> {
+  const { date, time } = utcToZoned(now, TIME_ZONE);
+  const jobs: { kind: "abend" | "morgen"; target: string }[] = [];
+  if (time >= TERMIN_CONFIG.digestEveningTime) jobs.push({ kind: "abend", target: addDays(date, 1) });
+  if (time >= TERMIN_CONFIG.digestMorningTime && time < TERMIN_CONFIG.digestMorningUntil) jobs.push({ kind: "morgen", target: date });
+  let sent = 0;
+  for (const { kind, target } of jobs) {
+    const key = `${kind}-${target}`;
+    if (!claimDigest(key, now)) continue; // schon gesendet (oder geprüft: ohne Termine bleibt der Tag leer)
+    const termine = listTermine(zonedToUtc(target, "00:00", TIME_ZONE), zonedToUtc(addDays(target, 1), "00:00", TIME_ZONE), now).filter((t) => t.status === "bestaetigt");
+    if (!termine.length) continue;
+    if (await sendMail(mailDigest(kind, target, termine))) sent++;
+    else releaseDigest(key);
+  }
+  return sent;
+}
+
 /** Periodische Wartung: abgelaufene Reservierungen, nicht versendete E-Mails, Erinnerungen (am Vortag ab 09:00), Löschung nach Aufbewahrungsfrist. */
-export async function runMaintenance(now = Date.now()): Promise<{ expired: number; reminded: number; purged: number }> {
+export async function runMaintenance(now = Date.now()): Promise<{ expired: number; reminded: number; digests: number; purged: number }> {
   const expired = expireHolds(now);
   for (const t of unsentMails(now)) await sendPendingMails(t);
   let reminded = 0;
@@ -225,5 +246,6 @@ export async function runMaintenance(now = Date.now()): Promise<{ expired: numbe
     if (await sendMail(mailReminder(t))) reminded++;
     else releaseReminder(t.id);
   }
-  return { expired, reminded, purged: purgeOld(now) };
+  const digests = await sendDigests(now);
+  return { expired, reminded, digests, purged: purgeOld(now) };
 }

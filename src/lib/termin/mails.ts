@@ -213,3 +213,22 @@ export function mailOfficeCancelled(t: Termin): Mail {
   ];
   return { ...wrap(OFFICE.email, `Termin abgesagt: ${typeName(t.type, "de")}, ${whenText(t.start_utc, "de")}`, text), replyTo: t.email || OFFICE.email };
 }
+
+// ---- Sammelmail an Andreas Tonn: Termine von morgen (Vorabend) oder von heute (früh) ----
+export function mailDigest(kind: "abend" | "morgen", date: string, termine: Termin[]): Mail {
+  const day = new Intl.DateTimeFormat("de-DE", { timeZone: "UTC", weekday: "long", day: "2-digit", month: "long" }).format(Date.parse(`${date}T12:00:00Z`));
+  const clock = (ms: number) => new Intl.DateTimeFormat("de-DE", { timeZone: TIME_ZONE, hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(new Date(ms));
+  const count = termine.length === 1 ? "1 Termin" : `${termine.length} Termine`;
+  const title = kind === "abend" ? `Ihre Termine morgen, ${day}` : `Ihre Termine heute, ${day}`;
+  const link = `${SITE}/admin/tag?d=${date}`;
+  const lines = termine.map((t) => {
+    const parts = [t.name || "Ohne Name", typeName(t.type, "de"), t.phone, t.email].filter(Boolean);
+    return { head: `${clock(t.start_utc)}–${clock(t.end_utc)} Uhr`, body: parts.join(" · "), note: t.comment };
+  });
+  const text = [title, `${count}:`, "", ...lines.map((l) => `${l.head}  ${l.body}${l.note ? `\n    Notiz: ${l.note}` : ""}`), "", `Tag im internen Bereich öffnen: ${link}`].join("\n");
+  const html =
+    `<div style="font-family:Arial,sans-serif;font-size:14px;color:#0b2540"><p><strong>${esc(title)}</strong> (${esc(count)})</p>` +
+    `<table cellpadding="6" style="font-size:14px">${lines.map((l) => `<tr><td valign="top" style="white-space:nowrap"><strong>${esc(l.head)}</strong></td><td>${esc(l.body)}${l.note ? `<br><span style="color:#5a6b7d">Notiz: ${esc(l.note)}</span>` : ""}</td></tr>`).join("")}</table>` +
+    `<p><a href="${esc(link)}">Tag im internen Bereich öffnen</a></p></div>`;
+  return { to: OFFICE.email, subject: `${kind === "abend" ? "Termine morgen" : "Termine heute"}: ${count}, ${day}`, text, html };
+}

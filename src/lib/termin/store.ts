@@ -257,6 +257,16 @@ export function dueReminders(now = Date.now()): Termin[] {
   return rows.map(toTermin).filter((t) => reminderAt(t.start_utc) <= now);
 }
 
+/** Sammelmail an Andreas Tonn für sich beanspruchen (je Art und Tag genau einmal, atomar). */
+export function claimDigest(key: string, now = Date.now()): boolean {
+  return Number(open().prepare("INSERT OR IGNORE INTO setting (key, value) VALUES (?, ?)").run(`digest:${key}`, String(now)).changes) === 1;
+}
+
+/** Versand der Sammelmail fehlgeschlagen: beim nächsten Lauf erneut versuchen */
+export function releaseDigest(key: string) {
+  open().prepare("DELETE FROM setting WHERE key = ?").run(`digest:${key}`);
+}
+
 /** Erinnerung vor dem Versand für sich beanspruchen (eine Anweisung, also atomar): nur ein Lauf bzw. eine Instanz bekommt true. */
 export function claimReminder(id: string, now = Date.now()): boolean {
   const r = open().prepare("UPDATE termin SET reminder_sent = 1 WHERE id = ? AND reminder_sent = 0 AND status = 'bestaetigt' AND start_utc > ?").run(id, now);
