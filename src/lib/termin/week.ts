@@ -22,13 +22,17 @@ export const mondayOf = (date: string) => addDays(date, -((weekday(date) + 6) % 
 /** Kommende Termine (bestätigt und noch wartend) */
 export const upcomingTermine = (now = Date.now()) => listTermine(now, now + 400 * 86_400_000, now);
 
-export const TERMINE_FILTERS = ["heute", "woche", "alle", "vergangen"] as const;
+export const TERMINE_FILTERS = ["heute", "woche", "monat", "alle", "vergangen"] as const;
 export type TermineFilter = (typeof TERMINE_FILTERS)[number];
 
-/** Auswahl der Liste "Termine": heute, diese Woche (Mo–So), alle kommenden oder vergangene (neueste zuerst). */
+/** Tage der Ansicht "Nächste 30 Tage" (heute eingeschlossen) */
+export const MONTH_AHEAD_DAYS = 30;
+
+/** Auswahl der Liste "Termine": heute, diese Woche (Mo–So), die nächsten 30 Tage, alle kommenden oder vergangene (neueste zuerst). */
 export function filterTermine(filter: TermineFilter, now = Date.now()): Termin[] {
   if (filter === "vergangen") return listPast(now);
   if (filter === "alle") return upcomingTermine(now);
+  if (filter === "monat") return listTermine(at(today(now), "00:00"), at(addDays(today(now), MONTH_AHEAD_DAYS), "00:00"), now);
   const date = today(now);
   const from = filter === "heute" ? date : mondayOf(date);
   return listTermine(at(from, "00:00"), at(addDays(from, filter === "heute" ? 1 : 7), "00:00"), now);

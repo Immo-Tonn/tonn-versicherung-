@@ -167,3 +167,5 @@ summary.secondary::-webkit-details-marker, summary.danger::-webkit-details-marke
 .slimRow .open { min-height: 32px; padding: 0 10px; font-size: 13px; border-color: transparent; background: transparent; }
 .dayRow { scroll-margin-top: 72px; }
 @media (max-width: 520px) { .brand { justify-content: flex-start; } }
+
+.body .dayNone { margin: 4px 0 0; font-size: 14px; color: var(--text-muted); }

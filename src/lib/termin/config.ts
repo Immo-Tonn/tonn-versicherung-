@@ -62,6 +62,27 @@ export const BLOCKED_DATES: string[] = [
   "2027-12-31",
 ];
 
+/** Namen der gesperrten Feiertage für die Anzeige im internen Bereich (Tage ohne Eintrag gelten als "geschlossen"). */
+export const HOLIDAY_NAMES: Record<string, { de: string; ru: string }> = {
+  "2026-12-24": { de: "Heiligabend", ru: "Сочельник" },
+  "2026-12-25": { de: "1. Weihnachtstag", ru: "Рождество (1-й день)" },
+  "2026-12-26": { de: "2. Weihnachtstag", ru: "Рождество (2-й день)" },
+  "2026-12-31": { de: "Silvester", ru: "Новый год (канун)" },
+  "2027-01-01": { de: "Neujahr", ru: "Новый год" },
+  "2027-03-26": { de: "Karfreitag", ru: "Страстная пятница" },
+  "2027-03-29": { de: "Ostermontag", ru: "Пасхальный понедельник" },
+  "2027-05-01": { de: "Tag der Arbeit", ru: "День труда" },
+  "2027-05-06": { de: "Christi Himmelfahrt", ru: "Вознесение" },
+  "2027-05-17": { de: "Pfingstmontag", ru: "Духов день (понедельник)" },
+  "2027-05-27": { de: "Fronleichnam", ru: "Праздник Тела Христова" },
+  "2027-10-03": { de: "Tag der Deutschen Einheit", ru: "День немецкого единства" },
+  "2027-11-01": { de: "Allerheiligen", ru: "День всех святых" },
+  "2027-12-24": { de: "Heiligabend", ru: "Сочельник" },
+  "2027-12-25": { de: "1. Weihnachtstag", ru: "Рождество (1-й день)" },
+  "2027-12-26": { de: "2. Weihnachtstag", ru: "Рождество (2-й день)" },
+  "2027-12-31": { de: "Silvester", ru: "Новый год (канун)" },
+};
+
 /** So lange (Minuten) ist ein Zeitraum nach dem Absenden reserviert; in dieser Zeit muss der Kunde den Link in seiner E-Mail anklicken. */
 export const HOLD_MINUTES = 30;
 

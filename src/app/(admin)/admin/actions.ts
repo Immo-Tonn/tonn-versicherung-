@@ -16,7 +16,7 @@ import { getDb } from "@/lib/termin/store";
 const text = (f: FormData, name: string) => String(f.get(name) ?? "");
 const back = (f: FormData) => {
   const target = text(f, "zurueck");
-  return /^\/admin\/(woche(\?w=\d{4}-\d{2}-\d{2})?|tag\?d=\d{4}-\d{2}-\d{2}(&ganz=1)?|termine(\?f=(heute|woche|vergangen))?|abwesenheit)$/.test(target) ? target : "/admin/woche";
+  return /^\/admin\/(woche(\?w=\d{4}-\d{2}-\d{2})?|tag\?d=\d{4}-\d{2}-\d{2}(&ganz=1)?|termine(\?f=(heute|woche|alle|vergangen))?|abwesenheit)$/.test(target) ? target : "/admin/woche";
 };
 const withMessage = (path: string, code: string) => `${path}${path.includes("?") ? "&" : "?"}m=${code}`;
 
