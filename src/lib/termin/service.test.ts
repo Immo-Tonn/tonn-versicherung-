@@ -15,7 +15,7 @@ const { createToken, verifyToken } = await import("./token.ts");
 const { HOLD_MINUTES, MEETING_TYPES } = await import("./config.ts");
 
 const TZ = "Europe/Berlin";
-const OFFICE = "andreas@tonn-versicherung.de";
+const OFFICE = "tonn_andreas@web.de";
 const MIN = 60_000;
 const now = zonedToUtc("2027-01-04", "09:00", TZ);
 const base = { type: "kurz", date: "2027-01-12", time: "10:00", name: "Erika Muster", phone: "+49 251 123456", email: "erika@example.org", comment: "", privacy: true, locale: "de" };

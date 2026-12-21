@@ -52,7 +52,7 @@ test("Absage macht den Zeitraum wieder buchbar, informiert Kunde und Büro und w
   assert.equal(only().status, "abgesagt");
   assert.equal(only().cancelled_by, "kunde");
   assert.ok(service.getSlots("kurz", now)!.days[day].includes("10:00"));
-  assert.deepEqual(outbox().map((m) => m.to).sort(), ["andreas@tonn-versicherung.de", "e@example.org"]);
+  assert.deepEqual(outbox().map((m) => m.to).sort(), ["e@example.org", "tonn_andreas@web.de"]);
   const customer = outbox().find((m) => m.to === "e@example.org")!;
   assert.match(customer.subject, /Absage ist eingegangen/);
   assert.match(customer.text, /\/termin\n/);
