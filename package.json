@@ -11,7 +11,7 @@
     "check:i18n": "node scripts/check-i18n.mjs",
     "preview:i18n": "node scripts/i18n-preview-prod.mjs",
     "indexnow": "node scripts/indexnow.mjs",
-    "test:contact": "node --experimental-strip-types --no-warnings --test src/lib/contact/*.test.ts"
+    "test:contact": "node --experimental-strip-types --no-warnings --test src/lib/contact/*.test.ts src/lib/visit/*.test.ts"
   },
   "dependencies": {
     "next": "^16.3.8",

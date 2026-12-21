@@ -2,6 +2,7 @@ import BackToTop from "@/components/ui/BackToTop/BackToTop";
 import CallFab from "@/components/ui/CallButton/CallFab";
 import AdsTracking from "@/components/consent/AdsTracking";
 import GoogleAnalytics from "@/components/consent/GoogleAnalytics";
+import VisitNotifier from "@/components/visit/VisitNotifier";
 import Usercentrics from "@/components/consent/Usercentrics";
 import JsonLd from "@/components/seo/JsonLd";
 import ScrollReveal from "@/components/ui/ScrollReveal/ScrollReveal";
@@ -26,6 +27,7 @@ export default function LocalizedShell({ locale, children }: { locale: Exclude<L
       <CallFab label={getDictionary(locale).header.call} ariaLabel={getDictionary(locale).header.callAria} />
       <BackToTop label={getDictionary(locale).common.backToTop} />
       <GoogleAnalytics />
+      <VisitNotifier />
       <ScrollReveal />
       <AdsTracking />
       <Usercentrics locale={locale} />

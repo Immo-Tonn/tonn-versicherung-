@@ -6,6 +6,7 @@ import CallFab from "@/components/ui/CallButton/CallFab";
 import { getDictionary } from "@/i18n/dictionaries";
 import AdsTracking from "@/components/consent/AdsTracking";
 import GoogleAnalytics from "@/components/consent/GoogleAnalytics";
+import VisitNotifier from "@/components/visit/VisitNotifier";
 import Usercentrics from "@/components/consent/Usercentrics";
 import Footer from "@/components/layout/Footer/Footer";
 import Header from "@/components/layout/Header/Header";
@@ -50,6 +51,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <CallFab label={getDictionary("de").header.call} ariaLabel={getDictionary("de").header.callAria} />
         <BackToTop label={getDictionary("de").common.backToTop} />
         <GoogleAnalytics />
+        <VisitNotifier />
         <ScrollReveal />
         <AdsTracking />
         <Usercentrics locale={"de"} />

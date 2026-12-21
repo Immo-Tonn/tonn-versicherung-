@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
 import { LIMITS, validate, type ContactInput } from "@/app/(de)/kontakt/_lib/schema";
+import { parseContactContext } from "@/lib/contact/context";
 import { buildContactMail, LOCALE_LABELS, type RequestLocale } from "@/lib/contact/mail";
+import { notifyLead } from "@/lib/visit/lead";
 
 /** Empfänger ist fest auf dem Server hinterlegt und kommt nie aus dem Browser. */
 const RECIPIENT = "andreas@tonn-versicherung.de";
@@ -83,5 +85,8 @@ export async function POST(req: Request) {
     console.error("[contact] Mail-Dienst nicht erreichbar");
     return NextResponse.json({ ok: false, error: "send_failed" }, { status: 502 });
   }
+  // Meldung an das Team (Telegram): nur Thema und Herkunft aus festen Listen, nie Name, Kontaktdaten oder Nachricht. Ein Fehler hier ändert nichts am Ergebnis.
+  const ctx = parseContactContext(body.context as Record<string, unknown> | undefined);
+  void notifyLead({ kind: "kontakt", topic: input.topic, intent: ctx.intent, city: ctx.city, source: ctx.source, locale });
   return NextResponse.json({ ok: true });
 }
