@@ -1,17 +1,18 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { USERCENTRICS_ANALYTICS_SERVICE_ID, USERCENTRICS_ENABLED, USERCENTRICS_MAPS_SERVICE_ID } from "@/lib/usercentrics";
+import { USERCENTRICS_ANALYTICS_SERVICE_ID, USERCENTRICS_ENABLED, USERCENTRICS_MAPS_SERVICE_ID, USERCENTRICS_VISITS_SERVICE_ID } from "@/lib/usercentrics";
 
 /**
  * Einwilligung (TDDDG § 25): Google Analytics und Google Maps werden nur nach Zustimmung geladen.
  * Die Auswahl wird lokal im Browser gespeichert (technisch erforderlich, Nachweis der Einwilligung).
  */
-export type Consent = { analytics: boolean; maps: boolean; decided: boolean };
+/** visits = Dienst "Besuchsstatistik" (Besuchsmeldung an das Team); nur mit Usercentrics wählbar, im alten Banner immer aus. */
+export type Consent = { analytics: boolean; maps: boolean; visits: boolean; decided: boolean };
 
 const KEY = "tonn-consent-v1";
 const EVENT = "tonn-consent-change";
-const EMPTY: Consent = { analytics: false, maps: false, decided: false };
+const EMPTY: Consent = { analytics: false, maps: false, visits: false, decided: false };
 
 let cache: { raw: string | null; value: Consent } | null = null;
 
@@ -41,8 +42,9 @@ export async function syncFromUsercentrics() {
   const { services } = await cmp.getConsentDetails();
   const maps = services[USERCENTRICS_MAPS_SERVICE_ID]?.consent.given === true;
   const analytics = services[USERCENTRICS_ANALYTICS_SERVICE_ID]?.consent.given === true;
-  if (provider.decided && provider.maps === maps && provider.analytics === analytics) return;
-  provider = { analytics, maps, decided: true };
+  const visits = services[USERCENTRICS_VISITS_SERVICE_ID]?.consent.given === true;
+  if (provider.decided && provider.maps === maps && provider.analytics === analytics && provider.visits === visits) return;
+  provider = { analytics, maps, visits, decided: true };
   window.dispatchEvent(new Event(EVENT));
 }
 
@@ -59,7 +61,7 @@ function read(): Consent {
   if (raw) {
     try {
       const p = JSON.parse(raw) as Partial<Consent>;
-      value = { analytics: p.analytics === true, maps: p.maps === true, decided: p.decided === true };
+      value = { analytics: p.analytics === true, maps: p.maps === true, visits: false, decided: p.decided === true };
     } catch {
       value = EMPTY;
     }
