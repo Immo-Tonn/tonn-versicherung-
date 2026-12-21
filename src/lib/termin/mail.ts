@@ -2,7 +2,7 @@
 // Testschutz: Außerhalb von Production (und mit TERMIN_MAIL_MODE=test) wird NICHTS versendet, die Nachrichten landen nur in einem Zwischenspeicher
 // (globalThis.__terminOutbox). Mit TERMIN_TEST_RECIPIENT gehen alle Nachrichten (auch in Production) ausschließlich an diese Adresse.
 
-export type Mail = { to: string; subject: string; text: string; html?: string; replyTo?: string; attachments?: { filename: string; content: string; contentType?: string }[] };
+export type Mail = { to: string; subject: string; text: string; html?: string; replyTo?: string; cc?: string[]; attachments?: { filename: string; content: string; contentType?: string }[] };
 
 type Outbox = Mail[];
 const g = globalThis as unknown as { __terminOutbox?: Outbox };
@@ -13,6 +13,12 @@ export const mailMode = (): "test" | "live" => {
   if (m === "live" || m === "test") return m;
   return process.env.NODE_ENV === "production" ? "live" : "test";
 };
+
+/** Kopie der Büro-Mails (Neuer Termin, Absage): Adressen aus TERMIN_NOTIFY_CC, durch Komma getrennt. Steht nicht im Code. */
+export function officeCc(): string[] | undefined {
+  const list = (process.env.TERMIN_NOTIFY_CC ?? "").split(",").map((a) => a.trim()).filter((a) => /^[^\s@,]+@[^\s@,]+\.[^\s@,]+$/.test(a));
+  return list.length ? list : undefined;
+}
 
 export async function sendMail(mail: Mail): Promise<boolean> {
   if (mailMode() === "test") {
@@ -33,6 +39,7 @@ export async function sendMail(mail: Mail): Promise<boolean> {
       body: JSON.stringify({
         from,
         to: [override || mail.to],
+        ...(!override && mail.cc?.length ? { cc: mail.cc } : {}),
         ...(mail.replyTo ? { reply_to: mail.replyTo } : {}),
         subject: override ? `[TEST] ${mail.subject}` : mail.subject,
         text: mail.text,

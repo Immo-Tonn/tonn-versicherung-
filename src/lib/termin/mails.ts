@@ -2,7 +2,7 @@
 import { buildIcs } from "./ics.ts";
 import { typeName, type L } from "./labels.ts";
 import { TIME_ZONE } from "./config.ts";
-import type { Mail } from "./mail.ts";
+import { officeCc, type Mail } from "./mail.ts";
 import type { Termin } from "./store.ts";
 import { createToken } from "./token.ts";
 
@@ -43,7 +43,7 @@ export function mailToOffice(t: Termin, links: { verschieben: string; absagen: s
     `<div style="font-family:Arial,sans-serif;font-size:14px;color:#0b2540"><p><strong>Neuer Termin über die Website</strong></p>` +
     `<table cellpadding="6" style="font-size:14px">${rows.map(([k, v]) => `<tr><td valign="top"><strong>${esc(k)}</strong></td><td>${esc(v).replace(/\n/g, "<br>")}</td></tr>`).join("")}</table>` +
     `<p style="margin-top:18px">${esc(info)}</p><p>${button(links.verschieben, "Verschieben", "#0b2540")}${button(links.absagen, "Absagen", "#8a2230")}</p></div>`;
-  return { to: OFFICE.email, subject: `Neuer Termin: ${typeName(t.type, "de")}, ${whenText(t.start_utc, "de")}`, text, html, replyTo: t.email };
+  return { to: OFFICE.email, subject: `Neuer Termin: ${typeName(t.type, "de")}, ${whenText(t.start_utc, "de")}`, text, html, replyTo: t.email, cc: officeCc() };
 }
 
 // ---- E-Mails an den Kunden ----
@@ -211,7 +211,7 @@ export function mailOfficeCancelled(t: Termin): Mail {
     "Der Kunde hat den Termin abgesagt. Der Zeitraum ist wieder buchbar; Sie müssen nichts tun.",
     [`Termin: ${whenText(t.start_utc, "de")}`, `Art: ${typeName(t.type, "de")}`, `Name: ${t.name || "–"}`, `Telefon: ${t.phone || "–"}`, `E-Mail: ${t.email || "–"}`].join("\n"),
   ];
-  return { ...wrap(OFFICE.email, `Termin abgesagt: ${typeName(t.type, "de")}, ${whenText(t.start_utc, "de")}`, text), replyTo: t.email || OFFICE.email };
+  return { ...wrap(OFFICE.email, `Termin abgesagt: ${typeName(t.type, "de")}, ${whenText(t.start_utc, "de")}`, text), replyTo: t.email || OFFICE.email, cc: officeCc() };
 }
 
 // ---- Sammelmail an Andreas Tonn: Termine von morgen (Vorabend) oder von heute (früh) ----
