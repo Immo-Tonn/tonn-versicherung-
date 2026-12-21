@@ -8,6 +8,8 @@ import { createToken } from "./token.ts";
 
 export const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? "https://tonn-versicherung.de";
 const OFFICE = { phone: "0251 62560763", mobile: "0174 3454419", email: "andreas@tonn-versicherung.de", address: "Sessendrupweg 54, 48161 Münster" };
+/** Postfach, in dem Andreas Tonn die Büro-Mails erhält (Neuer Termin, Absage, Tagesübersicht). Antworten der Kunden und der Organisator der Kalenderdatei bleiben bei OFFICE.email. */
+const INBOX = "tonn_andreas@web.de";
 const LOCALE: Record<L, string> = { de: "de-DE", en: "en-GB", ru: "ru-RU" };
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
@@ -43,7 +45,7 @@ export function mailToOffice(t: Termin, links: { verschieben: string; absagen: s
     `<div style="font-family:Arial,sans-serif;font-size:14px;color:#0b2540"><p><strong>Neuer Termin über die Website</strong></p>` +
     `<table cellpadding="6" style="font-size:14px">${rows.map(([k, v]) => `<tr><td valign="top"><strong>${esc(k)}</strong></td><td>${esc(v).replace(/\n/g, "<br>")}</td></tr>`).join("")}</table>` +
     `<p style="margin-top:18px">${esc(info)}</p><p>${button(links.verschieben, "Verschieben", "#0b2540")}${button(links.absagen, "Absagen", "#8a2230")}</p></div>`;
-  return { to: OFFICE.email, subject: `Neuer Termin: ${typeName(t.type, "de")}, ${whenText(t.start_utc, "de")}`, text, html, replyTo: t.email, cc: officeCc() };
+  return { to: INBOX, subject: `Neuer Termin: ${typeName(t.type, "de")}, ${whenText(t.start_utc, "de")}`, text, html, replyTo: t.email, cc: officeCc() };
 }
 
 // ---- E-Mails an den Kunden ----
@@ -211,7 +213,7 @@ export function mailOfficeCancelled(t: Termin): Mail {
     "Der Kunde hat den Termin abgesagt. Der Zeitraum ist wieder buchbar; Sie müssen nichts tun.",
     [`Termin: ${whenText(t.start_utc, "de")}`, `Art: ${typeName(t.type, "de")}`, `Name: ${t.name || "–"}`, `Telefon: ${t.phone || "–"}`, `E-Mail: ${t.email || "–"}`].join("\n"),
   ];
-  return { ...wrap(OFFICE.email, `Termin abgesagt: ${typeName(t.type, "de")}, ${whenText(t.start_utc, "de")}`, text), replyTo: t.email || OFFICE.email, cc: officeCc() };
+  return { ...wrap(INBOX, `Termin abgesagt: ${typeName(t.type, "de")}, ${whenText(t.start_utc, "de")}`, text), replyTo: t.email || OFFICE.email, cc: officeCc() };
 }
 
 // ---- Sammelmail an Andreas Tonn: Termine von morgen (Vorabend) oder von heute (früh) ----
@@ -230,5 +232,5 @@ export function mailDigest(kind: "abend" | "morgen", date: string, termine: Term
     `<div style="font-family:Arial,sans-serif;font-size:14px;color:#0b2540"><p><strong>${esc(title)}</strong> (${esc(count)})</p>` +
     `<table cellpadding="6" style="font-size:14px">${lines.map((l) => `<tr><td valign="top" style="white-space:nowrap"><strong>${esc(l.head)}</strong></td><td>${esc(l.body)}${l.note ? `<br><span style="color:#5a6b7d">Notiz: ${esc(l.note)}</span>` : ""}</td></tr>`).join("")}</table>` +
     `<p><a href="${esc(link)}">Tag im internen Bereich öffnen</a></p></div>`;
-  return { to: OFFICE.email, subject: `${kind === "abend" ? "Termine morgen" : "Termine heute"}: ${count}, ${day}`, text, html };
+  return { to: INBOX, subject: `${kind === "abend" ? "Termine morgen" : "Termine heute"}: ${count}, ${day}`, text, html };
 }

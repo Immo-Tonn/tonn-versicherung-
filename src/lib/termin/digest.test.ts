@@ -35,7 +35,7 @@ test("17:00 am Vortag: Termine von morgen, einmal; vorher nichts", async () => {
   assert.equal(await service.sendDigests(at("2027-01-11", "17:00")), 1);
   assert.equal(outbox().length, 1);
   const m = outbox()[0];
-  assert.equal(m.to, "andreas@tonn-versicherung.de");
+  assert.equal(m.to, "tonn_andreas@web.de");
   assert.match(m.subject, /Termine morgen: 2 Termine/);
   assert.ok(m.text.includes("10:00–10:45 Uhr") && m.text.includes("14:30–15:15 Uhr"));
   assert.ok(m.text.includes("Erika Muster") && m.text.includes("Notiz: Unterlagen mitbringen"));
