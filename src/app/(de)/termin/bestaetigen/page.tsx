@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Container from "@/components/ui/Container/Container";
+import Icon from "@/components/ui/Icon/Icon";
 import AutoConfirm from "@/components/termin/AutoConfirm";
-import styles from "@/components/termin/Termin.module.css";
+import styles from "@/app/(de)/kontakt/danke/Danke.module.css";
 import { terminDe } from "@/i18n/content/termin.de";
 import { terminEn } from "@/i18n/content/termin.en";
 import { terminRu } from "@/i18n/content/termin.ru";
@@ -31,22 +31,40 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
   // abgelaufen oder inzwischen anderweitig vergeben: dieselbe Seite mit der Bitte, neu zu wählen
   const view = state === "ok" ? c.ok : state === "already" ? c.already : state === "expired" || state === "taken" ? c.expired : state === "inactive" ? c.inactive : state === "rate" ? c.rate : state === "pending" ? c.pending : c.invalid;
 
+  const success = state === "ok" || state === "already";
+  const home = l === "de" ? "/" : `/${l}`;
+
+  // Gleiche Gestaltung wie die „Danke“-Seiten: ruhige Fläche, gezeichneter Haken bei Erfolg, große Überschrift, ein klarer Weg weiter
   return (
-    <section className={styles.actionPage} lang={l}>
-      <Container>
-        <div className={styles.actionBox}>
-          <h1>{view.title}</h1>
-          <p>{view.text}</p>
+    <section className={styles.page} lang={l} aria-labelledby="confirm-title">
+      <div className={styles.inner}>
+        {success && (
+          <svg className={styles.check} viewBox="0 0 80 80" aria-hidden="true" focusable="false">
+            <circle className={styles.glow} cx="40" cy="40" r="38" />
+            <circle className={styles.circle} cx="40" cy="40" r="34" pathLength="1" />
+            <path className={styles.tick} d="M25.500 41.500 L35.500 51 L55 30" pathLength="1" />
+          </svg>
+        )}
+        <div className={styles.text}>
+          <h1 id="confirm-title" className={styles.title}>
+            {view.title}
+          </h1>
+          <p className={styles.lead}>{view.text}</p>
           {state === "pending" && <AutoConfirm token={token} label={c.button} />}
           {["expired", "taken", "inactive", "invalid"].includes(state) && (
-            <p>
-              <Link className={styles.actionBtn} href={bookingPath}>
-                {c.again}
-              </Link>
-            </p>
+            <Link className={styles.link} href={bookingPath}>
+              {c.again}
+              <Icon name="arrow" size={20} strokeWidth={1.6} />
+            </Link>
+          )}
+          {success && (
+            <Link className={styles.link} href={home}>
+              {CONTENT[l].danke.home}
+              <Icon name="arrow" size={20} strokeWidth={1.6} />
+            </Link>
           )}
         </div>
-      </Container>
+      </div>
     </section>
   );
 }
