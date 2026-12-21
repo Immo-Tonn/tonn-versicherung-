@@ -101,7 +101,7 @@ export default async function Page({ searchParams }: { searchParams: SearchParam
       ))}
       {filter === "monat" && blocks < MAX_BLOCKS && (
         <div className={styles.more}>
-          <Link className={styles.secondary} href={`/admin/termine?n=${blocks + 1}#mehr-${blocks}`} prefetch={false}>
+          <Link className={styles.primary} href={`/admin/termine?n=${blocks + 1}#mehr-${blocks}`} prefetch={false}>
             {x("Weitere 30 Tage anzeigen")}
           </Link>
         </div>
