@@ -1,11 +1,13 @@
 // Ablauf der Terminbuchung: Slots, Reservierung, Bestätigung durch den Kunden, Absage/Verschiebung, Erinnerungen, Aufräumen. Keine Personendaten in Logs oder URLs.
 import { MEETING_TYPES, BLOCKED_DATES, TERMIN_CONFIG, TIME_ZONE, type MeetingType } from "./config.ts";
 import { readSettings } from "./settings.ts";
-import { mailCancelled, mailDigest, mailConfirmed, mailOfficeCancelled, mailOwnCancel, mailPleaseConfirm, mailReminder, mailReschedule, mailToOffice, SITE } from "./mails.ts";
+import { whenText, mailCancelled, mailDigest, mailConfirmed, mailOfficeCancelled, mailOwnCancel, mailPleaseConfirm, mailReminder, mailReschedule, mailToOffice, SITE } from "./mails.ts";
 import { runBackup } from "./backup.ts";
 import { sendMail } from "./mail.ts";
 import { DEFAULT_MANUAL_MINUTES, MANUAL_MINUTES } from "./minutes.ts";
 import { notifyAdmins } from "../push/push.ts";
+import { notifyLead } from "../visit/lead.ts";
+import { typeName } from "./labels.ts";
 import { availableSlots, daySlotGrid, addDays, isDate, isSlotAvailable, isTime, utcToZoned, zonedToUtc, type SlotConfig } from "./slots.ts";
 import { busyIntervals, cancelByCustomer, cancelTermin, claimDigest, claimReminder, confirmHold, listTermine, releaseDigest, releaseReminder, createManual, createTermin, getDb, deleteTermin, dueReminders, expireHolds, getTermin, markSent, purgeOld, unsentMails, type ConfirmState, type Termin } from "./store.ts";
 import { createToken, fingerprint, verifyToken } from "./token.ts";
@@ -132,7 +134,9 @@ export async function confirmByToken(token: string, now = Date.now()): Promise<C
   const state = confirmHold(t.id, now);
   if (state === "ok") {
     const fresh = getTermin(t.id)!;
-    await Promise.all([sendPendingMails(fresh), notifyAdmins("confirmed", fresh)]); // E-Mail-Fehlschläge holt der Wartungslauf nach
+    // Telegram: nur Art und Zeit des Termins, kein Name und keine Kontaktdaten (die kommen per E-Mail)
+    const tg = notifyLead({ kind: "termin", type: typeName(fresh.type, "de"), when: whenText(fresh.start_utc, "de"), locale: fresh.ui_locale ?? undefined });
+    await Promise.all([sendPendingMails(fresh), notifyAdmins("confirmed", fresh), tg]); // E-Mail-Fehlschläge holt der Wartungslauf nach
   }
   return { state, locale: before.locale };
 }
