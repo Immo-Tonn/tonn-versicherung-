@@ -171,8 +171,23 @@
   display: none;
 }
 
+/* Online-Termin: Textlink mit Pfeil neben "So läuft die Beratung ab" (nur Tablet/Desktop, mobil ausgeblendet) */
 .mobileCta {
-  display: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 500;
+  color: var(--navy-900);
+}
+
+.mobileCta span,
+.mobileCta {
+  text-decoration: none;
+}
+
+.mobileCta:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 .secondaryLabel {
@@ -319,7 +334,8 @@
     border-radius: 6px;
   }
 
-  .secondary {
+  .secondary,
+  .mobileCta {
     display: none;
   }
 

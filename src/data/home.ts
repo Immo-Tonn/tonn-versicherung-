@@ -6,6 +6,7 @@ export const hero = {
   subtitle: ["Klar beraten.", "Für das, was Ihnen", "wirklich wichtig ist."],
   text: "Andreas Tonn ist Versicherungsvertreter (Mehrfachagent) nach § 34d GewO in Münster und berät persönlich und deutschlandweit per Video. Schwerpunkt ist die private Krankenversicherung, dazu kommen Berufsunfähigkeit, Kapitalanlage und weitere Absicherungen.",
   primaryCta: { label: "Erstgespräch vereinbaren", href: "/kontakt#formular" },
+  terminCta: { label: "Online-Termin vereinbaren", href: "/termin" },
   secondaryCta: { label: "So läuft die Beratung ab", href: "#ablauf" },
   image: "/images/home/hero-muenster.webp",
   imageMobile: "/images/home/hero-muenster-mobil-v2.webp", // Hochformat, nur bis 767 px (Original: design-source/hero-muenster-mobil-v2-original.png)

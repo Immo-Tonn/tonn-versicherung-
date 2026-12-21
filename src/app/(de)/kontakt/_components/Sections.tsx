@@ -86,11 +86,10 @@ export function KtCards() {
             </span>
             <span className={styles.cardLine} aria-hidden="true" />
             <h2>Termin anfragen</h2>
-            <p>Wir stimmen einen passenden Termin mit Ihnen ab.</p>
+            <p>Wählen Sie online einen passenden Termin aus. Andreas Tonn bestätigt ihn persönlich.</p>
             <div className={styles.cardAction}>
-              {/* Terminanfrage: führt zum Kontaktformular auf dieser Seite */}
-              <a href="#formular" className={styles.cardLink}>
-                Termin anfragen
+              <a href="/termin" className={styles.cardLink}>
+                Online-Termin vereinbaren
                 <Icon name="arrow" size={16} strokeWidth={1.6} />
               </a>
             </div>

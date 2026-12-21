@@ -1,4 +1,5 @@
 import BackToTop from "@/components/ui/BackToTop/BackToTop";
+import BookingModalHost from "@/components/termin/BookingModalHost";
 import CallFab from "@/components/ui/CallButton/CallFab";
 import AdsTracking from "@/components/consent/AdsTracking";
 import GoogleAnalytics from "@/components/consent/GoogleAnalytics";
@@ -23,6 +24,7 @@ export default function LocalizedShell({ locale, children }: { locale: Exclude<L
       <LocalizedFooter locale={locale} />
       <JsonLd locale={locale} />
       <LocalizedConsentBanner locale={locale} />
+      <BookingModalHost />
       <CallFab label={getDictionary(locale).header.call} ariaLabel={getDictionary(locale).header.callAria} />
       <BackToTop label={getDictionary(locale).common.backToTop} />
       <GoogleAnalytics />

@@ -12,7 +12,7 @@ const PARAM_KEYS = ["topic", "audience", "intent", "city", "source"] as const;
  * Parameter sind auf feste Listenwerte (Thema, Zielgruppe, Ziel, Region, Herkunft) begrenzt; es werden weder Formularwerte noch Kontaktdaten übertragen.
  * click_cta = Klick auf eine Schaltfläche zum Formular, click_phone = Anrufabsicht, generate_lead = vom Server bestätigte Anfrage.
  */
-export function trackEvent(name: "generate_lead" | "click_phone" | "click_email" | "click_cta", params?: Record<string, string>) {
+export function trackEvent(name: "generate_lead" | "termin_angefragt" | "click_phone" | "click_email" | "click_cta", params?: Record<string, string>) {
   if (!ID || typeof window === "undefined") return;
   const w = window as unknown as Win;
   if (!getConsentSnapshot().analytics || w[`ga-disable-${ID}`] === true || typeof w.gtag !== "function") return;

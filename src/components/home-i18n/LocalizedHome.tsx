@@ -97,7 +97,7 @@ export default async function LocalizedHome({ locale }: { locale: L }) {
               </span>
               <span className={heroStyles.secondaryLabel}>{t.hero.secondaryCta}</span>
             </Link>
-            <Link href={lk(hero.primaryCta.href).href} className={heroStyles.mobileCta}>
+            <Link href={lk(hero.terminCta.href).href} className={heroStyles.mobileCta}>
               <span>
                 {t.hero.mobileCta}
                 {tagFor(hero.primaryCta.href)}
