@@ -21,7 +21,7 @@ export const USERCENTRICS_ANALYTICS_SERVICE_ID = "HkocEodjb7";
  * an das Team (Telegram). Die ID erscheint in Usercentrics beim Dienst (Einstellungen > Dienste) und wird hier eingetragen. Solange sie leer ist,
  * gilt "keine Einwilligung" und es wird nichts gemeldet.
  */
-export const USERCENTRICS_VISITS_SERVICE_ID = "";
+export const USERCENTRICS_VISITS_SERVICE_ID = "RYGNEY_t1dcPPo";
 
 /**
  * Sprache des Banners je Seitensprache. Der kostenlose Tarif erlaubt nur 2 sichtbare Sprachen (Deutsch, Englisch):

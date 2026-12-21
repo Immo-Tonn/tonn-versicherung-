@@ -42,7 +42,7 @@ export async function syncFromUsercentrics() {
   const { services } = await cmp.getConsentDetails();
   const maps = services[USERCENTRICS_MAPS_SERVICE_ID]?.consent.given === true;
   const analytics = services[USERCENTRICS_ANALYTICS_SERVICE_ID]?.consent.given === true;
-  const visits = USERCENTRICS_VISITS_SERVICE_ID !== "" && services[USERCENTRICS_VISITS_SERVICE_ID]?.consent.given === true;
+  const visits = services[USERCENTRICS_VISITS_SERVICE_ID]?.consent.given === true;
   if (provider.decided && provider.maps === maps && provider.analytics === analytics && provider.visits === visits) return;
   provider = { analytics, maps, visits, decided: true };
   window.dispatchEvent(new Event(EVENT));
