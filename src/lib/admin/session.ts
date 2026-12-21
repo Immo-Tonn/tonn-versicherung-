@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { cache } from "react";
 import { sessionUser } from "./auth.ts";
 import { cookieSecure, LOGIN_PATH, SESSION_COOKIE } from "./guard.ts";
+import { ADMIN_MARKER } from "./marker.ts";
 
 export const sessionToken = async () => (await cookies()).get(SESSION_COOKIE)?.value;
 export const currentUser = cache(async () => sessionUser(await sessionToken()));
@@ -33,10 +34,12 @@ export async function setSessionCookie(token: string, expires: number) {
   const h = await headers();
   const secure = cookieSecure(h.get("x-forwarded-host") ?? h.get("host"), h.get("x-forwarded-proto"));
   (await cookies()).set(SESSION_COOKIE, token, { httpOnly: true, secure, sameSite: "lax", path: "/", expires: new Date(expires) });
+  (await cookies()).set(ADMIN_MARKER, "1", { httpOnly: false, secure, sameSite: "lax", path: "/", expires: new Date(expires) });
 }
 
 export async function clearSessionCookie() {
   (await cookies()).delete(SESSION_COOKIE);
+  (await cookies()).delete(ADMIN_MARKER);
 }
 
 export const requestIp = async () => (await headers()).get("x-forwarded-for")?.split(",")[0].trim() || "unknown";

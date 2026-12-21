@@ -1,6 +1,7 @@
 "use client";
 
 import { getConsentSnapshot } from "@/components/consent/consent-store";
+import { ADMIN_MARKER } from "@/lib/admin/marker";
 
 // Zustand des aktuellen Besuchs im Browser. Nur im Arbeitsspeicher (ein Besuch endet mit dem Schließen des Tabs): Auf dem Gerät des Besuchers wird nichts gespeichert.
 
@@ -59,6 +60,7 @@ export function isTrackingEnabled(): boolean {
     if (navigator.webdriver && !force) return false;
     if (/bot|crawl|spider|headless|lighthouse|preview/i.test(navigator.userAgent)) return false;
     if (storageGet() === "1") return false;
+    if (document.cookie.split("; ").some((c) => c === `${ADMIN_MARKER}=1`)) return false; // eigene Besuche des Teams (angemeldet) werden nicht gemeldet
     return getConsentSnapshot().visits; // nur nach Einwilligung in den Dienst "Besuchsstatistik"
   } catch {
     return false;

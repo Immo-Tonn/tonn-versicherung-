@@ -3,6 +3,7 @@ import BookingModalHost from "@/components/termin/BookingModalHost";
 import CallFab from "@/components/ui/CallButton/CallFab";
 import AdsTracking from "@/components/consent/AdsTracking";
 import GoogleAnalytics from "@/components/consent/GoogleAnalytics";
+import AdminBar from "@/components/admin/AdminBar";
 import VisitNotifier from "@/components/visit/VisitNotifier";
 import Usercentrics from "@/components/consent/Usercentrics";
 import JsonLd from "@/components/seo/JsonLd";
@@ -29,6 +30,7 @@ export default function LocalizedShell({ locale, children }: { locale: Exclude<L
       <CallFab label={getDictionary(locale).header.call} ariaLabel={getDictionary(locale).header.callAria} />
       <BackToTop label={getDictionary(locale).common.backToTop} />
       <GoogleAnalytics />
+      <AdminBar />
       <VisitNotifier />
       <ScrollReveal />
       <AdsTracking />

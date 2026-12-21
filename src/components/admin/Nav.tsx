@@ -34,6 +34,9 @@ export default function Nav({ lang }: { lang: Lang }) {
             {tr(lang, label)}
           </Link>
         ))}
+        <Link href="/" prefetch={false} className={styles.siteLink}>
+          {tr(lang, "Zur Website")}
+        </Link>
       </div>
     </nav>
   );
