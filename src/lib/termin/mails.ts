@@ -26,7 +26,28 @@ const minutes = (t: Termin) => Math.round((t.end_utc - t.start_utc) / 60_000);
 /** Anrede; ohne Namen (Handeintrag) neutral */
 const greet = (t: Termin, l: L) => (t.name ? T[l].hello(t.name) : T[l].verifyHello);
 
-const button = (href: string, label: string, bg: string) => `<a href="${esc(href)}" style="display:inline-block;margin:4px 8px 4px 0;padding:11px 18px;background:${bg};color:#ffffff;text-decoration:none;border-radius:4px;font-weight:bold">${esc(label)}</a>`;
+// Farben wie auf der Website (src/styles/variables.css): Navy, Rot nur im Logo-Strich, Off-White, Linie
+const C = { navy: "#06263f", red: "#f23d45", paper: "#faf9f6", line: "#ecece8", text: "#082a46", muted: "#59646c" };
+const FONT = "Arial,Helvetica,sans-serif";
+/** primary = Navy gefüllt; outline = Navy-Rand auf Weiß (zum Beispiel „Termin absagen“: bewusst nicht rot und nicht gefüllt) */
+const button = (href: string, label: string, variant: "primary" | "outline" = "primary") =>
+  `<a href="${esc(href)}" style="display:inline-block;margin:4px 10px 4px 0;padding:13px 22px;font-family:${FONT};font-size:15px;font-weight:600;line-height:1.2;text-decoration:none;border-radius:4px;${variant === "primary" ? `background:${C.navy};border:1px solid ${C.navy};color:#ffffff` : `background:#ffffff;border:1px solid ${C.navy};color:${C.navy}`}">${esc(label)}</a>`;
+
+/** Gemeinsamer Rahmen aller Mails: Wortmarke TONN / Versicherung mit rotem Strich (wie der Kopf der Website), weiße Karte, Fußzeile mit Büro. Nur Tabellen und Inline-Styles, damit es in jedem Mailprogramm gleich aussieht. */
+const shell = (inner: string): string =>
+  `<div style="margin:0;padding:24px 12px;background:${C.paper};font-family:${FONT};color:${C.text}">` +
+  `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;margin:0 auto">` +
+  `<tr><td style="padding:0 4px 18px"><table role="presentation" cellpadding="0" cellspacing="0"><tr><td style="border-left:3px solid ${C.red};padding:2px 0 2px 12px">` +
+  `<div style="font-family:${FONT};font-size:22px;font-weight:600;letter-spacing:0.34em;color:${C.navy};line-height:1.1">TONN</div>` +
+  `<div style="font-family:${FONT};font-size:10px;letter-spacing:0.32em;text-transform:uppercase;color:${C.muted};line-height:1.6">Versicherung</div>` +
+  `</td></tr></table></td></tr>` +
+  `<tr><td style="background:#ffffff;border:1px solid ${C.line};border-radius:6px;padding:28px 28px 22px;font-size:15px;line-height:1.6;color:${C.text}">${inner}</td></tr>` +
+  `<tr><td style="padding:18px 4px 0;font-size:12px;line-height:1.7;color:${C.muted}">Versicherungsbüro Tonn · ${esc(OFFICE.address)}<br>Telefon ${esc(OFFICE.phone)} · <a href="${SITE}" style="color:${C.muted}">tonn-versicherung.de</a></td></tr>` +
+  `</table></div>`;
+/** Termin-Angaben (Zeit, Art, Dauer) als hervorgehobener Block mit rotem Strich statt als normaler Absatz */
+const detailsBox = (p: string) => `<div style="margin:0 0 18px;padding:14px 18px;background:${C.paper};border-left:3px solid ${C.red};font-size:16px;font-weight:600;line-height:1.6">${esc(p).replace(/\n/g, "<br>")}</div>`;
+const withDetailsBox = (m: Mail, details: string): Mail => ({ ...m, html: m.html!.replace(para(details), detailsBox(details)) });
+const para = (p: string) => `<p style="margin:0 0 16px">${esc(p).replace(/\n/g, "<br>")}</p>`;
 
 // ---- E-Mail an Andreas Tonn (nach der Bestätigung durch den Kunden) ----
 export function mailToOffice(t: Termin, links: { verschieben: string; absagen: string }): Mail {
@@ -41,10 +62,11 @@ export function mailToOffice(t: Termin, links: { verschieben: string; absagen: s
   ];
   const info = "Der Kunde hat den Termin per E-Mail bestätigt. Sie müssen nichts bestätigen. Nur falls der Termin nicht passt:";
   const text = ["Neuer Termin über die Website.", "", ...rows.map(([k, v]) => `${k}: ${v}`), "", info, `Verschieben: ${links.verschieben}`, `Absagen: ${links.absagen}`].join("\n");
-  const html =
-    `<div style="font-family:Arial,sans-serif;font-size:14px;color:#0b2540"><p><strong>Neuer Termin über die Website</strong></p>` +
-    `<table cellpadding="6" style="font-size:14px">${rows.map(([k, v]) => `<tr><td valign="top"><strong>${esc(k)}</strong></td><td>${esc(v).replace(/\n/g, "<br>")}</td></tr>`).join("")}</table>` +
-    `<p style="margin-top:18px">${esc(info)}</p><p>${button(links.verschieben, "Verschieben", "#0b2540")}${button(links.absagen, "Absagen", "#8a2230")}</p></div>`;
+  const html = shell(
+    `<p style="margin:0 0 14px;font-size:18px;font-weight:600">Neuer Termin über die Website</p>` +
+      `<table cellpadding="6" cellspacing="0" style="font-size:14px;margin:0 0 8px">${rows.map(([k, v]) => `<tr><td valign="top" style="color:${C.muted};white-space:nowrap">${esc(k)}</td><td valign="top"><strong>${esc(v).replace(/\n/g, "<br>")}</strong></td></tr>`).join("")}</table>` +
+      `<p style="margin:18px 0 12px">${esc(info)}</p><p style="margin:0">${button(links.verschieben, "Verschieben")}${button(links.absagen, "Absagen", "outline")}</p>`,
+  );
   return { to: INBOX, subject: `Neuer Termin: ${typeName(t.type, "de")}, ${whenText(t.start_utc, "de")}`, text, html, replyTo: t.email, cc: officeCc() };
 }
 
@@ -138,7 +160,7 @@ const wrap = (to: string, subject: string, paragraphs: string[]): Mail => ({
   to,
   subject,
   text: paragraphs.join("\n\n"),
-  html: `<div style="font-family:Arial,sans-serif;font-size:14px;color:#0b2540">${paragraphs.map((p) => `<p>${esc(p).replace(/\n/g, "<br>")}</p>`).join("")}</div>`,
+  html: shell(paragraphs.map(para).join("")),
   replyTo: OFFICE.email,
 });
 
@@ -150,12 +172,12 @@ function details(t: Termin, l: L): string {
 /** Signierter Link zur Absage durch den Kunden; gilt bis zum Beginn des Termins. */
 export const cancelUrl = (t: Termin) => `${SITE}/termin/absagen?t=${createToken(t.id, "storno", t.start_utc)}`;
 const cancelParagraphs = (t: Termin, l: L) => [T[l].cancelHint, `${T[l].cancelLink}: ${cancelUrl(t)}`];
-const withCancelLink = (m: Mail, t: Termin, l: L): Mail => ({ ...m, html: m.html!.replace(esc(`${T[l].cancelLink}: ${cancelUrl(t)}`), button(cancelUrl(t), T[l].cancelLink, "#8a2230")) });
+const withCancelLink = (m: Mail, t: Termin, l: L): Mail => ({ ...m, html: m.html!.replace(esc(`${T[l].cancelLink}: ${cancelUrl(t)}`), button(cancelUrl(t), T[l].cancelLink, "outline")) });
 
 export function mailConfirmed(t: Termin): Mail {
   const l = lang(t);
   const x = T[l];
-  const m = withCancelLink(wrap(t.email, x.confirmedSubject(whenText(t.start_utc, l)), [greet(t, l), x.confirmedIntro, details(t, l), ...(t.phone ? [x.call] : []), `${x.changes}\n${x.ics}`, ...cancelParagraphs(t, l), x.sign]), t, l);
+  const m = withDetailsBox(withCancelLink(wrap(t.email, x.confirmedSubject(whenText(t.start_utc, l)), [greet(t, l), x.confirmedIntro, details(t, l), ...(t.phone ? [x.call] : []), `${x.changes}\n${x.ics}`, ...cancelParagraphs(t, l), x.sign]), t, l), details(t, l));
   const ics = buildIcs({
     uid: t.id,
     startMs: t.start_utc,
@@ -173,7 +195,7 @@ export function mailPleaseConfirm(t: Termin, link: string): Mail {
   const l = lang(t);
   const x = T[l];
   const m = wrap(t.email, x.verifySubject, [x.verifyHello, x.verifyIntro(Math.round((t.hold_until - t.created_at) / 60_000)), details(t, l), `${x.verifyButton}: ${link}`, x.verifyNote, x.sign]);
-  return { ...m, html: m.html!.replace(esc(`${x.verifyButton}: ${link}`), button(link, x.verifyButton, "#1f6f43")) };
+  return withDetailsBox({ ...m, html: m.html!.replace(esc(`${x.verifyButton}: ${link}`), button(link, x.verifyButton)) }, details(t, l));
 }
 
 /** Kalenderdatei "abgesagt" (gleiche Kennung wie die Bestätigung): Kalender-Apps können den Eintrag damit entfernen. */
@@ -197,7 +219,7 @@ export function mailReschedule(t: Termin, note: string): Mail {
 export function mailReminder(t: Termin): Mail {
   const l = lang(t);
   const x = T[l];
-  return withCancelLink(wrap(t.email, x.reminderSubject(whenText(t.start_utc, l)), [greet(t, l), x.reminderBody, details(t, l), x.changes, ...cancelParagraphs(t, l), x.sign]), t, l);
+  return withDetailsBox(withCancelLink(wrap(t.email, x.reminderSubject(whenText(t.start_utc, l)), [greet(t, l), x.reminderBody, details(t, l), x.changes, ...cancelParagraphs(t, l), x.sign]), t, l), details(t, l));
 }
 
 /** Kurze Bestätigung an den Kunden nach seiner Absage */
@@ -228,9 +250,10 @@ export function mailDigest(kind: "abend" | "morgen", date: string, termine: Term
     return { head: `${clock(t.start_utc)}–${clock(t.end_utc)} Uhr`, body: parts.join(" · "), note: t.comment };
   });
   const text = [title, `${count}:`, "", ...lines.map((l) => `${l.head}  ${l.body}${l.note ? `\n    Notiz: ${l.note}` : ""}`), "", `Tag im internen Bereich öffnen: ${link}`].join("\n");
-  const html =
-    `<div style="font-family:Arial,sans-serif;font-size:14px;color:#0b2540"><p><strong>${esc(title)}</strong> (${esc(count)})</p>` +
-    `<table cellpadding="6" style="font-size:14px">${lines.map((l) => `<tr><td valign="top" style="white-space:nowrap"><strong>${esc(l.head)}</strong></td><td>${esc(l.body)}${l.note ? `<br><span style="color:#5a6b7d">Notiz: ${esc(l.note)}</span>` : ""}</td></tr>`).join("")}</table>` +
-    `<p><a href="${esc(link)}">Tag im internen Bereich öffnen</a></p></div>`;
+  const html = shell(
+    `<p style="margin:0 0 14px;font-size:18px;font-weight:600">${esc(title)} <span style="font-weight:400;color:${C.muted}">(${esc(count)})</span></p>` +
+      `<table cellpadding="6" cellspacing="0" style="font-size:14px;margin:0 0 14px">${lines.map((l) => `<tr><td valign="top" style="white-space:nowrap"><strong>${esc(l.head)}</strong></td><td valign="top">${esc(l.body)}${l.note ? `<br><span style="color:${C.muted}">Notiz: ${esc(l.note)}</span>` : ""}</td></tr>`).join("")}</table>` +
+      `<p style="margin:0">${button(link, "Tag im internen Bereich öffnen")}</p>`,
+  );
   return { to: INBOX, subject: `${kind === "abend" ? "Termine morgen" : "Termine heute"}: ${count}, ${day}`, text, html };
 }
