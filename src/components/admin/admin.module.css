@@ -35,6 +35,8 @@
 .tabs::-webkit-scrollbar { display: none; }
 .tabs a { position: relative; flex: 1 0 auto; display: grid; place-items: center; min-height: 52px; padding: 0 12px; font-size: 15px; font-weight: 500; white-space: nowrap; color: var(--text-muted); transition: color var(--ease), background-color var(--ease); }
 .tabs a::after { content: ""; position: absolute; inset: auto 12px 0; height: var(--accent-line-thickness); background: transparent; transition: background-color var(--ease); }
+/* „Tag“ bleibt links stehen, auch wenn die übrigen Reiter am Handy seitlich verschoben werden */
+.tabs a:first-child { position: sticky; left: 0; z-index: 1; background: var(--paper); box-shadow: 8px 0 8px -8px rgba(6, 38, 63, 0.18); }
 .tabs a.siteLink { color: var(--navy-900); font-weight: 600; }
 .tabs a:active { background: var(--warm-white); }
 .tabs a[aria-current] { color: var(--navy-900); }
