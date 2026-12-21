@@ -14,7 +14,7 @@ export const homeEn: HomeContent = {
     subtitle: ["Clear advice.", "For what truly", "matters to you."],
     text: "Individual advice, a comparison of different insurance offers and long-term support – transparent, personal and tailored to your life situation.",
     primaryCta: "Arrange an initial consultation",
-    secondaryCta: "How the consultation works",
+    secondaryCta: "Get in touch",
     mobileCta: "Book an online appointment",
     imageAlt: "Historic gabled houses at the Prinzipalmarkt in Münster",
   },

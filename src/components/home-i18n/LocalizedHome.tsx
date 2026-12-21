@@ -86,23 +86,19 @@ export default async function LocalizedHome({ locale }: { locale: L }) {
             {t.hero.text}
           </HeroText>
           <div className={heroStyles.actions}>
-            <Button href={lk(hero.primaryCta.href).href} size="lg" className={`${heroStyles.primary} ${shine.host}`}>
-              {t.hero.primaryCta}
-              {tagFor(hero.primaryCta.href)}
+            <Button href={lk(hero.terminCta.href).href} size="lg" className={`${heroStyles.primary} ${shine.host}`}>
+              {t.hero.mobileCta}
+              {tagFor(hero.terminCta.href)}
               <HeroShine />
             </Button>
-            <Link href={hero.secondaryCta.href} className={heroStyles.secondary}>
+            <Link href={lk("/kontakt").href} className={heroStyles.secondary}>
               <span className={heroStyles.play}>
                 <Icon name="play" size={22} />
               </span>
-              <span className={heroStyles.secondaryLabel}>{t.hero.secondaryCta}</span>
-            </Link>
-            <Link href={lk(hero.terminCta.href).href} className={heroStyles.mobileCta}>
-              <span>
-                {t.hero.mobileCta}
-                {tagFor(hero.primaryCta.href)}
+              <span className={heroStyles.secondaryLabel}>
+                {t.hero.secondaryCta}
+                {tagFor("/kontakt")}
               </span>
-              <Icon name="arrow" size={18} />
             </Link>
             <span className={heroStyles.callSlot} aria-hidden="true" />
           </div>
