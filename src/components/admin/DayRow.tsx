@@ -7,11 +7,11 @@ import { blockLabel, blockRange, nameOf, statusClass } from "./Actions";
 import styles from "./admin.module.css";
 import { dayShort, noon, STATUS_LABEL, time, weekdayShort } from "./format";
 
-export default function DayRow({ day, today, lang }: { day: DayView; today: string; lang: Lang }) {
+export default function DayRow({ day, today, lang, compact = false }: { day: DayView; today: string; lang: Lang; compact?: boolean }) {
   const x = (s: string) => tr(lang, s);
   const at = noon(day.date);
   return (
-    <div className={`${styles.dayRow} ${day.date === today ? styles.todayRow : ""} ${day.date < today ? styles.pastRow : ""}`}>
+    <div id={`d-${day.date}`} className={`${styles.dayRow} ${compact && !day.termine.length && !day.blocks.length ? styles.slimRow : ""} ${day.date === today ? styles.todayRow : ""} ${day.date < today ? styles.pastRow : ""}`}>
       <div className={styles.dayName}>
         <b>{weekdayShort(at, lang)}</b>
         <span>{day.date.slice(8)}.{day.date.slice(5, 7)}.</span>

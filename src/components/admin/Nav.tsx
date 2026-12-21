@@ -7,6 +7,7 @@ import { tr, type Lang } from "@/lib/admin/lang";
 import styles from "./admin.module.css";
 
 const ITEMS = [
+  ["/admin/tag", "Tag"],
   ["/admin/woche", "Woche"],
   ["/admin/monat", "Monat"],
   ["/admin/termine", "Termine"],
@@ -15,7 +16,7 @@ const ITEMS = [
   ["/admin/einstellungen", "Einstellungen"],
 ] as const;
 
-/** Reiter oben, bleiben beim Blättern stehen; am Handy seitlich verschiebbar. Die Tagesansicht zählt zur Woche. */
+/** Reiter oben, bleiben beim Blättern stehen; am Handy seitlich verschiebbar. */
 export default function Nav({ lang }: { lang: Lang }) {
   const path = usePathname();
   const tabs = useRef<HTMLDivElement>(null);
@@ -29,7 +30,7 @@ export default function Nav({ lang }: { lang: Lang }) {
     <nav className={styles.nav} aria-label={tr(lang, "Interner Bereich")}>
       <div ref={tabs} className={styles.tabs}>
         {ITEMS.map(([href, label]) => (
-          <Link key={href} href={href} prefetch={false} aria-current={path === href ? "page" : href === "/admin/woche" && path === "/admin/tag" ? "true" : undefined}>
+          <Link key={href} href={href} prefetch={false} aria-current={path === href ? "page" : undefined}>
             {tr(lang, label)}
           </Link>
         ))}

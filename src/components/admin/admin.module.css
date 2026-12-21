@@ -156,7 +156,14 @@ summary.secondary::-webkit-details-marker, summary.danger::-webkit-details-marke
   .sheet { margin: auto; border-radius: 6px; }
 }
 
-/* Sprachumschalter DE / RU */
-.lang { display: flex; justify-content: center; gap: 4px; padding: 4px 18px 0; background: var(--paper); }
-.lang button { min-width: 44px; min-height: 32px; padding: 0 10px; border: 1px solid var(--line, #d8d8d8); border-radius: 6px; background: transparent; font: inherit; font-size: 12px; font-weight: 500; letter-spacing: 0.08em; cursor: pointer; }
+/* Sprachumschalter DE / RU: oben rechts in der Ecke */
+.lang { position: absolute; top: calc(8px + env(safe-area-inset-top)); right: 10px; z-index: 4; display: flex; gap: 4px; }
+.lang button { min-width: 40px; min-height: 32px; padding: 0 8px; border: 1px solid var(--line-strong, #d8d8d8); border-radius: 6px; background: var(--paper); font: inherit; font-size: 12px; font-weight: 500; letter-spacing: 0.08em; cursor: pointer; }
 .lang button[aria-pressed="true"] { background: var(--red); border-color: var(--red); color: #fff; }
+
+/* Monat: Tage ohne Einträge als schmale Zeile, Sprung zu heute */
+.slimRow { padding: 4px 0; opacity: 0.75; }
+.slimRow .dayName { display: flex; align-items: baseline; gap: 6px; }
+.slimRow .open { min-height: 32px; padding: 0 10px; font-size: 13px; border-color: transparent; background: transparent; }
+.dayRow { scroll-margin-top: 72px; }
+@media (max-width: 520px) { .brand { justify-content: flex-start; } }

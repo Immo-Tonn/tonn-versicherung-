@@ -31,6 +31,9 @@ export default async function Page({ searchParams }: { searchParams: SearchParam
         <Link href={`/admin/monat?monat=${addMonth(month, -1)}`} prefetch={false}>{x("‹ Vorheriger Monat")}</Link>
         <Link href={`/admin/monat?monat=${addMonth(month, 1)}`} prefetch={false}>{x("Nächster Monat ›")}</Link>
       </div>
+      {month === now.slice(0, 7) && (
+        <Link className={styles.secondary} href={`#d-${now}`} prefetch={false}>{x("Zu heute springen")}</Link>
+      )}
       {weeks.map((week) => (
         <section key={week[0]} className={styles.weekBlock}>
           <h2>
@@ -38,7 +41,7 @@ export default async function Page({ searchParams }: { searchParams: SearchParam
           </h2>
           <div className={styles.dayList}>
             {week.map((date) => (
-              <DayRow key={date} day={days.get(date)!} today={now} lang={lang} />
+              <DayRow key={date} day={days.get(date)!} today={now} lang={lang} compact />
             ))}
           </div>
         </section>

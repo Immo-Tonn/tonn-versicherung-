@@ -82,6 +82,7 @@ const RU: Record<string, string> = {
   Gesperrt: "Заблокировано",
   "ganzer Tag": "весь день",
   Heute: "Сегодня",
+  "Zu heute springen": "Перейти к сегодняшнему дню",
   Feiertag: "Праздник",
   "Tag öffnen": "Открыть день",
   "Tag öffnen: ": "Открыть день: ",
