@@ -120,3 +120,10 @@ import { ratgeberRu } from "./wissen-hub.ru";
 import type { RatgeberContent } from "./wissen-hub.types";
 
 export const ratgeberContent: Record<Foreign, RatgeberContent> = { en: ratgeberEn, ru: ratgeberRu };
+
+import { terminEn } from "./termin.en";
+import { terminRu } from "./termin.ru";
+import type { TerminContent } from "./termin.types";
+export { terminDe } from "./termin.de";
+export type { TerminContent };
+export const terminContent: Record<Foreign, TerminContent> = { en: terminEn, ru: terminRu };

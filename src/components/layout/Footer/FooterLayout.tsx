@@ -18,6 +18,8 @@ type Props = {
   tag?: React.ReactNode;
   /** Beschriftung und Hinweis „neuer Tab“ der Zeile zu Immo Tonn (Standard: Deutsch) */
   immo?: { label: string; newTab: string };
+  /** Link zur Online-Terminbuchung (Kontaktspalte) */
+  termin?: { label: string; href: string };
   /** Beratungsgebiete (nur Deutsch): Titel und Links; ohne Angabe wird nichts angezeigt */
   areas?: { title: string; links: { label: string; href: string }[] };
 };
@@ -26,7 +28,7 @@ type Props = {
  * Gemeinsame, rein CSS-gesteuerte Footer-Struktur für DE/EN/RU (Desktop, Tablet, Mobil):
  * drei Spalten (rechtliche Links + Symbole · Geschäftszeiten · Kontakt), darunter Linie und Copyright.
  */
-export default function FooterLayout({ contactTitle, hours, social, legalLabel, legal, tag, immo = { label: immoTonn.footerLabel, newTab: immoTonn.newTab }, areas }: Props) {
+export default function FooterLayout({ contactTitle, hours, social, legalLabel, legal, tag, immo = { label: immoTonn.footerLabel, newTab: immoTonn.newTab }, termin = { label: "Online-Termin vereinbaren", href: "/termin" }, areas }: Props) {
   const { contact, profiles } = siteConfig;
   const link = (l: FooterLinkItem) =>
     l.cookie || l.href === "#cookie-einstellungen" ? (
@@ -116,6 +118,10 @@ export default function FooterLayout({ contactTitle, hours, social, legalLabel, 
                 <a href={contact.emailHref} className={styles.email}>
                   {contact.email}
                 </a>
+              </li>
+              <li>
+                <Icon name="clock" size={18} />
+                <Link href={termin.href}>{termin.label}</Link>
               </li>
             </ul>
           </div>

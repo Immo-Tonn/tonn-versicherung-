@@ -44,8 +44,8 @@ export default function Hero({ content: hero = defaultHero, trust, slides, label
         </div>
         <HeroText more="Mehr" less="Weniger">{hero.text}</HeroText>
         <div className={styles.actions}>
-          <Button href={hero.primaryCta.href} size="lg" className={`${styles.primary} ${shine.host}`}>
-            {hero.primaryCta.label}
+          <Button href={hero.terminCta.href} size="lg" className={`${styles.primary} ${shine.host}`}>
+            {hero.terminCta.label}
             <HeroShine />
           </Button>
           <Link href={hero.secondaryCta.href} className={styles.secondary}>
@@ -53,10 +53,6 @@ export default function Hero({ content: hero = defaultHero, trust, slides, label
               <Icon name="play" size={22} />
             </span>
             <span className={styles.secondaryLabel}>{hero.secondaryCta.label}</span>
-          </Link>
-          <Link href={hero.primaryCta.href} className={styles.mobileCta}>
-            Online-Termin vereinbaren
-            <Icon name="arrow" size={18} />
           </Link>
           {/* Nur Telefon: freier Platz unter dem Hero-Button für die feste Schaltfläche "Anrufen" (CallFab); hält die Hero-Höhe unverändert */}
           <span className={styles.callSlot} aria-hidden="true" />

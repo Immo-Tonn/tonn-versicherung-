@@ -15,9 +15,9 @@ export const kontaktEn: KontaktContent = {
     office: "Office",
     email: "Email",
     emailAction: "Write an email",
-    appointment: "Request an appointment",
-    appointmentText: "We will arrange a suitable time with you.",
-    appointmentAction: "Request an appointment",
+    appointment: "Book an online appointment",
+    appointmentText: "Choose a suitable time online. Andreas Tonn confirms it personally.",
+    appointmentAction: "Book an online appointment",
   },
   formIntro: { title: "Room for your questions", lead: "Choose a topic and leave your contact details." },
   form: {

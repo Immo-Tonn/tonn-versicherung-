@@ -16,6 +16,7 @@ export const en: Dictionary = {
     insurances: "Other insurance",
     about: "About us",
     knowledge: "Guides",
+    appointment: "Appointment",
     contact: "Contact",
   },
   common: {

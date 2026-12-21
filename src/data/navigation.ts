@@ -16,6 +16,7 @@ export const mainNav: (NavItem | NavGroup)[] = [
   { label: "Über uns", href: "/ueber-uns" },
   // Label umbenannt; URL /wissen bleibt bewusst unverändert (URL-Migration separat)
   { label: "Ratgeber", href: "/wissen" },
+  { label: "Termin", href: "/termin" },
   { label: "Kontakt", href: "/kontakt" },
 ];
 
@@ -45,6 +46,7 @@ export const footerColumns: { title: string; links: (NavItem | { label: string; 
     links: [
       { label: "Über uns", href: "/ueber-uns" },
       { label: "Ratgeber", href: "/wissen" },
+      { label: "Online-Termin", href: "/termin" },
       { label: "Kontakt", href: "/kontakt" },
     ],
   },
