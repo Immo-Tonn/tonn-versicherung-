@@ -3,6 +3,7 @@ import { LIMITS, validate, type ContactInput } from "@/app/(de)/kontakt/_lib/sch
 import { parseContactContext } from "@/lib/contact/context";
 import { buildContactMail, LOCALE_LABELS, type RequestLocale } from "@/lib/contact/mail";
 import { notifyLead } from "@/lib/visit/lead";
+import { officeCc } from "@/lib/termin/mail";
 
 /** Empfänger ist fest auf dem Server hinterlegt und kommt nie aus dem Browser. */
 const RECIPIENT = "andreas@tonn-versicherung.de";
@@ -71,6 +72,8 @@ export async function POST(req: Request) {
       body: JSON.stringify({
         from,
         to: [RECIPIENT],
+        // Kopie ans Büro (TERMIN_NOTIFY_CC), damit keine Anfrage übersehen wird
+        ...(officeCc() ? { cc: officeCc() } : {}),
         reply_to: email,
         subject: mail.subject, // nur feste Listenwerte (Thema, Ziel), kein freier Text
         text: mail.text,
