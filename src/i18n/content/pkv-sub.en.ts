@@ -7,12 +7,12 @@ export const angestellteEn: SubPageContent = {
   crumb: "PKV for employees",
   title: "PKV for employees: switching, threshold and employer subsidy",
   answer:
-    "Employees can switch to private health insurance if their regular annual earnings exceed the compulsory insurance threshold (Versicherungspflichtgrenze). In 2026 it is €77,400 per year. Under certain conditions, the employer pays a subsidy. Whether switching makes sense depends not only on the contribution, but also on family, health and long-term planning.",
+    "Employees can switch to private health insurance if their regular annual earnings exceed the compulsory insurance threshold (Versicherungspflichtgrenze). From 1 January 2027 it is €84,150 per year. Under certain conditions, the employer pays a subsidy. Whether switching makes sense depends not only on the contribution, but also on family, health and long-term planning.",
   blocks: [
     { t: "h2", text: "When employees can switch to PKV" },
     {
       t: "p",
-      text: "Employees are exempt from compulsory statutory health insurance if their regular annual earnings exceed the annual earnings threshold (Jahresarbeitsentgeltgrenze, § 6 para. 1 no. 1 SGB V). This threshold is also called the compulsory insurance threshold (Versicherungspflichtgrenze). For 2026 it is €77,400 per year, which is €6,450 per month. It is adjusted every year on 1 January.",
+      text: "Employees are exempt from compulsory statutory health insurance if their regular annual earnings exceed the annual earnings threshold (Jahresarbeitsentgeltgrenze, § 6 para. 1 no. 1 SGB V). This threshold is also called the compulsory insurance threshold (Versicherungspflichtgrenze). From 1 January 2027 it is €84,150 per year, which is €7,012.50 per month. It is adjusted every year on 1 January.",
     },
     {
       t: "p",
@@ -92,13 +92,13 @@ export const angestellteEn: SubPageContent = {
     { t: "link", text: "PKV for civil servants (Beamte): Beihilfe, residual-cost insurance and family", href: "/private-krankenversicherung/beamte" },
     {
       t: "p",
-      text: "This page is general information and does not replace personal advice. Figures such as the compulsory insurance threshold change every year; the values given apply to 2026.",
+      text: "This page is general information and does not replace personal advice. Figures such as the compulsory insurance threshold change every year; the values given apply to 2027.",
     },
   ],
   faq: [
     {
       q: "From what income can employees switch to private health insurance?",
-      a: "Employees can switch to PKV if their regular annual income exceeds the compulsory insurance threshold (Versicherungspflichtgrenze, also called Jahresarbeitsentgeltgrenze). This threshold is adjusted every year. For 2026 it is EUR 77,400 gross per year. What counts is the regular income that is also expected in the following year. We are happy to check together with you whether you meet the requirements.",
+      a: "Employees can switch to PKV if their regular annual income exceeds the compulsory insurance threshold (Versicherungspflichtgrenze, also called Jahresarbeitsentgeltgrenze). This threshold is adjusted every year. From 1 January 2027 it is EUR 84,150 gross per year. What counts is the regular income that is also expected in the following year. We are happy to check together with you whether you meet the requirements.",
     },
     {
       q: "What does the premium in private health insurance depend on?",
@@ -111,7 +111,7 @@ export const angestellteEn: SubPageContent = {
   ],
   firstTalk: { title: "What we clarify in the initial consultation", text: "In the PKV initial consultation we put your situation as an employee into context.", points: ["Your income in relation to the compulsory insurance threshold", "Your current statutory health insurance and possible family co-insurance", "Which questions you should clarify before a switch"], cta: "Request a PKV initial consultation" },
   sources: [
-    { label: "Federal Government: contribution assessment ceilings 2026 (compulsory insurance threshold)", url: "https://www.bundesregierung.de/breg-de/aktuelles/beitragsgemessungsgrenzen-2386514" },
+    { label: "German Pension Insurance (Deutsche Rentenversicherung): social insurance thresholds 2027 (compulsory insurance threshold)", url: "https://www.deutsche-rentenversicherung.de/DRV/DE/Ueber-uns-und-Presse/Presse/Meldungen/2026/261120-sv-rechengroessen-vo-2027" },
     { label: "Gesetze im Internet: § 6 SGB V, exemption from compulsory insurance", url: "https://www.gesetze-im-internet.de/sgb_5/__6.html" },
     { label: "Gesetze im Internet: § 257 SGB V, contribution subsidies for employees", url: "https://www.gesetze-im-internet.de/sgb_5/__257.html" },
     { label: "Federal Ministry of Health: contributions to statutory health insurance", url: "https://www.bundesgesundheitsministerium.de/beitraege" },
