@@ -5,12 +5,12 @@ export const angestellte: SubPageContent = {
   crumb: "PKV für Angestellte",
   title: "PKV für Angestellte: Wechsel, Grenze und Zuschuss",
   answer:
-    "Angestellte können in die private Krankenversicherung wechseln, wenn ihr regelmäßiges Jahresarbeitsentgelt die Versicherungspflichtgrenze übersteigt. Sie liegt 2026 bei 77.400 Euro im Jahr. Der Arbeitgeber zahlt unter bestimmten Voraussetzungen einen Zuschuss. Ob der Wechsel sinnvoll ist, hängt aber nicht nur vom Beitrag ab, sondern auch von Familie, Gesundheit und der langfristigen Planung.",
+    "Angestellte können in die private Krankenversicherung wechseln, wenn ihr regelmäßiges Jahresarbeitsentgelt die Versicherungspflichtgrenze übersteigt. Ab dem 1. Januar 2027 liegt sie bei 84.150 Euro im Jahr. Der Arbeitgeber zahlt unter bestimmten Voraussetzungen einen Zuschuss. Ob der Wechsel sinnvoll ist, hängt aber nicht nur vom Beitrag ab, sondern auch von Familie, Gesundheit und der langfristigen Planung.",
   blocks: [
     { t: "h2", text: "Wann Angestellte in die PKV wechseln können" },
     {
       t: "p",
-      text: "Angestellte sind in der gesetzlichen Krankenversicherung versicherungsfrei, wenn ihr regelmäßiges Jahresarbeitsentgelt die Jahresarbeitsentgeltgrenze übersteigt (§ 6 Abs. 1 Nr. 1 SGB V). Diese Grenze wird auch Versicherungspflichtgrenze genannt. Für 2026 beträgt sie 77.400 Euro im Jahr, das sind 6.450 Euro im Monat. Sie wird jedes Jahr zum 1. Januar angepasst.",
+      text: "Angestellte sind in der gesetzlichen Krankenversicherung versicherungsfrei, wenn ihr regelmäßiges Jahresarbeitsentgelt die Jahresarbeitsentgeltgrenze übersteigt (§ 6 Abs. 1 Nr. 1 SGB V). Diese Grenze wird auch Versicherungspflichtgrenze genannt. Ab dem 1. Januar 2027 beträgt sie 84.150 Euro im Jahr, das sind 7.012,50 Euro im Monat. Sie wird jedes Jahr zum 1. Januar angepasst.",
     },
     {
       t: "p",
@@ -90,13 +90,13 @@ export const angestellte: SubPageContent = {
     { t: "link", text: "PKV für Beamte: Beihilfe, Restkostenversicherung und Familie", href: "/private-krankenversicherung/beamte" },
     {
       t: "p",
-      text: "Diese Seite ist eine allgemeine Information und ersetzt keine persönliche Beratung. Zahlen wie die Versicherungspflichtgrenze ändern sich jedes Jahr, die genannten Werte gelten für 2026.",
+      text: "Diese Seite ist eine allgemeine Information und ersetzt keine persönliche Beratung. Zahlen wie die Versicherungspflichtgrenze ändern sich jedes Jahr, die genannten Werte gelten für 2027.",
     },
   ],
   faq: [
     {
       q: "Ab welchem Einkommen können Angestellte in die private Krankenversicherung wechseln?",
-      a: "Angestellte können in die PKV wechseln, wenn ihr regelmäßiges Jahreseinkommen die Versicherungspflichtgrenze (Jahresarbeitsentgeltgrenze) überschreitet. Diese Grenze wird jedes Jahr angepasst. Für 2026 liegt sie bei 77.400 Euro brutto im Jahr. Maßgeblich ist das regelmäßige Einkommen, das auch im Folgejahr erwartet wird. Wir prüfen gern gemeinsam mit Ihnen, ob Sie die Voraussetzungen erfüllen.",
+      a: "Angestellte können in die PKV wechseln, wenn ihr regelmäßiges Jahreseinkommen die Versicherungspflichtgrenze (Jahresarbeitsentgeltgrenze) überschreitet. Diese Grenze wird jedes Jahr angepasst. Ab dem 1. Januar 2027 liegt sie bei 84.150 Euro brutto im Jahr. Maßgeblich ist das regelmäßige Einkommen, das auch im Folgejahr erwartet wird. Wir prüfen gern gemeinsam mit Ihnen, ob Sie die Voraussetzungen erfüllen.",
     },
     {
       q: "Wovon hängt der Beitrag in der privaten Krankenversicherung ab?",
@@ -109,7 +109,7 @@ export const angestellte: SubPageContent = {
   ],
   firstTalk: { title: "Was wir im Erstgespräch klären", text: "Im PKV-Erstgespräch ordnen wir Ihre Situation als Angestellte oder Angestellter ein.", points: ["Ihr Einkommen im Verhältnis zur Versicherungspflichtgrenze", "Ihre bisherige gesetzliche Krankenversicherung und mögliche Familienmitversicherung", "Welche Fragen Sie vor einem Wechsel klären sollten"], cta: "PKV-Erstgespräch anfragen" },
   sources: [
-    { label: "Bundesregierung: Beitragsbemessungsgrenzen 2026 (Versicherungspflichtgrenze)", url: "https://www.bundesregierung.de/breg-de/aktuelles/beitragsgemessungsgrenzen-2386514" },
+    { label: "Deutsche Rentenversicherung: Rechengrößen in der Sozialversicherung 2027 (Versicherungspflichtgrenze)", url: "https://www.deutsche-rentenversicherung.de/DRV/DE/Ueber-uns-und-Presse/Presse/Meldungen/2026/261120-sv-rechengroessen-vo-2027" },
     { label: "Gesetze im Internet: § 6 SGB V, Versicherungsfreiheit", url: "https://www.gesetze-im-internet.de/sgb_5/__6.html" },
     { label: "Gesetze im Internet: § 257 SGB V, Beitragszuschüsse für Beschäftigte", url: "https://www.gesetze-im-internet.de/sgb_5/__257.html" },
     { label: "Bundesgesundheitsministerium: Beiträge der gesetzlichen Krankenversicherung", url: "https://www.bundesgesundheitsministerium.de/beitraege" },
