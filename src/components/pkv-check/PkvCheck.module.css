@@ -488,12 +488,25 @@
   font-weight: 600;
 }
 
-.proCon ul {
+.pcList {
   margin: 0;
   padding-inline-start: 20px;
   display: grid;
   gap: 8px;
   line-height: 1.55;
+}
+
+.source {
+  display: inline-block;
+  margin-top: 2px;
+  font-size: 14px;
+  color: var(--text-muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.source:hover {
+  color: var(--red-dark);
 }
 
 .health {
@@ -618,5 +631,10 @@
   .warn,
   .health {
     break-inside: avoid;
+  }
+
+  .rTitle:focus,
+  .rTitle:focus-visible {
+    outline: none;
   }
 }

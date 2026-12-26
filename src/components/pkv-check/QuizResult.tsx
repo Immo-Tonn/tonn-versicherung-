@@ -74,22 +74,34 @@ export default function QuizResult({ e, onZurueck, onNeu, onTermin }: Props) {
       {(e.dafuer.length > 0 || e.dagegen.length > 0) && (
         <section className={styles.rSection} aria-labelledby="pkv-abwaegen">
           <h2 id="pkv-abwaegen" className={styles.rH2}>
-            Vorteile und Risiken
+            {e.dafuer.length > 0 ? "Vorteile und Risiken" : "Das sollten Sie bedenken"}
           </h2>
-          <div className={styles.proCon}>
+          <div className={e.dafuer.length > 0 ? styles.proCon : undefined}>
+            {e.dafuer.length > 0 && (
+              <div>
+                <h3 className={styles.pcTitle}>Das kann dafür sprechen</h3>
+                <ul className={styles.pcList}>
+                  {e.dafuer.map((z) => (
+                    <li key={z.text}>
+                      {z.text}
+                      {z.quelle && (
+                        <>
+                          {" "}
+                          <a href={z.quelle.url} target="_blank" rel="noopener noreferrer" className={styles.source}>
+                            Quelle: {z.quelle.label}
+                          </a>
+                        </>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
             <div>
-              <h3 className={styles.pcTitle}>Das kann dafür sprechen</h3>
-              <ul>
-                {e.dafuer.map((t) => (
-                  <li key={t}>{t}</li>
-                ))}
-              </ul>
-            </div>
-            <div>
-              <h3 className={styles.pcTitle}>Das sollten Sie bedenken</h3>
-              <ul>
-                {e.dagegen.map((t) => (
-                  <li key={t}>{t}</li>
+              {e.dafuer.length > 0 && <h3 className={styles.pcTitle}>Das sollten Sie bedenken</h3>}
+              <ul className={styles.pcList}>
+                {e.dagegen.map((z) => (
+                  <li key={z.text}>{z.text}</li>
                 ))}
               </ul>
             </div>

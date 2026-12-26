@@ -17,6 +17,7 @@ import {
   type Punkt,
   type Warnung,
   type Wenn,
+  type Zeile,
 } from "./config.ts";
 
 const MIN_PUNKTE = 3;
@@ -99,7 +100,8 @@ export function geschaetzteAnzahl(a: Antworten): number {
         const moeglich = bedingungen.some((b) =>
           (Object.entries(b) as [FrageId, readonly string[]][]).every(([id, werte]) => a[id] === undefined || werte.includes(a[id]!)),
         );
-        const key = offen[0];
+        // Fragen mit mehreren Alternativen (z. B. „Wichtigstes“) zählen für sich; sonst einmal je offener Antwort
+        const key = bedingungen.length > 1 ? f.id : offen[0];
         if (moeglich && !offenGezaehlt.has(key)) {
           offenGezaehlt.add(key);
           n++;
@@ -112,6 +114,15 @@ export function geschaetzteAnzahl(a: Antworten): number {
   return n;
 }
 
+export type ZeileAnzeige = { text: string; quelle?: { label: string; url: string } };
+
+/** Bedingte Zeilen filtern; Prüfhinweise für Andreas werden nicht weitergegeben. */
+function zeilen(liste: readonly Zeile[], a: Antworten): ZeileAnzeige[] {
+  return liste
+    .filter((z) => typeof z === "string" || passt(z.wenn, a))
+    .map((z) => (typeof z === "string" ? { text: z } : { text: z.text, ...(z.quelle ? { quelle: z.quelle } : {}) }));
+}
+
 export type ErgebnisAnzeige = {
   id: Ergebnis["id"];
   titel: string;
@@ -119,8 +130,8 @@ export type ErgebnisAnzeige = {
   warnungen: Warnung[];
   punkte: Punkt[];
   fragen: string[];
-  dafuer: string[];
-  dagegen: string[];
+  dafuer: ZeileAnzeige[];
+  dagegen: ZeileAnzeige[];
   link: Ergebnis["link"];
   terminHervorheben: boolean;
 };
@@ -144,13 +155,15 @@ export function ergebnis(a: Antworten): ErgebnisAnzeige | null {
   return {
     id: e.id,
     titel,
-    einleitung: e.einleitung,
-    warnungen: WARNUNGEN.filter((w) => passt(w.wenn, sauber) && !w.nichtBei?.includes(e.id)),
+    einleitung: e.einleitungVarianten?.find((v) => passt(v.wenn, sauber))?.text ?? e.einleitung,
+    warnungen: WARNUNGEN.filter((w) => passt(w.wenn, sauber) && !w.nichtBei?.includes(e.id) && (!w.nurBei || w.nurBei.includes(e.id))),
     punkte: punkte.slice(0, MAX_PUNKTE),
-    fragen: e.fragen.slice(0, MAX_FRAGEN),
-    dafuer: [...e.dafuer],
-    dagegen: [...e.dagegen],
+    fragen: zeilen(e.fragen, sauber)
+      .map((z) => z.text)
+      .slice(0, MAX_FRAGEN),
+    dafuer: zeilen(e.dafuer, sauber),
+    dagegen: zeilen(e.dagegen, sauber),
     link: e.link,
-    terminHervorheben: e.terminHervorheben,
+    terminHervorheben: e.terminHervorheben && !(e.terminLeiseWenn && passt(e.terminLeiseWenn, sauber)),
   };
 }

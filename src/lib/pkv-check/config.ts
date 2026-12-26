@@ -58,6 +58,9 @@ export type Punkt = {
   fuerAndreas?: string;
 };
 
+/** Text, der nur unter einer Bedingung erscheint, optional mit Quelle und Prüfhinweis */
+export type Zeile = string | { text: string; wenn?: Wenn; quelle?: { label: string; url: string }; fuerAndreas?: string };
+
 export type Ergebnis = {
   id: "unterGrenze" | "bestand" | "angestellt" | "selbststaendig" | "beamte" | "sonstige";
   wenn: Wenn;
@@ -65,20 +68,23 @@ export type Ergebnis = {
   /** optional abweichender Titel, z. B. bei „Weiß ich nicht“ */
   titelVarianten?: readonly { wenn: Wenn; titel: string }[];
   einleitung: string;
+  einleitungVarianten?: readonly { wenn: Wenn; text: string }[];
   punkte: readonly Punkt[];
   /** Nur wenn sonst weniger als 3 Punkte zusammenkommen, werden diese Punkte der Reihe nach ergänzt. */
   reserve?: readonly Punkt[];
-  fragen: readonly string[];
+  fragen: readonly Zeile[];
   /** Vor- und Nachteile gleichrangig; leer = Abschnitt entfällt */
-  dafuer: readonly string[];
-  dagegen: readonly string[];
+  dafuer: readonly Zeile[];
+  dagegen: readonly Zeile[];
   link: { text: string; href: string };
   /** false = keine große Terminschaltfläche, nur ein Textlink (z. B. wenn die PKV derzeit nicht möglich ist) */
   terminHervorheben: boolean;
+  /** Bei diesen Antworten nur ein Textlink statt der großen Terminschaltfläche */
+  terminLeiseWenn?: Wenn;
   fuerAndreas?: string;
 };
 
-export type Warnung = { id: string; titel: string; text: string; wenn: Wenn; nichtBei?: readonly Ergebnis["id"][] };
+export type Warnung = { id: string; titel: string; text: string; wenn: Wenn; nichtBei?: readonly Ergebnis["id"][]; nurBei?: readonly Ergebnis["id"][] };
 
 /* ------------------------------------------------------------------ Fragen */
 
@@ -198,6 +204,13 @@ export const FRAGEN: readonly Frage[] = [
   },
   {
     id: "wichtig",
+    // nicht bei bereits privat Versicherten (dort fragt „Was beschäftigt Sie“ dasselbe)
+    wenn: [
+      { status: ["angestellt"] },
+      { status: ["selbststaendig"], versichertJetzt: ["gesetzlich", "weissNicht"] },
+      { status: ["beamte"] },
+      { status: ["sonstige"] },
+    ],
     titel: "Was ist Ihnen bei der Krankenversicherung am wichtigsten?",
     optionen: [
       { id: "leistungen", label: "Umfangreiche Leistungen" },
@@ -211,18 +224,28 @@ export const FRAGEN: readonly Frage[] = [
 
 /* ------------------------------------------------------------------ Gemeinsame Texte */
 
-const DAFUER_ALLGEMEIN = [
+const VZ_QUELLE = {
+  label: "Verbraucherzentrale: Private Krankenversicherung, nicht für jeden sinnvoll",
+  url: "https://www.verbraucherzentrale.de/wissen/gesundheit-pflege/krankenversicherung/private-krankenversicherung-nicht-fuer-jeden-sinnvoll-13884",
+};
+
+const DAFUER_ALLGEMEIN: readonly Zeile[] = [
   "Der Beitrag hängt nicht vom Einkommen ab, sondern unter anderem vom Eintrittsalter, vom Gesundheitszustand bei Vertragsbeginn, vom Tarif und vom Selbstbehalt.",
   "Leistungen und Selbstbehalt werden im Vertrag festgelegt und lassen sich an Ihre Bedürfnisse anpassen.",
-  "Für Alleinstehende und kinderlose Paare, bei denen beide berufstätig sind, kann die PKV finanziell sinnvoll sein (so die Verbraucherzentrale).",
-] as const;
+  {
+    text: "Für Alleinstehende und kinderlose Ehepaare, bei denen beide berufstätig sind, kann die PKV nach Einschätzung der Verbraucherzentrale finanziell sinnvoll sein.",
+    wenn: { familie: ["allein", "partner"] },
+    quelle: VZ_QUELLE,
+    fuerAndreas: "Quelle geprüft am 27.12.2026 (Stand der Seite 17.09.2026): „Alleinstehende und kinderlose Eheleute, die beide berufstätig sind“.",
+  },
+];
 
-const DAGEGEN_ALLGEMEIN = [
+const DAGEGEN_ALLGEMEIN: readonly Zeile[] = [
   "Beiträge können im Laufe der Jahre steigen. Im Ruhestand sinken sie nicht automatisch.",
   "Eine Rückkehr in die gesetzliche Krankenversicherung ist oft schwierig oder nicht möglich.",
-  "Für jedes Kind und für Partner ohne eigenes Einkommen ist ein eigener Vertrag mit eigenem Beitrag nötig.",
+  "Kinder und Partner ohne eigenes Einkommen sind in der PKV nicht beitragsfrei mitversichert. Wer privat versichert wird, braucht einen eigenen Vertrag.",
   "Bei Vorerkrankungen sind Risikozuschläge, Leistungsausschlüsse oder eine Ablehnung möglich.",
-] as const;
+];
 
 const LANGFRISTIG: Punkt = {
   titel: "Eine Entscheidung für viele Jahre",
@@ -374,7 +397,7 @@ export const ERGEBNISSE: readonly Ergebnis[] = [
       },
       {
         titel: "Der Arbeitgeberzuschuss",
-        text: "Ihr Arbeitgeber zahlt einen Zuschuss zum Beitrag, höchstens die Hälfte Ihres tatsächlichen Beitrags. Voraussetzung ist ein Tarif, der die gesetzlichen Anforderungen erfüllt (§ 257 SGB V).",
+        text: "Ihr Arbeitgeber zahlt einen Zuschuss zum Beitrag, höchstens die Hälfte Ihres tatsächlichen Beitrags und höchstens bis zum gesetzlichen Höchstbetrag. Voraussetzung ist ein Tarif, der die gesetzlichen Anforderungen erfüllt (§ 257 SGB V).",
         weil: "Sie haben angegeben, dass Sie angestellt sind.",
       },
     ],
@@ -395,7 +418,7 @@ export const ERGEBNISSE: readonly Ergebnis[] = [
     wenn: { status: ["selbststaendig"] },
     titel: "Selbstständig: Diese Punkte sind für Sie wichtig",
     einleitung:
-      "Für Selbstständige gilt keine Einkommensgrenze: Sie können zwischen gesetzlicher und privater Krankenversicherung wählen. Wichtig ist, dass der Beitrag auch in schwachen Zeiten tragbar bleibt.",
+      "Für Selbstständige gilt keine Einkommensgrenze: Sie können in der Regel zwischen gesetzlicher und privater Krankenversicherung wählen. Wichtig ist, dass der Beitrag auch in schwachen Zeiten tragbar bleibt.",
     punkte: [
       {
         titel: "Fester Beitrag bei schwankendem Einkommen",
@@ -436,6 +459,7 @@ export const ERGEBNISSE: readonly Ergebnis[] = [
     dagegen: DAGEGEN_ALLGEMEIN,
     link: { text: "PKV für Selbstständige und Freiberufler", href: "/private-krankenversicherung/selbststaendige" },
     terminHervorheben: true,
+    fuerAndreas: "„in der Regel“: Ausnahmen bitte prüfen, z. B. Versicherungspflicht über die Künstlersozialkasse.",
   },
   {
     id: "beamte",
@@ -443,6 +467,12 @@ export const ERGEBNISSE: readonly Ergebnis[] = [
     titel: "Beamtin, Beamter oder Anwärter: Diese Punkte sind für Sie wichtig",
     einleitung:
       "Für Beamtinnen und Beamte übernimmt die Beihilfe einen Teil der Krankheitskosten. Privat versichert wird in der Regel nur der übrige Teil.",
+    einleitungVarianten: [
+      {
+        wenn: { beihilfe: ["nein"] },
+        text: "Für Beamtinnen und Beamte gelten bei der Krankenversicherung eigene Regeln. Wenn Sie keine Beihilfe erhalten, klären Sie zuerst, welche Regelung Ihr Dienstherr vorsieht.",
+      },
+    ],
     punkte: [
       {
         titel: "Beihilfe und Restkostentarif",
@@ -453,8 +483,15 @@ export const ERGEBNISSE: readonly Ergebnis[] = [
       {
         titel: "Zuerst die Beihilfe klären",
         text: "Ob und in welcher Höhe Sie Beihilfe erhalten, regelt Ihr Dienstherr. Davon hängt ab, welcher Anteil privat versichert werden muss.",
-        weil: "Sie haben angegeben, dass Sie keine Beihilfe haben oder es nicht wissen.",
-        wenn: { beihilfe: ["nein", "weissNicht"] },
+        weil: "Sie haben angegeben, dass Sie nicht wissen, ob Sie Anspruch auf Beihilfe haben.",
+        wenn: { beihilfe: ["weissNicht"] },
+      },
+      {
+        titel: "Ohne Beihilfe: die Regelung Ihres Dienstherrn klären",
+        text: "Fragen Sie Ihren Dienstherrn, ob Sie Heilfürsorge erhalten oder eine andere Regelung für Sie gilt. Davon hängt ab, welche Absicherung Sie zusätzlich brauchen.",
+        weil: "Sie haben angegeben, dass Sie keinen Anspruch auf Beihilfe haben.",
+        wenn: { beihilfe: ["nein"] },
+        fuerAndreas: "Bitte prüfen, ob der Hinweis auf Heilfürsorge (z. B. Polizei, Bundeswehr, Feuerwehr) so passt.",
       },
       {
         titel: "Anwärterzeit und Referendariat",
@@ -470,7 +507,7 @@ export const ERGEBNISSE: readonly Ergebnis[] = [
       },
       {
         titel: "Ehepartner und Kinder",
-        text: "Für Ehe- oder Lebenspartner und Kinder gelten bei der Beihilfe oft andere Sätze. Jede Person braucht einen eigenen, passenden Tarif.",
+        text: "Für Ehe- oder Lebenspartner und Kinder gelten bei der Beihilfe oft andere Sätze. Sie sind in der PKV nicht beitragsfrei mitversichert: Wer privat versichert wird, braucht einen eigenen, passenden Tarif.",
         weil: "Sie haben eine Partnerschaft oder Kinder angegeben.",
         wenn: { familie: ["partner", "kinderGeplant", "kinderVorhanden"] },
       },
@@ -489,9 +526,13 @@ export const ERGEBNISSE: readonly Ergebnis[] = [
       "Passt der Tarif genau zu meinem Beihilfesatz?",
       "Was gilt beim Übergang von der Anwärterzeit in das Beamtenverhältnis?",
       "Wie sind Ehepartner und Kinder abgesichert?",
+      {
+        text: "Kommt für mich auch die gesetzliche Krankenversicherung infrage, und gibt es bei meinem Dienstherrn eine pauschale Beihilfe?",
+        fuerAndreas: "Pauschale Beihilfe gibt es nur in einigen Bundesländern und beim Bund nicht überall: bitte prüfen, ob die Frage so bleiben soll.",
+      },
     ],
     dafuer: [
-      "Mit Beihilfe muss nur der übrige Teil der Kosten privat versichert werden.",
+      { text: "Mit Beihilfe muss nur der übrige Teil der Kosten privat versichert werden.", wenn: { beihilfe: ["ja", "weissNicht"] } },
       ...DAFUER_ALLGEMEIN.slice(0, 2),
     ],
     dagegen: DAGEGEN_ALLGEMEIN,
@@ -502,7 +543,10 @@ export const ERGEBNISSE: readonly Ergebnis[] = [
     id: "sonstige",
     wenn: { status: ["sonstige"] },
     titel: "Ihre Situation ändert sich: Das sollten Sie im Blick behalten",
-    titelVarianten: [{ wenn: { situation: ["studium"] }, titel: "Im Studium: Was Sie jetzt und später klären sollten" }],
+    titelVarianten: [
+      { wenn: { situation: ["studium"] }, titel: "Im Studium: Was Sie jetzt und später klären sollten" },
+      { wenn: { situation: ["ohneBeschaeftigung", "weissNicht"] }, titel: "Ihre Situation ist noch offen: Das sollten Sie im Blick behalten" },
+    ],
     einleitung: "Welche Krankenversicherung infrage kommt, hängt vor allem davon ab, welcher berufliche Status als Nächstes kommt.",
     punkte: [
       {
@@ -526,9 +570,10 @@ export const ERGEBNISSE: readonly Ergebnis[] = [
       },
       {
         titel: "Bald selbstständig",
-        text: "Mit der Selbstständigkeit können Sie zwischen gesetzlicher und privater Krankenversicherung wählen. Wichtig sind dann der Beitrag bei schwankendem Einkommen, Rücklagen und Krankentagegeld.",
+        text: "Mit der Selbstständigkeit können Sie in der Regel zwischen gesetzlicher und privater Krankenversicherung wählen. Wichtig sind dann der Beitrag bei schwankendem Einkommen, Rücklagen und Krankentagegeld.",
         weil: "Sie haben angegeben, dass Sie sich bald selbstständig machen.",
         wenn: { situation: ["baldSelbststaendig"] },
+        fuerAndreas: "„in der Regel“: Ausnahmen bitte prüfen, z. B. Versicherungspflicht über die Künstlersozialkasse.",
       },
       {
         titel: "Bald verbeamtet",
@@ -556,10 +601,16 @@ export const ERGEBNISSE: readonly Ergebnis[] = [
       "Wie bin ich bis dahin versichert?",
       "Welche Entscheidung muss ich zu welchem Zeitpunkt treffen?",
     ],
-    dafuer: DAFUER_ALLGEMEIN,
+    // keine Vorteile der PKV im Studium und ohne Beschäftigung
+    dafuer: DAFUER_ALLGEMEIN.map((z) =>
+      typeof z === "string"
+        ? { text: z, wenn: { situation: ["baldAngestellt", "baldSelbststaendig", "baldVerbeamtet", "weissNicht"] } }
+        : { ...z, wenn: [{ ...(z.wenn as Bedingung), situation: ["baldAngestellt", "baldSelbststaendig", "baldVerbeamtet", "weissNicht"] }] },
+    ),
     dagegen: DAGEGEN_ALLGEMEIN,
     link: { text: "Private Krankenversicherung: Überblick", href: "/private-krankenversicherung" },
     terminHervorheben: true,
+    terminLeiseWenn: { situation: ["ohneBeschaeftigung"] },
   },
 ];
 
@@ -568,13 +619,13 @@ export const ERGEBNISSE: readonly Ergebnis[] = [
 export const BAUSTEINE: readonly Punkt[] = [
   {
     titel: "Kinder in der PKV",
-    text: "In der PKV braucht jedes Kind einen eigenen Vertrag mit eigenem Beitrag. In der gesetzlichen Krankenversicherung können Kinder unter bestimmten Voraussetzungen ohne eigenen Beitrag familienversichert sein.",
+    text: "Kinder sind in der PKV nicht beitragsfrei mitversichert. Wird ein Kind privat versichert, braucht es einen eigenen Vertrag mit eigenem Beitrag. In der gesetzlichen Krankenversicherung können Kinder unter bestimmten Voraussetzungen ohne eigenen Beitrag familienversichert sein.",
     weil: "Sie haben angegeben, dass Sie Kinder haben oder planen.",
     wenn: { familie: ["kinderGeplant", "kinderVorhanden"] },
   },
   {
     titel: "Partner ohne eigenes Einkommen",
-    text: "Hat Ihr Partner oder Ihre Partnerin später kein eigenes Einkommen, braucht er oder sie in der PKV einen eigenen Vertrag mit eigenem Beitrag.",
+    text: "Partner ohne eigenes Einkommen sind in der PKV nicht beitragsfrei mitversichert. Wird Ihr Partner oder Ihre Partnerin privat versichert, braucht er oder sie einen eigenen Vertrag mit eigenem Beitrag.",
     weil: "Sie haben eine Partnerschaft angegeben.",
     wenn: { familie: ["partner"] },
   },
@@ -610,9 +661,16 @@ export const WARNUNGEN: readonly Warnung[] = [
   {
     id: "ab55",
     wenn: { alter: ["ab55"] },
-    nichtBei: ["unterGrenze"],
+    nichtBei: ["unterGrenze", "bestand"],
     titel: "Ab 55 ist eine Rückkehr in die GKV meist nicht mehr möglich",
     text: "Wer mit 55 Jahren oder älter privat versichert ist, kann in der Regel nicht mehr in die gesetzliche Krankenversicherung zurückkehren (§ 6 Abs. 3a SGB V). Eine Entscheidung für die PKV gilt dann meist dauerhaft.",
+  },
+  {
+    id: "ab55Bestand",
+    wenn: { alter: ["ab55"] },
+    nurBei: ["bestand"],
+    titel: "Ab 55 ist eine Rückkehr in die GKV meist nicht mehr möglich",
+    text: "Wer mit 55 Jahren oder älter privat versichert ist, kann in der Regel nicht mehr in die gesetzliche Krankenversicherung zurückkehren (§ 6 Abs. 3a SGB V).",
   },
 ];
 
