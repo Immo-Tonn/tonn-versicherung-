@@ -5,29 +5,17 @@
  *  - FRAGEN: in dieser Reihenfolge gestellt. „wenn“ = die Frage kommt nur, wenn die genannten Antworten gegeben wurden.
  *    Mehrere Bedingungen in [ … ] bedeuten „eine davon reicht“. „endetBei“ = nach dieser Antwort kommt sofort das Ergebnis.
  *  - ERGEBNISSE: das erste Ergebnis, dessen „wenn“ passt, wird gezeigt.
- *  - BAUSTEINE: zusätzliche Punkte, die zu jedem Ergebnis kommen können (Familie, Wichtigstes).
+ *  - BAUSTEINE: zusätzliche Punkte, die zu jedem Ergebnis kommen können (Kinder, Grund für den Check).
  *  - „fuerAndreas“ wird nie angezeigt: Hinweise zum Prüfen.
  *
  * Die Antworten werden nur im Browser gehalten und nirgends gespeichert oder gesendet.
  * Keine Fragen zur Gesundheit, kein genaues Einkommen, kein Geburtsdatum.
  */
-import { grenzeAb, grenzeText } from "./rechengroessen.ts";
+import { grenzeAb, grenzeJahr, grenzeText, versicherungspflichtgrenze } from "./rechengroessen.ts";
 
 /* ------------------------------------------------------------------ Typen */
 
-export type FrageId =
-  | "status"
-  | "alter"
-  | "einkommen"
-  | "versichertJetzt"
-  | "einkommenVerlauf"
-  | "beamtenstatus"
-  | "beihilfe"
-  | "taetigkeit"
-  | "sorge"
-  | "situation"
-  | "familie"
-  | "wichtig";
+export type FrageId = "beruf" | "versichert" | "einkommen" | "einnahmen" | "beihilfe" | "naechstes" | "warum" | "klaeren" | "kinder" | "alter";
 
 export type Antworten = Partial<Record<FrageId, string>>;
 
@@ -65,7 +53,7 @@ export type Ergebnis = {
   id: "unterGrenze" | "bestand" | "angestellt" | "selbststaendig" | "beamte" | "sonstige";
   wenn: Wenn;
   titel: string;
-  /** optional abweichender Titel, z. B. bei „Weiß ich nicht“ */
+  /** optional abweichender Titel (erster passender gilt) */
   titelVarianten?: readonly { wenn: Wenn; titel: string }[];
   einleitung: string;
   einleitungVarianten?: readonly { wenn: Wenn; text: string }[];
@@ -88,24 +76,111 @@ export type Warnung = { id: string; titel: string; text: string; wenn: Wenn; nic
 
 /* ------------------------------------------------------------------ Fragen */
 
-const WEISS_NICHT: Option = { id: "weissNicht", label: "Weiß ich nicht" };
+/** Wer noch nicht privat versichert ist */
+const NICHT_PRIVAT = ["gesetzlich", "anders"] as const;
 
 export const FRAGEN: readonly Frage[] = [
   {
-    id: "status",
-    titel: "Wie sind Sie zurzeit beruflich tätig oder versichert?",
+    id: "beruf",
+    titel: "Was machen Sie beruflich?",
     optionen: [
-      { id: "angestellt", label: "Angestellt" },
-      { id: "selbststaendig", label: "Selbstständig oder freiberuflich" },
-      { id: "beamte", label: "Beamtin, Beamter oder Anwärter" },
-      { id: "privat", label: "Bereits privat versichert", hinweis: "Sie haben heute schon eine private Krankenvollversicherung." },
-      { id: "sonstige", label: "Etwas anderes oder noch offen", hinweis: "Zum Beispiel Studium, ohne Beschäftigung oder ein Wechsel steht bevor." },
+      { id: "angestellt", label: "Ich bin angestellt" },
+      { id: "selbststaendig", label: "Ich bin selbstständig oder freiberuflich tätig" },
+      { id: "verbeamtet", label: "Ich bin verbeamtet" },
+      { id: "anwaerter", label: "Ich bin Anwärter/in oder im Referendariat" },
+      { id: "studium", label: "Ich studiere" },
+      { id: "nichtBerufstaetig", label: "Ich bin zurzeit nicht berufstätig" },
+    ],
+  },
+  {
+    id: "versichert",
+    titel: "Wie sind Sie zurzeit krankenversichert?",
+    optionen: [
+      { id: "gesetzlich", label: "Gesetzlich", hinweis: "Auch, wenn Sie familienversichert sind." },
+      { id: "privat", label: "Privat" },
+      { id: "anders", label: "Anders oder ich bin nicht sicher" },
+    ],
+  },
+  {
+    id: "einkommen",
+    wenn: { beruf: ["angestellt"], versichert: NICHT_PRIVAT },
+    titel: `Verdienen Sie mehr als ${grenzeJahr} brutto im Jahr?`,
+    hinweis: `Ab dieser Grenze können Angestellte in der Regel in die private Krankenversicherung wechseln. Sie gilt ab dem 1. Januar ${versicherungspflichtgrenze.jahr}.`,
+    optionen: [
+      { id: "ja", label: "Ja" },
+      { id: "nein", label: "Nein" },
+      { id: "unsicher", label: "Ich liege knapp an der Grenze oder bin nicht sicher" },
+    ],
+    endetBei: ["nein"],
+  },
+  {
+    id: "einnahmen",
+    wenn: { beruf: ["selbststaendig"], versichert: NICHT_PRIVAT },
+    titel: "Wie regelmäßig sind Ihre Einnahmen?",
+    optionen: [
+      { id: "gleichmaessig", label: "Ziemlich gleichmäßig" },
+      { id: "schwankend", label: "Sie schwanken stark" },
+      { id: "anfang", label: "Ich fange gerade erst an" },
+    ],
+  },
+  {
+    id: "beihilfe",
+    wenn: { beruf: ["verbeamtet", "anwaerter"], versichert: NICHT_PRIVAT },
+    titel: "Bekommen Sie Beihilfe?",
+    hinweis: "Dann übernimmt Ihr Dienstherr einen Teil Ihrer Krankheitskosten.",
+    optionen: [
+      { id: "ja", label: "Ja" },
+      { id: "nein", label: "Nein, für mich gilt Heilfürsorge oder eine andere Regelung" },
+      { id: "unsicher", label: "Ich bin nicht sicher" },
+    ],
+  },
+  {
+    id: "naechstes",
+    wenn: { beruf: ["studium", "nichtBerufstaetig"], versichert: NICHT_PRIVAT },
+    titel: "Was kommt bei Ihnen als Nächstes?",
+    optionen: [
+      { id: "anstellung", label: "Eine Anstellung" },
+      { id: "selbststaendigkeit", label: "Eine Selbstständigkeit" },
+      { id: "verbeamtung", label: "Eine Verbeamtung" },
+      { id: "offen", label: "Das ist noch offen" },
+    ],
+  },
+  {
+    id: "warum",
+    wenn: { beruf: ["angestellt", "selbststaendig", "verbeamtet", "anwaerter"], versichert: NICHT_PRIVAT },
+    titel: "Warum denken Sie gerade über die private Krankenversicherung nach?",
+    optionen: [
+      { id: "leistungen", label: "Ich wünsche mir bessere Leistungen" },
+      { id: "beitragHoch", label: "Mein jetziger Beitrag kommt mir hoch vor" },
+      { id: "situation", label: "Meine berufliche Situation ändert sich" },
+      { id: "informieren", label: "Ich möchte mich erst einmal informieren" },
+    ],
+  },
+  {
+    id: "klaeren",
+    wenn: { versichert: ["privat"] },
+    titel: "Was möchten Sie bei Ihrer privaten Krankenversicherung klären?",
+    optionen: [
+      { id: "gestiegen", label: "Mein Beitrag ist gestiegen" },
+      { id: "leistungen", label: "Ich hätte gern andere Leistungen" },
+      { id: "alter", label: "Wie hoch mein Beitrag im Alter wird" },
+      { id: "passt", label: "Ob mein Tarif noch zu mir passt" },
+    ],
+  },
+  {
+    id: "kinder",
+    titel: "Haben Sie Kinder oder möchten Sie welche?",
+    optionen: [
+      { id: "ja", label: "Ja, ich habe Kinder" },
+      { id: "geplant", label: "Noch nicht, aber ich möchte welche" },
+      { id: "nein", label: "Nein" },
+      { id: "keineAngabe", label: "Möchte ich nicht angeben" },
     ],
   },
   {
     id: "alter",
     titel: "Wie alt sind Sie?",
-    hinweis: "Wir fragen nur nach der Altersgruppe.",
+    hinweis: "Das Alter spielt beim Beitrag und bei einer möglichen Rückkehr in die gesetzliche Krankenversicherung eine Rolle.",
     optionen: [
       { id: "u35", label: "Unter 35" },
       { id: "35-44", label: "35 bis 44" },
@@ -113,116 +188,12 @@ export const FRAGEN: readonly Frage[] = [
       { id: "ab55", label: "55 oder älter" },
     ],
   },
-  {
-    id: "einkommen",
-    wenn: { status: ["angestellt"] },
-    titel: "Liegt Ihr regelmäßiges Jahresbruttoeinkommen über der Versicherungspflichtgrenze?",
-    hinweis: `${grenzeAb} liegt sie bei ${grenzeText}. Ihr genaues Einkommen fragen wir nicht ab.`,
-    optionen: [{ id: "ueber", label: "Ja, darüber" }, { id: "unter", label: "Nein, darunter" }, WEISS_NICHT],
-    endetBei: ["unter"],
-  },
-  {
-    id: "versichertJetzt",
-    wenn: { status: ["selbststaendig"] },
-    titel: "Wie sind Sie zurzeit krankenversichert?",
-    optionen: [{ id: "gesetzlich", label: "Gesetzlich" }, { id: "privat", label: "Privat" }, WEISS_NICHT],
-  },
-  {
-    id: "einkommenVerlauf",
-    wenn: { status: ["selbststaendig"], versichertJetzt: ["gesetzlich", "weissNicht"] },
-    titel: "Wie verläuft Ihr Einkommen?",
-    optionen: [
-      { id: "gleichmaessig", label: "Eher gleichmäßig" },
-      { id: "schwankend", label: "Es schwankt deutlich" },
-      { id: "gruendung", label: "Ich bin in der Gründungsphase" },
-      WEISS_NICHT,
-    ],
-  },
-  {
-    id: "beamtenstatus",
-    wenn: { status: ["beamte"] },
-    titel: "Welchen Status haben Sie?",
-    optionen: [
-      { id: "verbeamtet", label: "Beamtin oder Beamter auf Probe oder auf Lebenszeit" },
-      { id: "anwaerter", label: "Anwärterin, Anwärter oder im Referendariat" },
-      WEISS_NICHT,
-    ],
-  },
-  {
-    id: "beihilfe",
-    wenn: { status: ["beamte"] },
-    titel: "Haben Sie Anspruch auf Beihilfe?",
-    hinweis: "Die Beihilfe ist ein Zuschuss Ihres Dienstherrn zu den Krankheitskosten.",
-    optionen: [{ id: "ja", label: "Ja" }, { id: "nein", label: "Nein" }, WEISS_NICHT],
-  },
-  {
-    id: "taetigkeit",
-    wenn: { status: ["privat"] },
-    titel: "Wie sind Sie zurzeit beruflich tätig?",
-    optionen: [
-      { id: "angestellt", label: "Angestellt" },
-      { id: "selbststaendig", label: "Selbstständig oder freiberuflich" },
-      { id: "verbeamtet", label: "Verbeamtet" },
-      { id: "sonstiges", label: "Etwas anderes" },
-    ],
-  },
-  {
-    id: "sorge",
-    wenn: [{ status: ["privat"] }, { status: ["selbststaendig"], versichertJetzt: ["privat"] }],
-    titel: "Was beschäftigt Sie bei Ihrer privaten Krankenversicherung am meisten?",
-    optionen: [
-      { id: "beitrag", label: "Der Beitrag" },
-      { id: "leistungen", label: "Die Leistungen" },
-      { id: "alter", label: "Der Beitrag im Alter" },
-      WEISS_NICHT,
-    ],
-  },
-  {
-    id: "situation",
-    wenn: { status: ["sonstige"] },
-    titel: "Was trifft am ehesten auf Sie zu?",
-    optionen: [
-      { id: "studium", label: "Ich studiere" },
-      { id: "ohneBeschaeftigung", label: "Ich bin zurzeit ohne Beschäftigung" },
-      { id: "baldAngestellt", label: "Ich werde bald angestellt" },
-      { id: "baldSelbststaendig", label: "Ich mache mich bald selbstständig" },
-      { id: "baldVerbeamtet", label: "Ich werde bald verbeamtet" },
-      { id: "weissNicht", label: "Weiß ich noch nicht" },
-    ],
-  },
-  {
-    id: "familie",
-    titel: "Wie sieht Ihre Familiensituation aus?",
-    hinweis: "Wenn Sie Kinder haben und weitere planen, wählen Sie „Kinder vorhanden“.",
-    optionen: [
-      { id: "allein", label: "Alleinstehend, keine Kinder geplant" },
-      { id: "partner", label: "In Partnerschaft, keine Kinder geplant" },
-      { id: "kinderGeplant", label: "Kinder geplant" },
-      { id: "kinderVorhanden", label: "Kinder vorhanden" },
-      { id: "keineAngabe", label: "Möchte ich nicht angeben" },
-    ],
-  },
-  {
-    id: "wichtig",
-    // nicht bei bereits privat Versicherten (dort fragt „Was beschäftigt Sie“ dasselbe)
-    wenn: [
-      { status: ["angestellt"] },
-      { status: ["selbststaendig"], versichertJetzt: ["gesetzlich", "weissNicht"] },
-      { status: ["beamte"] },
-      { status: ["sonstige"] },
-    ],
-    titel: "Was ist Ihnen bei der Krankenversicherung am wichtigsten?",
-    optionen: [
-      { id: "leistungen", label: "Umfangreiche Leistungen" },
-      { id: "planbar", label: "Planbare Beiträge" },
-      { id: "familie", label: "Absicherung der Familie" },
-      { id: "alter", label: "Absicherung im Alter" },
-      WEISS_NICHT,
-    ],
-  },
 ];
 
 /* ------------------------------------------------------------------ Gemeinsame Texte */
+
+/** Erklärung beim ersten Vorkommen im Ergebnis */
+const GRENZE_ERKLAERT = `die Versicherungspflichtgrenze, also die Einkommensgrenze, ab der Angestellte nicht mehr gesetzlich versichert sein müssen`;
 
 const VZ_QUELLE = {
   label: "Verbraucherzentrale: Private Krankenversicherung, nicht für jeden sinnvoll",
@@ -230,33 +201,35 @@ const VZ_QUELLE = {
 };
 
 const DAFUER_ALLGEMEIN: readonly Zeile[] = [
-  "Der Beitrag hängt nicht vom Einkommen ab, sondern unter anderem vom Eintrittsalter, vom Gesundheitszustand bei Vertragsbeginn, vom Tarif und vom Selbstbehalt.",
-  "Leistungen und Selbstbehalt werden im Vertrag festgelegt und lassen sich an Ihre Bedürfnisse anpassen.",
+  "Ihr Beitrag hängt nicht von Ihrem Einkommen ab, sondern unter anderem von Ihrem Alter und Ihrer Gesundheit beim Einstieg, vom Tarif und vom Selbstbehalt.",
+  "Leistungen und Selbstbehalt stehen im Vertrag. Sie können sie passend zu Ihrem Bedarf wählen.",
   {
     text: "Für Alleinstehende und kinderlose Ehepaare, bei denen beide berufstätig sind, kann die PKV nach Einschätzung der Verbraucherzentrale finanziell sinnvoll sein.",
-    wenn: { familie: ["allein", "partner"] },
+    wenn: { kinder: ["nein"] },
     quelle: VZ_QUELLE,
     fuerAndreas: "Quelle geprüft am 27.12.2026 (Stand der Seite 17.09.2026): „Alleinstehende und kinderlose Eheleute, die beide berufstätig sind“.",
   },
 ];
 
 const DAGEGEN_ALLGEMEIN: readonly Zeile[] = [
-  "Beiträge können im Laufe der Jahre steigen. Im Ruhestand sinken sie nicht automatisch.",
-  "Eine Rückkehr in die gesetzliche Krankenversicherung ist oft schwierig oder nicht möglich.",
+  "Ihr Beitrag kann mit den Jahren steigen. Im Ruhestand sinkt er nicht von selbst.",
+  "Zurück in die gesetzliche Krankenversicherung geht es oft nur schwer oder gar nicht.",
   "Kinder und Partner ohne eigenes Einkommen sind in der PKV nicht beitragsfrei mitversichert. Wer privat versichert wird, braucht einen eigenen Vertrag.",
-  "Bei Vorerkrankungen sind Risikozuschläge, Leistungsausschlüsse oder eine Ablehnung möglich.",
+  "Bei Vorerkrankungen kann es Zuschläge oder Ausschlüsse geben, oder der Antrag wird abgelehnt.",
 ];
 
 const LANGFRISTIG: Punkt = {
   titel: "Eine Entscheidung für viele Jahre",
-  text: "Der Wechsel in die PKV lässt sich oft nicht rückgängig machen. Prüfen Sie, ob der Beitrag auch bei Elternzeit, Teilzeit oder im Ruhestand tragbar bleibt.",
-  weil: "Dieser Punkt betrifft alle, die einen Wechsel in die PKV prüfen.",
+  text: "Den Wechsel in die PKV können Sie oft nicht rückgängig machen. Prüfen Sie, ob Sie den Beitrag auch in der Elternzeit, in Teilzeit und im Ruhestand gut zahlen können.",
+  weil: "Das betrifft alle, die über einen Wechsel in die PKV nachdenken.",
 };
+
+const IN_DER_REGEL_HINWEIS = "„in der Regel“: Ausnahmen bitte prüfen, z. B. Versicherungspflicht über die Künstlersozialkasse.";
 
 /** Wird bei jedem Ergebnis gezeigt. */
 export const GESUNDHEIT = {
-  titel: "Gesundheitsfragen",
-  text: "Wenn Sie einen Antrag stellen, fragt der Versicherer nach Ihrer Gesundheit. Diese Fragen müssen vollständig und wahrheitsgemäß beantwortet werden. Im PKV-Check fragen wir nicht nach Ihrer Gesundheit.",
+  titel: "Fragen zur Gesundheit",
+  text: "Wenn Sie einen Antrag stellen, fragt der Versicherer nach Ihrer Gesundheit. Diese Fragen müssen Sie vollständig und ehrlich beantworten. Im PKV-Check fragen wir nicht nach Ihrer Gesundheit.",
   link: { text: "Anonyme Risikovoranfrage: Ablauf, Nutzen und Grenzen", href: "/wissen/anonyme-risikovoranfrage" },
 } as const;
 
@@ -266,7 +239,7 @@ export const TERMIN = {
   text: "Persönliches Erstgespräch mit Andreas Tonn buchen",
   href: "/termin",
   /** Für Ergebnisse ohne hervorgehobenen Termin */
-  leise: "Wenn Sie trotzdem Fragen haben, können Sie ein Gespräch vereinbaren.",
+  leise: "Wenn Sie trotzdem Fragen haben, können Sie gern ein Gespräch vereinbaren.",
 } as const;
 
 /* ------------------------------------------------------------------ Ergebnisse (erstes passendes gilt) */
@@ -274,30 +247,29 @@ export const TERMIN = {
 export const ERGEBNISSE: readonly Ergebnis[] = [
   {
     id: "unterGrenze",
-    wenn: { status: ["angestellt"], einkommen: ["unter"] },
-    titel: "Angestellt mit Einkommen unter der Versicherungspflichtgrenze",
-    einleitung:
-      "Für Angestellte mit einem Einkommen unter der Versicherungspflichtgrenze ist eine private Vollversicherung derzeit in der Regel nicht möglich. Sie sind in der gesetzlichen Krankenversicherung pflichtversichert.",
+    wenn: { beruf: ["angestellt"], einkommen: ["nein"] },
+    titel: "Sie sind angestellt und verdienen unter der Grenze: Das bedeutet es für Sie",
+    einleitung: `Ihr Einkommen liegt unter ${GRENZE_ERKLAERT}. Eine private Vollversicherung ist für Sie deshalb zurzeit in der Regel nicht möglich. Sie bleiben gesetzlich versichert.`,
     punkte: [
       {
         titel: "Die Grenze ändert sich jedes Jahr",
-        text: `${grenzeAb} liegt die Versicherungspflichtgrenze bei ${grenzeText}. Sie wird jedes Jahr zum 1. Januar angepasst.`,
-        weil: "Sie haben angegeben, dass Ihr Einkommen unter der Grenze liegt.",
+        text: `${grenzeAb} liegt sie bei ${grenzeText}. Sie wird jedes Jahr zum 1. Januar angepasst.`,
+        weil: "Sie haben angegeben, dass Sie unter der Grenze verdienen.",
       },
       {
         titel: "Wenn Ihr Einkommen steigt",
-        text: "Steigt Ihr regelmäßiges Jahreseinkommen über die Grenze und voraussichtlich auch über die Grenze des folgenden Jahres, ist ein Wechsel in der Regel zum Jahreswechsel möglich. Dann lohnt es sich, die Frage neu zu prüfen.",
-        weil: "Sie sind angestellt und liegen derzeit unter der Grenze.",
+        text: "Liegt Ihr regelmäßiges Jahreseinkommen später über der Grenze und voraussichtlich auch über der Grenze des nächsten Jahres, ist ein Wechsel meist zum Jahreswechsel möglich. Dann lohnt sich ein neuer Blick.",
+        weil: "Sie sind angestellt und verdienen zurzeit unter der Grenze.",
       },
       {
-        titel: "Wenn sich Ihr Status ändert",
-        text: "Wenn Sie sich selbstständig machen oder verbeamtet werden, gelten andere Regeln. Für Selbstständige und Beamte gilt diese Grenze nicht.",
-        weil: "Sie sind angestellt und liegen derzeit unter der Grenze.",
+        titel: "Wenn sich Ihr Beruf ändert",
+        text: "Machen Sie sich selbstständig oder werden Sie verbeamtet, gelten andere Regeln. Für Selbstständige und Beamte gilt diese Grenze nicht.",
+        weil: "Sie sind angestellt und verdienen zurzeit unter der Grenze.",
       },
     ],
     fragen: [
       "Wie entwickelt sich mein regelmäßiges Einkommen in den nächsten Jahren?",
-      "Ändert sich mein beruflicher Status bald, zum Beispiel durch Selbstständigkeit oder Verbeamtung?",
+      "Ändert sich mein Beruf bald, zum Beispiel durch Selbstständigkeit oder Verbeamtung?",
       "Welche Leistungen meiner gesetzlichen Krankenversicherung sind mir besonders wichtig?",
     ],
     dafuer: [],
@@ -308,105 +280,124 @@ export const ERGEBNISSE: readonly Ergebnis[] = [
   },
   {
     id: "bestand",
-    wenn: [{ status: ["privat"] }, { status: ["selbststaendig"], versichertJetzt: ["privat"] }],
-    titel: "Bereits privat versichert: Diese Punkte sind für Sie wichtig",
-    einleitung:
-      "Wer schon privat versichert ist, braucht meist keinen neuen Vertrag. Oft lohnt sich zuerst ein Blick auf die anderen Tarife des eigenen Versicherers.",
+    wenn: { versichert: ["privat"] },
+    titel: "Sie sind schon privat versichert: Darauf kommt es jetzt an",
+    einleitung: "Sie brauchen meist keinen neuen Vertrag. Oft lohnt sich zuerst ein Blick auf die anderen Tarife Ihres eigenen Versicherers.",
     punkte: [
       {
-        titel: "Tarifwechsel beim eigenen Versicherer (§ 204 VVG)",
-        text: "Sie können verlangen, in einen anderen Tarif Ihres Versicherers mit gleichartigem Versicherungsschutz zu wechseln. Bereits aufgebaute Rechte und Alterungsrückstellungen bleiben dabei erhalten.",
-        weil: "Sie haben angegeben, dass Sie bereits privat versichert sind.",
+        titel: "Tarifwechsel bei Ihrem Versicherer (§ 204 VVG)",
+        text: "Sie können verlangen, in einen anderen Tarif Ihres Versicherers mit gleichartigem Schutz zu wechseln. Was Sie sich schon aufgebaut haben, auch die Alterungsrückstellungen, bleibt dabei erhalten.",
+        weil: "Sie haben angegeben, dass Sie privat versichert sind.",
       },
       {
-        titel: "Den Vertrag nicht vorschnell kündigen",
-        text: "Bei einem neuen Versicherer werden die Gesundheitsfragen neu gestellt, und Alterungsrückstellungen gehen ganz oder teilweise verloren. Kündigen Sie erst, wenn neuer Schutz sicher zugesagt ist.",
-        weil: "Sie haben angegeben, dass Sie bereits privat versichert sind.",
+        titel: "Nicht vorschnell kündigen",
+        text: "Bei einem neuen Versicherer werden die Gesundheitsfragen neu gestellt, und Alterungsrückstellungen gehen ganz oder teilweise verloren. Kündigen Sie erst, wenn der neue Schutz sicher zugesagt ist.",
+        weil: "Sie haben angegeben, dass Sie privat versichert sind.",
       },
       {
-        titel: "Wenn der Beitrag gestiegen ist",
-        text: "Ein anderer Tarif, ein höherer Selbstbehalt oder angepasste Leistungen können den Beitrag senken. Jede dieser Änderungen hat Folgen für Ihren Schutz.",
-        weil: "Sie haben angegeben, dass Sie der Beitrag beschäftigt.",
-        wenn: { sorge: ["beitrag"] },
+        titel: "Wenn Ihr Beitrag gestiegen ist",
+        text: "Ein anderer Tarif, ein höherer Selbstbehalt oder andere Leistungen können den Beitrag senken. Jede dieser Änderungen hat aber Folgen für Ihren Schutz.",
+        weil: "Sie haben angegeben, dass Ihr Beitrag gestiegen ist.",
+        wenn: { klaeren: ["gestiegen"] },
       },
       {
-        titel: "Wenn Leistungen fehlen",
-        text: "Prüfen Sie, welche Leistungen Ihr Tarif heute enthält und was Ihnen fehlt. Für zusätzliche Leistungen in einem neuen Tarif kann der Versicherer eine Gesundheitsprüfung verlangen.",
-        weil: "Sie haben angegeben, dass Sie die Leistungen beschäftigen.",
-        wenn: { sorge: ["leistungen"] },
+        titel: "Wenn Sie andere Leistungen möchten",
+        text: "Schauen Sie, was Ihr Tarif heute enthält und was Ihnen fehlt. Für zusätzliche Leistungen in einem neuen Tarif kann der Versicherer eine Gesundheitsprüfung verlangen.",
+        weil: "Sie haben angegeben, dass Sie gern andere Leistungen hätten.",
+        wenn: { klaeren: ["leistungen"] },
       },
       {
-        titel: "Der Beitrag im Alter",
-        text: "Der Beitrag sinkt im Ruhestand nicht automatisch. Fragen Sie nach Möglichkeiten zur Beitragsentlastung im Alter und planen Sie Rücklagen ein.",
-        weil: "Sie haben angegeben, dass Sie der Beitrag im Alter beschäftigt.",
-        wenn: { sorge: ["alter"] },
+        titel: "Ihr Beitrag im Alter",
+        text: "Im Ruhestand sinkt Ihr Beitrag nicht von selbst. Fragen Sie, wie Sie ihn im Alter entlasten können, und legen Sie Rücklagen an.",
+        weil: "Sie haben angegeben, dass Sie wissen möchten, wie hoch Ihr Beitrag im Alter wird.",
+        wenn: { klaeren: ["alter"] },
       },
       {
-        titel: "Was die neue Grenze ab 2027 für Ihren Status bedeutet",
-        text: "Die Versicherungspflichtgrenze steigt 2027 deutlich. Prüfen Sie, ob und wie sich das auf Ihren Status als privat versicherte angestellte Person auswirkt. Für Personen, die schon privat versichert sind, können andere Regeln gelten.",
+        titel: "Passt Ihr Tarif noch zu Ihnen?",
+        text: "Prüfen Sie, ob Leistungen, Selbstbehalt und Beitrag noch zu Ihrem Leben passen, etwa nach einem Jobwechsel oder mit Kindern. Ein Tarifwechsel bei Ihrem Versicherer ist oft der erste Schritt.",
+        weil: "Sie haben angegeben, dass Sie wissen möchten, ob Ihr Tarif noch zu Ihnen passt.",
+        wenn: { klaeren: ["passt"] },
+      },
+      {
+        titel: "Was die neue Grenze ab 2027 für Sie bedeutet",
+        text: "Die Versicherungspflichtgrenze, also die Einkommensgrenze für Angestellte, steigt 2027 deutlich. Prüfen Sie, ob das für Sie als privat versicherte angestellte Person etwas ändert. Für Menschen, die schon privat versichert sind, können andere Regeln gelten.",
         weil: "Sie haben angegeben, dass Sie angestellt und privat versichert sind.",
-        wenn: { status: ["privat"], taetigkeit: ["angestellt"] },
+        wenn: { beruf: ["angestellt"] },
         fuerAndreas:
           "Bewusst ohne Zahl und ohne Schlussfolgerung. Bitte prüfen: besondere Jahresarbeitsentgeltgrenze bzw. Bestandsschutz für bereits privat versicherte Angestellte ab 2027.",
+      },
+      {
+        titel: "Ihr Tarif und Ihr Beihilfesatz",
+        text: "Ihr Tarif sollte genau zu Ihrem Beihilfesatz passen. Ändert sich der Satz, zum Beispiel durch Kinder oder später im Ruhestand, sollte auch der Tarif angepasst werden.",
+        weil: "Sie haben angegeben, dass Sie verbeamtet oder in der Anwärterzeit und privat versichert sind.",
+        wenn: { beruf: ["verbeamtet", "anwaerter"] },
+        fuerAndreas: "Bitte prüfen, ob die Aussage zur Änderung des Beihilfesatzes so allgemein passt.",
       },
     ],
     reserve: [
       {
-        titel: "Unterlagen bereithalten",
-        text: "Für eine Prüfung helfen der Versicherungsschein, die Tarifbedingungen und die letzten Schreiben zu Beitragsanpassungen.",
-        weil: "Dieser Punkt hilft bei jeder Prüfung des eigenen Tarifs.",
+        titel: "Unterlagen bereitlegen",
+        text: "Für die Prüfung helfen Ihr Versicherungsschein, die Tarifbedingungen und die letzten Schreiben zu Beitragserhöhungen.",
+        weil: "Das hilft bei jeder Prüfung des eigenen Tarifs.",
       },
     ],
     fragen: [
-      "Welche anderen Tarife meines Versicherers kommen für einen Wechsel infrage?",
+      "Welche anderen Tarife meines Versicherers kommen für mich infrage?",
       "Welche Leistungen würde ich bei einem Tarifwechsel gewinnen oder verlieren?",
-      "Wie entwickelt sich mein Beitrag im Ruhestand, und welche Entlastung ist möglich?",
+      "Wie entwickelt sich mein Beitrag im Ruhestand, und wie kann ich ihn entlasten?",
       "Was würde eine Kündigung für meine Alterungsrückstellungen bedeuten?",
     ],
     dafuer: [
-      "Beim Tarifwechsel innerhalb des eigenen Versicherers bleiben erworbene Rechte und Alterungsrückstellungen erhalten.",
-      "Für gleichartige Leistungen ist beim Tarifwechsel in der Regel keine neue Gesundheitsprüfung nötig.",
+      "Beim Tarifwechsel bei Ihrem Versicherer bleiben Ihre Rechte und Alterungsrückstellungen erhalten.",
+      "Für gleichartige Leistungen brauchen Sie beim Tarifwechsel in der Regel keine neue Gesundheitsprüfung.",
     ],
     dagegen: [
-      "Ein Tarif mit weniger Leistungen senkt den Beitrag, kann aber später fehlen.",
-      "Für Mehrleistungen im neuen Tarif kann der Versicherer eine Gesundheitsprüfung, einen Zuschlag oder einen Ausschluss verlangen.",
-      "Ein höherer Selbstbehalt bedeutet, dass Sie mehr Kosten selbst tragen.",
+      "Ein Tarif mit weniger Leistungen senkt den Beitrag, kann Ihnen aber später fehlen.",
+      "Für zusätzliche Leistungen kann der Versicherer eine Gesundheitsprüfung, einen Zuschlag oder einen Ausschluss verlangen.",
+      "Mit einem höheren Selbstbehalt zahlen Sie mehr Kosten selbst.",
     ],
     link: { text: "PKV-Tarifwechsel nach § 204 VVG: Möglichkeiten", href: "/wissen/tarifwechsel-pkv" },
     terminHervorheben: true,
   },
   {
     id: "angestellt",
-    wenn: { status: ["angestellt"] },
-    titel: "Angestellt mit Einkommen über der Versicherungspflichtgrenze: Diese Punkte sind für Sie wichtig",
-    titelVarianten: [{ wenn: { einkommen: ["weissNicht"] }, titel: "Angestellt: Zuerst die Einkommensgrenze klären" }],
-    einleitung:
-      "Mit einem Einkommen über der Grenze können Angestellte zwischen gesetzlicher und privater Krankenversicherung wählen. Ob die PKV zu Ihnen passt, hängt nicht nur vom ersten Beitrag ab.",
+    wenn: { beruf: ["angestellt"] },
+    titel: "Sie sind angestellt und verdienen über der Grenze: Darauf kommt es jetzt an",
+    titelVarianten: [
+      { wenn: { einkommen: ["unsicher"] }, titel: "Sie sind angestellt und nicht sicher, ob Sie über der Grenze liegen: Das sollten Sie zuerst klären" },
+    ],
+    einleitung: `Ihr Einkommen liegt über ${GRENZE_ERKLAERT}. Sie können deshalb zwischen gesetzlicher und privater Krankenversicherung wählen. Ob die PKV zu Ihnen passt, hängt aber nicht nur vom ersten Beitrag ab.`,
+    einleitungVarianten: [
+      {
+        wenn: { einkommen: ["unsicher"] },
+        text: `Ob Sie wählen können, hängt von ${GRENZE_ERKLAERT} ab. Klären Sie das zuerst. Ob die PKV zu Ihnen passt, hängt aber nicht nur vom ersten Beitrag ab.`,
+      },
+    ],
     punkte: [
       {
-        titel: "Das regelmäßige Jahreseinkommen zählt",
-        text: `Maßgeblich ist das regelmäßige Jahresarbeitsentgelt, nicht ein einzelnes Monatsgehalt. Es muss die Grenze übersteigen und voraussichtlich auch die Grenze des folgenden Jahres. ${grenzeAb} liegt sie bei ${grenzeText}. Ein Wechsel ist deshalb in der Regel zum Jahreswechsel möglich.`,
-        weil: "Sie haben angegeben, dass Ihr Einkommen über der Grenze liegt.",
-        wenn: { einkommen: ["ueber"] },
+        titel: "Es zählt Ihr regelmäßiges Jahreseinkommen",
+        text: `Entscheidend ist Ihr regelmäßiges Jahreseinkommen, nicht ein einzelnes Monatsgehalt. Es muss über der Grenze liegen und voraussichtlich auch über der Grenze des nächsten Jahres. ${grenzeAb} liegt sie bei ${grenzeText}. Wechseln können Sie deshalb meist zum Jahreswechsel.`,
+        weil: "Sie haben angegeben, dass Sie über der Grenze verdienen.",
+        wenn: { einkommen: ["ja"] },
       },
       {
-        titel: "Zuerst die Grenze prüfen",
-        text: `Ob Sie wählen können, hängt vom regelmäßigen Jahresarbeitsentgelt ab. ${grenzeAb} liegt die Grenze bei ${grenzeText}. Wie einzelne Bestandteile Ihres Einkommens angerechnet werden, hängt von Ihrem Arbeitsvertrag ab.`,
-        weil: "Sie haben angegeben, dass Sie nicht wissen, ob Ihr Einkommen über der Grenze liegt.",
-        wenn: { einkommen: ["weissNicht"] },
+        titel: "Erst die Grenze prüfen",
+        text: `${grenzeAb} liegt die Grenze bei ${grenzeText}. Entscheidend ist Ihr regelmäßiges Jahreseinkommen. Welche Teile Ihres Gehalts dazu zählen, hängt von Ihrem Arbeitsvertrag ab.`,
+        weil: "Sie haben angegeben, dass Sie knapp an der Grenze liegen oder nicht sicher sind.",
+        wenn: { einkommen: ["unsicher"] },
       },
       {
-        titel: "Der Arbeitgeberzuschuss",
-        text: "Ihr Arbeitgeber zahlt einen Zuschuss zum Beitrag, höchstens die Hälfte Ihres tatsächlichen Beitrags und höchstens bis zum gesetzlichen Höchstbetrag. Voraussetzung ist ein Tarif, der die gesetzlichen Anforderungen erfüllt (§ 257 SGB V).",
+        titel: "Der Zuschuss Ihres Arbeitgebers",
+        text: "Ihr Arbeitgeber zahlt einen Zuschuss zum Beitrag, höchstens die Hälfte Ihres tatsächlichen Beitrags und höchstens bis zum gesetzlichen Höchstbetrag. Dafür muss der Tarif die gesetzlichen Anforderungen erfüllen (§ 257 SGB V).",
         weil: "Sie haben angegeben, dass Sie angestellt sind.",
       },
     ],
     reserve: [LANGFRISTIG],
     fragen: [
-      "Liegt mein regelmäßiges Einkommen auch im nächsten Jahr sicher über der Grenze?",
-      "Welcher Teil des Beitrags bleibt nach dem Arbeitgeberzuschuss bei mir?",
+      "Liege ich mit meinem regelmäßigen Einkommen auch nächstes Jahr sicher über der Grenze?",
+      "Wie viel vom Beitrag bleibt nach dem Arbeitgeberzuschuss bei mir?",
       "Erfüllt der Tarif die Voraussetzungen für den Arbeitgeberzuschuss?",
-      "Was passiert mit dem Beitrag bei Elternzeit, Teilzeit oder einem Jobwechsel?",
+      "Was passiert mit dem Beitrag in der Elternzeit, in Teilzeit oder bei einem Jobwechsel?",
     ],
     dafuer: DAFUER_ALLGEMEIN,
     dagegen: DAGEGEN_ALLGEMEIN,
@@ -415,38 +406,38 @@ export const ERGEBNISSE: readonly Ergebnis[] = [
   },
   {
     id: "selbststaendig",
-    wenn: { status: ["selbststaendig"] },
-    titel: "Selbstständig: Diese Punkte sind für Sie wichtig",
+    wenn: { beruf: ["selbststaendig"] },
+    titel: "Sie sind selbstständig: Darauf kommt es jetzt an",
     einleitung:
-      "Für Selbstständige gilt keine Einkommensgrenze: Sie können in der Regel zwischen gesetzlicher und privater Krankenversicherung wählen. Wichtig ist, dass der Beitrag auch in schwachen Zeiten tragbar bleibt.",
+      "Für Selbstständige gilt keine Einkommensgrenze. Sie können in der Regel zwischen gesetzlicher und privater Krankenversicherung wählen. Wichtig ist, dass Sie den Beitrag auch in schwachen Zeiten zahlen können.",
     punkte: [
       {
-        titel: "Fester Beitrag bei schwankendem Einkommen",
-        text: "In der PKV hängt der Beitrag nicht vom Einkommen ab. Er bleibt auch in schwachen Monaten gleich. Planen Sie ihn so, dass Sie ihn auch in einem schlechten Jahr zahlen können.",
-        weil: "Sie haben angegeben, dass Ihr Einkommen schwankt oder Sie in der Gründungsphase sind.",
-        wenn: { einkommenVerlauf: ["schwankend", "gruendung"] },
+        titel: "Fester Beitrag, schwankende Einnahmen",
+        text: "In der PKV hängt der Beitrag nicht von Ihren Einnahmen ab. Er bleibt auch in schwachen Monaten gleich. Planen Sie so, dass Sie ihn auch in einem schlechten Jahr zahlen können.",
+        weil: "Sie haben angegeben, dass Ihre Einnahmen stark schwanken oder Sie gerade erst anfangen.",
+        wenn: { einnahmen: ["schwankend", "anfang"] },
       },
       {
-        titel: "Planbarkeit über viele Jahre",
-        text: "Auch bei gleichmäßigem Einkommen sollte der Beitrag langfristig tragbar sein, auch dann, wenn die Einnahmen im Alter sinken.",
-        weil: "Sie haben angegeben, dass Ihr Einkommen eher gleichmäßig ist.",
-        wenn: { einkommenVerlauf: ["gleichmaessig"] },
+        titel: "Auf viele Jahre planen",
+        text: "Auch bei gleichmäßigen Einnahmen sollten Sie den Beitrag langfristig zahlen können, auch wenn die Einnahmen im Alter sinken.",
+        weil: "Sie haben angegeben, dass Ihre Einnahmen ziemlich gleichmäßig sind.",
+        wenn: { einnahmen: ["gleichmaessig"] },
       },
       {
-        titel: "Zuerst den heutigen Schutz klären",
+        titel: "Erst klären, wie Sie heute versichert sind",
         text: "Klären Sie, wie Sie heute versichert sind und welche Leistungen Sie haben. Davon hängt ab, welche Schritte überhaupt infrage kommen.",
-        weil: "Sie haben angegeben, dass Sie nicht wissen, wie Sie zurzeit versichert sind.",
-        wenn: { versichertJetzt: ["weissNicht"] },
+        weil: "Sie haben angegeben, dass Sie anders versichert sind oder nicht sicher sind.",
+        wenn: { versichert: ["anders"] },
       },
       {
         titel: "Rücklagen und Selbstbehalt",
-        text: "Ein höherer Selbstbehalt senkt den Beitrag. Dafür zahlen Sie einen Teil der Kosten selbst und brauchen entsprechende Rücklagen.",
+        text: "Ein höherer Selbstbehalt senkt den Beitrag. Dafür zahlen Sie einen Teil der Kosten selbst und brauchen Rücklagen.",
         weil: "Sie haben angegeben, dass Sie selbstständig sind.",
       },
       {
         titel: "Krankentagegeld",
-        text: "Wenn Sie krank sind, fällt Ihr Einkommen aus. Krankentagegeld kann diese Lücke schließen. Höhe und Beginn sollten zu Ihrem Einkommen und Ihren Rücklagen passen.",
-        weil: "Als Selbstständige oder Selbstständiger erhalten Sie keine Lohnfortzahlung im Krankheitsfall.",
+        text: "Wenn Sie krank sind, fehlen Ihnen Einnahmen. Krankentagegeld kann diese Lücke schließen. Höhe und Beginn sollten zu Ihren Einnahmen und Rücklagen passen.",
+        weil: "Als Selbstständige oder Selbstständiger bekommen Sie keine Lohnfortzahlung, wenn Sie krank sind.",
       },
     ],
     fragen: [
@@ -459,64 +450,58 @@ export const ERGEBNISSE: readonly Ergebnis[] = [
     dagegen: DAGEGEN_ALLGEMEIN,
     link: { text: "PKV für Selbstständige und Freiberufler", href: "/private-krankenversicherung/selbststaendige" },
     terminHervorheben: true,
-    fuerAndreas: "„in der Regel“: Ausnahmen bitte prüfen, z. B. Versicherungspflicht über die Künstlersozialkasse.",
+    fuerAndreas: IN_DER_REGEL_HINWEIS,
   },
   {
     id: "beamte",
-    wenn: { status: ["beamte"] },
-    titel: "Beamtin, Beamter oder Anwärter: Diese Punkte sind für Sie wichtig",
-    einleitung:
-      "Für Beamtinnen und Beamte übernimmt die Beihilfe einen Teil der Krankheitskosten. Privat versichert wird in der Regel nur der übrige Teil.",
+    wenn: { beruf: ["verbeamtet", "anwaerter"] },
+    titel: "Sie sind verbeamtet: Darauf kommt es jetzt an",
+    titelVarianten: [{ wenn: { beruf: ["anwaerter"] }, titel: "Sie sind Anwärter/in oder im Referendariat: Darauf kommt es jetzt an" }],
+    einleitung: "Die Beihilfe Ihres Dienstherrn übernimmt einen Teil Ihrer Krankheitskosten. Privat versichern müssen Sie in der Regel nur den Rest.",
     einleitungVarianten: [
       {
         wenn: { beihilfe: ["nein"] },
-        text: "Für Beamtinnen und Beamte gelten bei der Krankenversicherung eigene Regeln. Wenn Sie keine Beihilfe erhalten, klären Sie zuerst, welche Regelung Ihr Dienstherr vorsieht.",
+        text: "Für Beamtinnen und Beamte gelten bei der Krankenversicherung eigene Regeln. Wenn für Sie Heilfürsorge oder eine andere Regelung gilt, klären Sie zuerst, was Ihr Dienstherr genau übernimmt.",
       },
     ],
     punkte: [
       {
         titel: "Beihilfe und Restkostentarif",
-        text: "Die Beihilfe übernimmt einen festen Anteil Ihrer Krankheitskosten. Ein Restkostentarif der PKV deckt den übrigen Anteil ab. Er sollte genau zu Ihrem Beihilfesatz passen.",
-        weil: "Sie haben angegeben, dass Sie Anspruch auf Beihilfe haben.",
+        text: "Die Beihilfe zahlt einen festen Anteil Ihrer Krankheitskosten. Den Rest deckt ein Restkostentarif ab, also ein PKV-Tarif, der genau den Teil zahlt, den die Beihilfe nicht übernimmt. Er sollte genau zu Ihrem Beihilfesatz passen.",
+        weil: "Sie haben angegeben, dass Sie Beihilfe bekommen.",
         wenn: { beihilfe: ["ja"] },
       },
       {
-        titel: "Zuerst die Beihilfe klären",
-        text: "Ob und in welcher Höhe Sie Beihilfe erhalten, regelt Ihr Dienstherr. Davon hängt ab, welcher Anteil privat versichert werden muss.",
-        weil: "Sie haben angegeben, dass Sie nicht wissen, ob Sie Anspruch auf Beihilfe haben.",
-        wenn: { beihilfe: ["weissNicht"] },
+        titel: "Erst die Beihilfe klären",
+        text: "Ob und wie viel Beihilfe Sie bekommen, regelt Ihr Dienstherr. Davon hängt ab, welchen Teil Sie privat versichern müssen.",
+        weil: "Sie haben angegeben, dass Sie nicht sicher sind, ob Sie Beihilfe bekommen.",
+        wenn: { beihilfe: ["unsicher"] },
       },
       {
-        titel: "Ohne Beihilfe: die Regelung Ihres Dienstherrn klären",
-        text: "Fragen Sie Ihren Dienstherrn, ob Sie Heilfürsorge erhalten oder eine andere Regelung für Sie gilt. Davon hängt ab, welche Absicherung Sie zusätzlich brauchen.",
-        weil: "Sie haben angegeben, dass Sie keinen Anspruch auf Beihilfe haben.",
+        titel: "Heilfürsorge oder andere Regelung",
+        text: "Fragen Sie Ihren Dienstherrn, was die Heilfürsorge oder Ihre Regelung genau übernimmt. Davon hängt ab, welche Absicherung Sie zusätzlich brauchen.",
+        weil: "Sie haben angegeben, dass für Sie Heilfürsorge oder eine andere Regelung gilt.",
         wenn: { beihilfe: ["nein"] },
         fuerAndreas: "Bitte prüfen, ob der Hinweis auf Heilfürsorge (z. B. Polizei, Bundeswehr, Feuerwehr) so passt.",
       },
       {
         titel: "Anwärterzeit und Referendariat",
-        text: "Für Anwärterinnen, Anwärter und Referendare gibt es oft eigene Tarife. Wichtig ist, was beim Übergang in das Beamtenverhältnis auf Probe oder auf Lebenszeit gilt.",
-        weil: "Sie haben angegeben, dass Sie Anwärterin, Anwärter oder im Referendariat sind.",
-        wenn: { beamtenstatus: ["anwaerter"] },
-      },
-      {
-        titel: "Ihren Status klären",
-        text: "Welche Regeln gelten, hängt davon ab, ob Sie Anwärterin, Anwärter oder bereits verbeamtet sind.",
-        weil: "Sie haben angegeben, dass Sie Ihren Status nicht genau kennen.",
-        wenn: { beamtenstatus: ["weissNicht"] },
+        text: "Für Anwärter/innen und Referendare gibt es oft eigene Tarife. Wichtig ist, was gilt, wenn Sie danach auf Probe oder auf Lebenszeit verbeamtet werden.",
+        weil: "Sie haben angegeben, dass Sie Anwärter/in oder im Referendariat sind.",
+        wenn: { beruf: ["anwaerter"] },
       },
       {
         titel: "Ehepartner und Kinder",
         text: "Für Ehe- oder Lebenspartner und Kinder gelten bei der Beihilfe oft andere Sätze. Sie sind in der PKV nicht beitragsfrei mitversichert: Wer privat versichert wird, braucht einen eigenen, passenden Tarif.",
-        weil: "Sie haben eine Partnerschaft oder Kinder angegeben.",
-        wenn: { familie: ["partner", "kinderGeplant", "kinderVorhanden"] },
+        weil: "Sie haben angegeben, dass Sie Kinder haben oder möchten.",
+        wenn: { kinder: ["ja", "geplant"] },
       },
     ],
     reserve: [
       {
         titel: "Auch an den Ruhestand denken",
-        text: "Der Beitrag sollte auch im Ruhestand tragbar sein. Mit der Pensionierung ändert sich oft auch der Beihilfesatz.",
-        weil: "Dieser Punkt betrifft alle Beamtinnen und Beamten.",
+        text: "Sie sollten den Beitrag auch im Ruhestand gut zahlen können. Mit der Pensionierung ändert sich oft auch der Beihilfesatz.",
+        weil: "Das betrifft alle Beamtinnen und Beamten.",
         fuerAndreas: "Bitte prüfen, ob die Aussage zum Beihilfesatz im Ruhestand so allgemein passt.",
       },
       LANGFRISTIG,
@@ -524,15 +509,16 @@ export const ERGEBNISSE: readonly Ergebnis[] = [
     fragen: [
       "Welchen Beihilfesatz habe ich, und wie ändert er sich mit Kindern?",
       "Passt der Tarif genau zu meinem Beihilfesatz?",
-      "Was gilt beim Übergang von der Anwärterzeit in das Beamtenverhältnis?",
-      "Wie sind Ehepartner und Kinder abgesichert?",
+      { text: "Was gilt, wenn ich nach der Anwärterzeit verbeamtet werde?", wenn: { beruf: ["anwaerter"] } },
       {
         text: "Kommt für mich auch die gesetzliche Krankenversicherung infrage, und gibt es bei meinem Dienstherrn eine pauschale Beihilfe?",
         fuerAndreas: "Pauschale Beihilfe gibt es nur in einigen Bundesländern und beim Bund nicht überall: bitte prüfen, ob die Frage so bleiben soll.",
       },
+      // höchstens 5 Fragen: diese fällt als letzte weg
+      { text: "Wie sind mein Ehepartner und meine Kinder abgesichert?", wenn: { kinder: ["ja", "geplant"] } },
     ],
     dafuer: [
-      { text: "Mit Beihilfe muss nur der übrige Teil der Kosten privat versichert werden.", wenn: { beihilfe: ["ja", "weissNicht"] } },
+      { text: "Mit Beihilfe müssen Sie nur den Rest der Kosten privat versichern.", wenn: { beihilfe: ["ja", "unsicher"] } },
       ...DAFUER_ALLGEMEIN.slice(0, 2),
     ],
     dagegen: DAGEGEN_ALLGEMEIN,
@@ -541,76 +527,69 @@ export const ERGEBNISSE: readonly Ergebnis[] = [
   },
   {
     id: "sonstige",
-    wenn: { status: ["sonstige"] },
-    titel: "Ihre Situation ändert sich: Das sollten Sie im Blick behalten",
-    titelVarianten: [
-      { wenn: { situation: ["studium"] }, titel: "Im Studium: Was Sie jetzt und später klären sollten" },
-      { wenn: { situation: ["ohneBeschaeftigung", "weissNicht"] }, titel: "Ihre Situation ist noch offen: Das sollten Sie im Blick behalten" },
-    ],
-    einleitung: "Welche Krankenversicherung infrage kommt, hängt vor allem davon ab, welcher berufliche Status als Nächstes kommt.",
+    wenn: { beruf: ["studium", "nichtBerufstaetig"] },
+    titel: "Ihre Situation ist noch offen: Das sollten Sie im Blick behalten",
+    titelVarianten: [{ wenn: { beruf: ["studium"] }, titel: "Sie studieren: Das sollten Sie jetzt und später klären" }],
+    einleitung: "Welche Krankenversicherung für Sie infrage kommt, hängt vor allem davon ab, was beruflich als Nächstes kommt.",
     punkte: [
       {
-        titel: "Versicherung im Studium",
-        text: "Im Studium sind Sie in der Regel gesetzlich versichert, oft über die Familie oder in der studentischen Versicherung. Wer zu Studienbeginn auf die studentische Pflichtversicherung verzichtet und sich privat versichert, bleibt bis zum Ende des Studiums daran gebunden.",
+        titel: "Versichert im Studium",
+        text: "Im Studium sind Sie meist gesetzlich versichert, oft über die Familie oder in der studentischen Versicherung. Wer zu Studienbeginn auf die studentische Pflichtversicherung verzichtet und sich privat versichert, bleibt bis zum Ende des Studiums daran gebunden.",
         weil: "Sie haben angegeben, dass Sie studieren.",
-        wenn: { situation: ["studium"] },
+        wenn: { beruf: ["studium"] },
         fuerAndreas: "Bitte fachlich prüfen (Verzicht auf die Versicherungspflicht zu Studienbeginn, § 8 Abs. 1 Nr. 5 SGB V).",
       },
       {
-        titel: "Ohne Beschäftigung",
-        text: "Ohne Beschäftigung hängt Ihr Schutz davon ab, wie Sie bisher versichert waren und ob Sie Leistungen beziehen. Ein Wechsel in die PKV ist in dieser Lage meist nicht das erste Thema.",
-        weil: "Sie haben angegeben, dass Sie zurzeit ohne Beschäftigung sind.",
-        wenn: { situation: ["ohneBeschaeftigung"] },
+        titel: "Zurzeit nicht berufstätig",
+        text: "Wie Sie versichert sind, hängt davon ab, wie Sie bisher versichert waren und ob Sie Leistungen bekommen. Ein Wechsel in die PKV ist jetzt meist nicht das erste Thema.",
+        weil: "Sie haben angegeben, dass Sie zurzeit nicht berufstätig sind.",
+        wenn: { beruf: ["nichtBerufstaetig"] },
       },
       {
-        titel: "Bald angestellt",
-        text: `Als Angestellte oder Angestellter entscheidet Ihr regelmäßiges Einkommen im Verhältnis zur Versicherungspflichtgrenze. ${grenzeAb} liegt sie bei ${grenzeText}.`,
-        weil: "Sie haben angegeben, dass Sie bald angestellt werden.",
-        wenn: { situation: ["baldAngestellt"] },
+        titel: "Als Nächstes eine Anstellung",
+        text: `Als Angestellte oder Angestellter kommt es auf ${GRENZE_ERKLAERT} an. ${grenzeAb} liegt sie bei ${grenzeText}.`,
+        weil: "Sie haben angegeben, dass als Nächstes eine Anstellung kommt.",
+        wenn: { naechstes: ["anstellung"] },
       },
       {
-        titel: "Bald selbstständig",
-        text: "Mit der Selbstständigkeit können Sie in der Regel zwischen gesetzlicher und privater Krankenversicherung wählen. Wichtig sind dann der Beitrag bei schwankendem Einkommen, Rücklagen und Krankentagegeld.",
-        weil: "Sie haben angegeben, dass Sie sich bald selbstständig machen.",
-        wenn: { situation: ["baldSelbststaendig"] },
-        fuerAndreas: "„in der Regel“: Ausnahmen bitte prüfen, z. B. Versicherungspflicht über die Künstlersozialkasse.",
+        titel: "Als Nächstes eine Selbstständigkeit",
+        text: "Als Selbstständige oder Selbstständiger können Sie in der Regel zwischen gesetzlicher und privater Krankenversicherung wählen. Wichtig sind dann der Beitrag bei schwankenden Einnahmen, Rücklagen und Krankentagegeld.",
+        weil: "Sie haben angegeben, dass als Nächstes eine Selbstständigkeit kommt.",
+        wenn: { naechstes: ["selbststaendigkeit"] },
+        fuerAndreas: IN_DER_REGEL_HINWEIS,
       },
       {
-        titel: "Bald verbeamtet",
-        text: "Mit der Verbeamtung erhalten Sie in der Regel Beihilfe. Dann geht es um einen Tarif, der den übrigen Teil der Kosten abdeckt.",
-        weil: "Sie haben angegeben, dass Sie bald verbeamtet werden.",
-        wenn: { situation: ["baldVerbeamtet"] },
+        titel: "Als Nächstes eine Verbeamtung",
+        text: "Als Beamtin oder Beamter bekommen Sie in der Regel Beihilfe. Dann brauchen Sie einen Tarif, der den Rest der Kosten abdeckt.",
+        weil: "Sie haben angegeben, dass als Nächstes eine Verbeamtung kommt.",
+        wenn: { naechstes: ["verbeamtung"] },
       },
       {
-        titel: "Der nächste Status entscheidet",
+        titel: "Der nächste Schritt entscheidet",
         text: "Ob eine Anstellung, eine Selbstständigkeit oder eine Verbeamtung kommt, bestimmt, welche Regeln für Sie gelten. Klären Sie das zuerst.",
-        weil: "Sie haben angegeben, dass Sie es noch nicht wissen.",
-        wenn: { situation: ["weissNicht"] },
+        weil: "Sie haben angegeben, dass noch offen ist, was als Nächstes kommt.",
+        wenn: { naechstes: ["offen"] },
       },
     ],
     reserve: [
       {
         titel: "Rechtzeitig planen",
-        text: "Ein Wechsel der Krankenversicherung ist an Fristen und Stichtage gebunden. Klären Sie Ihre Möglichkeiten, bevor sich Ihr Status ändert.",
-        weil: "Sie haben angegeben, dass sich Ihre Situation ändert oder noch offen ist.",
+        text: "Für einen Wechsel der Krankenversicherung gibt es Fristen und Stichtage. Klären Sie Ihre Möglichkeiten, bevor sich Ihre Situation ändert.",
+        weil: "Sie haben angegeben, dass Sie studieren oder zurzeit nicht berufstätig sind.",
       },
       LANGFRISTIG,
     ],
     fragen: [
-      "Welcher berufliche Status kommt als Nächstes, und ab wann?",
+      "Was kommt beruflich als Nächstes, und ab wann?",
       "Wie bin ich bis dahin versichert?",
-      "Welche Entscheidung muss ich zu welchem Zeitpunkt treffen?",
+      "Welche Entscheidung muss ich wann treffen?",
     ],
-    // keine Vorteile der PKV im Studium und ohne Beschäftigung
-    dafuer: DAFUER_ALLGEMEIN.map((z) =>
-      typeof z === "string"
-        ? { text: z, wenn: { situation: ["baldAngestellt", "baldSelbststaendig", "baldVerbeamtet", "weissNicht"] } }
-        : { ...z, wenn: [{ ...(z.wenn as Bedingung), situation: ["baldAngestellt", "baldSelbststaendig", "baldVerbeamtet", "weissNicht"] }] },
-    ),
+    // im Studium und ohne Berufstätigkeit keine Vorteile der PKV
+    dafuer: [],
     dagegen: DAGEGEN_ALLGEMEIN,
     link: { text: "Private Krankenversicherung: Überblick", href: "/private-krankenversicherung" },
     terminHervorheben: true,
-    terminLeiseWenn: { situation: ["ohneBeschaeftigung"] },
+    terminLeiseWenn: { beruf: ["nichtBerufstaetig"] },
   },
 ];
 
@@ -618,40 +597,28 @@ export const ERGEBNISSE: readonly Ergebnis[] = [
 
 export const BAUSTEINE: readonly Punkt[] = [
   {
+    titel: "Wenn Ihnen Ihr Beitrag hoch vorkommt",
+    text: "Versprechen Sie sich von der PKV keine sichere Ersparnis. Schauen Sie nicht nur auf den ersten Beitrag, sondern auch auf Leistungen, Selbstbehalt, Ihre Familie und den Beitrag im Alter.",
+    weil: "Sie haben angegeben, dass Ihnen Ihr jetziger Beitrag hoch vorkommt.",
+    wenn: { warum: ["beitragHoch"] },
+  },
+  {
+    titel: "Bessere Leistungen: Es zählt, was im Vertrag steht",
+    text: "In der PKV stehen die Leistungen im Vertrag. Schauen Sie deshalb genau in die Bedingungen des Tarifs, nicht nur auf seinen Namen.",
+    weil: "Sie haben angegeben, dass Sie sich bessere Leistungen wünschen.",
+    wenn: { warum: ["leistungen"] },
+  },
+  {
+    titel: "Erst den neuen Status klären",
+    text: "Klären Sie zuerst, welcher berufliche Status für Sie gilt und ab welchem Tag. Erst danach sollten Sie Ihre Krankenversicherung ändern.",
+    weil: "Sie haben angegeben, dass sich Ihre berufliche Situation ändert.",
+    wenn: { warum: ["situation"] },
+  },
+  {
     titel: "Kinder in der PKV",
     text: "Kinder sind in der PKV nicht beitragsfrei mitversichert. Wird ein Kind privat versichert, braucht es einen eigenen Vertrag mit eigenem Beitrag. In der gesetzlichen Krankenversicherung können Kinder unter bestimmten Voraussetzungen ohne eigenen Beitrag familienversichert sein.",
-    weil: "Sie haben angegeben, dass Sie Kinder haben oder planen.",
-    wenn: { familie: ["kinderGeplant", "kinderVorhanden"] },
-  },
-  {
-    titel: "Partner ohne eigenes Einkommen",
-    text: "Partner ohne eigenes Einkommen sind in der PKV nicht beitragsfrei mitversichert. Wird Ihr Partner oder Ihre Partnerin privat versichert, braucht er oder sie einen eigenen Vertrag mit eigenem Beitrag.",
-    weil: "Sie haben eine Partnerschaft angegeben.",
-    wenn: { familie: ["partner"] },
-  },
-  {
-    titel: "Beitragsentwicklung",
-    text: "Beiträge können im Laufe der Jahre steigen. Fragen Sie nach Alterungsrückstellungen und nach den bisherigen Beitragsanpassungen des Tarifs.",
-    weil: "Sie haben angegeben, dass Ihnen planbare Beiträge am wichtigsten sind.",
-    wenn: { wichtig: ["planbar"] },
-  },
-  {
-    titel: "Absicherung im Alter",
-    text: "Der Beitrag sinkt im Ruhestand nicht automatisch. Planen Sie Rücklagen ein und fragen Sie nach Möglichkeiten zur Beitragsentlastung im Alter.",
-    weil: "Sie haben angegeben, dass Ihnen die Absicherung im Alter am wichtigsten ist.",
-    wenn: { wichtig: ["alter"] },
-  },
-  {
-    titel: "Leistungen im Vertrag",
-    text: "In der PKV sind die Leistungen im Vertrag festgelegt. Achten Sie auf Bedingungen und Selbstbehalt, nicht nur auf den ersten Beitrag.",
-    weil: "Sie haben angegeben, dass Ihnen umfangreiche Leistungen am wichtigsten sind.",
-    wenn: { wichtig: ["leistungen"] },
-  },
-  {
-    titel: "Die ganze Familie im Blick",
-    text: "Prüfen Sie, wie Partner und Kinder heute und künftig versichert wären, und rechnen Sie mit dem Gesamtbeitrag für alle.",
-    weil: "Sie haben angegeben, dass Ihnen die Absicherung der Familie am wichtigsten ist.",
-    wenn: { wichtig: ["familie"] },
+    weil: "Sie haben angegeben, dass Sie Kinder haben oder möchten.",
+    wenn: { kinder: ["ja", "geplant"] },
   },
 ];
 
@@ -663,14 +630,14 @@ export const WARNUNGEN: readonly Warnung[] = [
     wenn: { alter: ["ab55"] },
     nichtBei: ["unterGrenze", "bestand"],
     titel: "Ab 55 ist eine Rückkehr in die GKV meist nicht mehr möglich",
-    text: "Wer mit 55 Jahren oder älter privat versichert ist, kann in der Regel nicht mehr in die gesetzliche Krankenversicherung zurückkehren (§ 6 Abs. 3a SGB V). Eine Entscheidung für die PKV gilt dann meist dauerhaft.",
+    text: "Wer mit 55 Jahren oder älter privat versichert ist, kann in der Regel nicht mehr in die gesetzliche Krankenversicherung zurück (§ 6 Abs. 3a SGB V). Eine Entscheidung für die PKV gilt dann meist dauerhaft.",
   },
   {
     id: "ab55Bestand",
     wenn: { alter: ["ab55"] },
     nurBei: ["bestand"],
     titel: "Ab 55 ist eine Rückkehr in die GKV meist nicht mehr möglich",
-    text: "Wer mit 55 Jahren oder älter privat versichert ist, kann in der Regel nicht mehr in die gesetzliche Krankenversicherung zurückkehren (§ 6 Abs. 3a SGB V).",
+    text: "Wer mit 55 Jahren oder älter privat versichert ist, kann in der Regel nicht mehr in die gesetzliche Krankenversicherung zurück (§ 6 Abs. 3a SGB V).",
   },
 ];
 

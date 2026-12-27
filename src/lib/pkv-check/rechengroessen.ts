@@ -37,6 +37,8 @@ export const versicherungspflichtgrenze: Rechengroesse = {
 
 const euro = (n: number) => n.toLocaleString("de-DE", { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
 
+/** „84.150 Euro“ */
+export const grenzeJahr = `${euro(versicherungspflichtgrenze.proJahr)} Euro`;
 /** „84.150 Euro im Jahr (7.012,50 Euro im Monat)“ */
 export const grenzeText = `${euro(versicherungspflichtgrenze.proJahr)} Euro im Jahr (${euro(versicherungspflichtgrenze.proMonat)} Euro im Monat)`;
 /** „Ab dem 1. Januar 2027“ */

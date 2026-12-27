@@ -17,178 +17,243 @@ function durchlaufen(plan: Partial<Record<FrageId, string>>): { a: Antworten; id
   }
   throw new Error("Endlosschleife");
 }
+const E = (plan: Partial<Record<FrageId, string>>) => ergebnis(durchlaufen(plan).a)!;
 
-const AUSWAHL: Record<string, Partial<Record<FrageId, string>>> = {
-  angestelltUeber: { status: "angestellt", einkommen: "ueber" },
-  angestelltWeissNicht: { status: "angestellt", einkommen: "weissNicht" },
-  angestelltUnter: { status: "angestellt", einkommen: "unter" },
-  selbstGesetzlich: { status: "selbststaendig", versichertJetzt: "gesetzlich", einkommenVerlauf: "schwankend" },
-  selbstWeissNicht: { status: "selbststaendig", versichertJetzt: "weissNicht", einkommenVerlauf: "weissNicht" },
-  selbstPrivat: { status: "selbststaendig", versichertJetzt: "privat", sorge: "beitrag" },
-  beamte: { status: "beamte", beamtenstatus: "anwaerter", beihilfe: "ja" },
-  beamteWeissNicht: { status: "beamte", beamtenstatus: "weissNicht", beihilfe: "weissNicht" },
-  privatAngestellt: { status: "privat", taetigkeit: "angestellt", sorge: "alter" },
-  privatSonstiges: { status: "privat", taetigkeit: "sonstiges", sorge: "weissNicht" },
+const G = { versichert: "gesetzlich" } as const;
+
+const AUSWAHL: Record<string, { plan: Partial<Record<FrageId, string>>; erwartet: string; fragen: FrageId[] }> = {
+  angestelltUeber: { plan: { beruf: "angestellt", ...G, einkommen: "ja" }, erwartet: "angestellt", fragen: ["beruf", "versichert", "einkommen", "warum", "kinder", "alter"] },
+  angestelltUnsicher: { plan: { beruf: "angestellt", versichert: "anders", einkommen: "unsicher" }, erwartet: "angestellt", fragen: ["beruf", "versichert", "einkommen", "warum", "kinder", "alter"] },
+  angestelltUnter: { plan: { beruf: "angestellt", ...G, einkommen: "nein" }, erwartet: "unterGrenze", fragen: ["beruf", "versichert", "einkommen"] },
+  selbst: { plan: { beruf: "selbststaendig", ...G, einnahmen: "schwankend" }, erwartet: "selbststaendig", fragen: ["beruf", "versichert", "einnahmen", "warum", "kinder", "alter"] },
+  verbeamtet: { plan: { beruf: "verbeamtet", ...G, beihilfe: "ja" }, erwartet: "beamte", fragen: ["beruf", "versichert", "beihilfe", "warum", "kinder", "alter"] },
+  anwaerter: { plan: { beruf: "anwaerter", ...G, beihilfe: "unsicher" }, erwartet: "beamte", fragen: ["beruf", "versichert", "beihilfe", "warum", "kinder", "alter"] },
+  studium: { plan: { beruf: "studium", ...G, naechstes: "anstellung" }, erwartet: "sonstige", fragen: ["beruf", "versichert", "naechstes", "kinder", "alter"] },
+  nichtBerufstaetig: { plan: { beruf: "nichtBerufstaetig", ...G, naechstes: "offen" }, erwartet: "sonstige", fragen: ["beruf", "versichert", "naechstes", "kinder", "alter"] },
   ...Object.fromEntries(
-    ["studium", "ohneBeschaeftigung", "baldAngestellt", "baldSelbststaendig", "baldVerbeamtet", "weissNicht"].map((s) => [`sonstige_${s}`, { status: "sonstige", situation: s }]),
+    ["angestellt", "selbststaendig", "verbeamtet", "anwaerter", "studium", "nichtBerufstaetig"].map((beruf) => [
+      `privat_${beruf}`,
+      { plan: { beruf, versichert: "privat", klaeren: "gestiegen" }, erwartet: "bestand", fragen: ["beruf", "versichert", "klaeren", "kinder", "alter"] as FrageId[] },
+    ]),
   ),
 };
 
-const ERWARTET: Record<string, string> = {
-  angestelltUeber: "angestellt",
-  angestelltWeissNicht: "angestellt",
-  angestelltUnter: "unterGrenze",
-  selbstGesetzlich: "selbststaendig",
-  selbstWeissNicht: "selbststaendig",
-  selbstPrivat: "bestand",
-  beamte: "beamte",
-  beamteWeissNicht: "beamte",
-  privatAngestellt: "bestand",
-  privatSonstiges: "bestand",
-};
-
-for (const [name, plan] of Object.entries(AUSWAHL)) {
-  test(`Zweig ${name} erreicht ein Ergebnis mit 3–5 Punkten und 3–5 Fragen`, () => {
+for (const [name, { plan, erwartet, fragen }] of Object.entries(AUSWAHL)) {
+  test(`Weg ${name}: Fragen in Reihenfolge, Ergebnis ${erwartet}, 3–5 Punkte und Fragen`, () => {
     const { a, ids } = durchlaufen(plan);
+    assert.deepEqual(ids, fragen);
     const e = ergebnis(a);
     assert.ok(e, "Ergebnis erwartet");
-    assert.equal(e.id, ERWARTET[name] ?? "sonstige");
+    assert.equal(e.id, erwartet);
     assert.ok(e.punkte.length >= 3 && e.punkte.length <= 5, `Punkte: ${e.punkte.length}`);
     assert.ok(e.fragen.length >= 3 && e.fragen.length <= 5, `Fragen: ${e.fragen.length}`);
     for (const p of e.punkte) assert.ok(p.weil.length > 0, "jeder Punkt hat eine Begründung");
-    if (name !== "angestelltUnter") assert.ok(ids.length >= 5 && ids.length <= 7, `${ids.length} Fragen: ${ids.join(",")}`);
+    assert.match(e.titel, /^(Sie |Ihre Situation)/, "Titel spricht die Person an");
   });
 }
 
-test("Einkommen unter der Grenze: sofort Ergebnis nach 3 Fragen, ohne Familie und Wichtigstes, ohne große Terminschaltfläche", () => {
-  const { a, ids } = durchlaufen(AUSWAHL.angestelltUnter);
-  assert.deepEqual(ids, ["status", "alter", "einkommen"]);
-  assert.equal(a.familie, undefined);
+test("Jede Kombination aller Antworten führt zu einem Ergebnis mit 3–5 Punkten", () => {
+  let n = 0;
+  const rec = (a: Antworten) => {
+    const p = pfad(a);
+    if (p.fertig) {
+      const e = ergebnis(a);
+      assert.ok(e, JSON.stringify(a));
+      assert.ok(e.punkte.length >= 3 && e.punkte.length <= 5, `${e.punkte.length} Punkte bei ${JSON.stringify(a)}`);
+      assert.ok(e.fragen.length >= 3 && e.fragen.length <= 5);
+      n++;
+      return;
+    }
+    const f = p.fragen.at(-1)!;
+    for (const o of f.optionen) rec(antworten(a, f.id, o.id));
+  };
+  rec({});
+  assert.ok(n > 100, `${n} Wege`);
+});
+
+test("Einkommen unter der Grenze: sofort Ergebnis, ohne Kinder und Alter, ohne große Terminschaltfläche", () => {
+  const { a } = durchlaufen(AUSWAHL.angestelltUnter.plan);
+  assert.equal(a.kinder, undefined);
+  assert.equal(a.alter, undefined);
   const e = ergebnis(a)!;
   assert.equal(e.terminHervorheben, false);
   assert.match(e.einleitung, /in der Regel nicht möglich/);
+  assert.match(e.einleitung, /Versicherungspflichtgrenze, also die Einkommensgrenze/);
   assert.deepEqual(e.dafuer, []);
 });
 
-test("Einkommen über der Grenze: regelmäßiges Einkommen, Folgejahr und Jahreswechsel werden erklärt", () => {
-  const e = ergebnis(durchlaufen(AUSWAHL.angestelltUeber).a)!;
+test("Frage zum Einkommen nennt die Zahl aus rechengroessen.ts", () => {
+  const f = FRAGEN.find((x) => x.id === "einkommen")!;
+  assert.equal(f.titel, "Verdienen Sie mehr als 84.150 Euro brutto im Jahr?");
+  assert.match(f.hinweis!, /ab dem 1\. Januar 2027/);
+});
+
+test("Einkommen über der Grenze: regelmäßiges Einkommen, nächstes Jahr, Jahreswechsel; Grenze erklärt", () => {
+  const e = E({ ...AUSWAHL.angestelltUeber.plan });
   const text = e.punkte.map((p) => p.text).join(" ");
-  assert.match(text, /regelmäßige Jahresarbeitsentgelt/);
-  assert.match(text, /folgenden Jahres/);
+  assert.match(text, /regelmäßiges Jahreseinkommen/);
+  assert.match(text, /Grenze des nächsten Jahres/);
   assert.match(text, /Jahreswechsel/);
   assert.match(text, /84\.150 Euro im Jahr \(7\.012,50 Euro im Monat\)/);
+  assert.match(e.einleitung, /Versicherungspflichtgrenze, also die Einkommensgrenze/);
+  assert.equal(e.titel, "Sie sind angestellt und verdienen über der Grenze: Darauf kommt es jetzt an");
 });
 
-test("Alter ab 55: Warnung zu § 6 Abs. 3a SGB V, aber nicht bei Einkommen unter der Grenze", () => {
-  const mit = ergebnis(durchlaufen({ ...AUSWAHL.angestelltUeber, alter: "ab55" }).a)!;
-  assert.equal(mit.warnungen.length, 1);
-  assert.match(mit.warnungen[0].text, /§ 6 Abs\. 3a SGB V/);
-  const privat = ergebnis(durchlaufen({ ...AUSWAHL.privatSonstiges, alter: "ab55" }).a)!;
-  assert.equal(privat.warnungen.length, 1);
-  const unter = ergebnis(durchlaufen({ ...AUSWAHL.angestelltUnter, alter: "ab55" }).a)!;
-  assert.equal(unter.warnungen.length, 0);
-  const jung = ergebnis(durchlaufen(AUSWAHL.angestelltUeber).a)!;
-  assert.equal(jung.warnungen.length, 0);
+test("Knapp an der Grenze oder unsicher: eigener Titel, eigene Einleitung, Punkt „Erst die Grenze prüfen“", () => {
+  const e = E(AUSWAHL.angestelltUnsicher.plan);
+  assert.match(e.titel, /nicht sicher, ob Sie über der Grenze liegen/);
+  assert.match(e.einleitung, /Klären Sie das zuerst/);
+  assert.equal(e.punkte[0].titel, "Erst die Grenze prüfen");
 });
 
-test("„Weiß ich nicht“ beim Einkommen: eigener Titel und Punkt „Zuerst die Grenze prüfen“", () => {
-  const e = ergebnis(durchlaufen(AUSWAHL.angestelltWeissNicht).a)!;
-  assert.equal(e.titel, "Angestellt: Zuerst die Einkommensgrenze klären");
-  assert.equal(e.punkte[0].titel, "Zuerst die Grenze prüfen");
+test("Arbeitgeberzuschuss nennt den gesetzlichen Höchstbetrag", () => {
+  assert.match(E(AUSWAHL.angestelltUeber.plan).punkte.find((p) => p.titel === "Der Zuschuss Ihres Arbeitgebers")!.text, /höchstens bis zum gesetzlichen Höchstbetrag/);
 });
 
-test("„Weiß ich nicht“ bei der Beihilfe: Punkt „Zuerst die Beihilfe klären“", () => {
-  const e = ergebnis(durchlaufen(AUSWAHL.beamteWeissNicht).a)!;
-  assert.ok(e.punkte.some((p) => p.titel === "Zuerst die Beihilfe klären"));
+test("Alter ab 55: Warnung zu § 6 Abs. 3a SGB V; bei bereits privat Versicherten ohne „dauerhaft“", () => {
+  const neu = E({ ...AUSWAHL.angestelltUeber.plan, alter: "ab55" });
+  assert.equal(neu.warnungen.length, 1);
+  assert.match(neu.warnungen[0].text, /§ 6 Abs\. 3a SGB V/);
+  assert.match(neu.warnungen[0].text, /dauerhaft/);
+  const bestand = E({ ...AUSWAHL.privat_angestellt.plan, alter: "ab55" });
+  assert.equal(bestand.warnungen.length, 1);
+  assert.doesNotMatch(bestand.warnungen[0].text, /dauerhaft/);
+  assert.equal(E(AUSWAHL.angestelltUeber.plan).warnungen.length, 0);
 });
 
-test("„Weiß ich nicht“ ist in jeder Frage vorhanden, bei der man die Antwort nicht kennen kann", () => {
-  const ohne = new Set(["alter", "status", "taetigkeit", "familie"]);
-  for (const f of FRAGEN) {
-    if (ohne.has(f.id)) continue;
-    assert.ok(f.optionen.some((o) => o.id === "weissNicht"), `${f.id} ohne „Weiß ich nicht“`);
+test("„Privat“ führt immer zum Ergebnis für bereits privat Versicherte, ohne Frage nach dem Grund", () => {
+  for (const beruf of ["angestellt", "selbststaendig", "verbeamtet", "anwaerter", "studium", "nichtBerufstaetig"]) {
+    const { a, ids } = durchlaufen({ beruf, versichert: "privat" });
+    assert.equal(ergebnis(a)!.id, "bestand", beruf);
+    assert.ok(!ids.includes("warum") && !ids.includes("einkommen") && !ids.includes("einnahmen") && !ids.includes("beihilfe"), beruf);
   }
 });
 
-test("Selbstständig und privat versichert: keine Einkommensfrage, Frage nach der Sorge, Ergebnis Tarifwechsel", () => {
-  const { ids } = durchlaufen(AUSWAHL.selbstPrivat);
-  assert.ok(!ids.includes("einkommenVerlauf"));
-  assert.ok(ids.includes("sorge"));
-  assert.ok(!ids.includes("taetigkeit"), "Tätigkeit wird bei Selbstständigen nicht gefragt");
-  const e = ergebnis(durchlaufen(AUSWAHL.selbstPrivat).a)!;
-  assert.match(e.punkte[0].titel, /§ 204 VVG/);
-});
-
-test("Bereits privat und angestellt: Punkt zur Grenze 2027 ohne Zahl", () => {
-  const e = ergebnis(durchlaufen(AUSWAHL.privatAngestellt).a)!;
-  const p = e.punkte.find((x) => x.titel.includes("2027"));
+test("Angestellt und privat: Punkt zur Grenze 2027 ohne Zahl; verbeamtet und privat: Beihilfesatz", () => {
+  const ang = E(AUSWAHL.privat_angestellt.plan);
+  const p = ang.punkte.find((x) => x.titel.includes("2027"));
   assert.ok(p);
   assert.doesNotMatch(p.text, /\d{2}\.\d{3}/);
-  const ohne = ergebnis(durchlaufen(AUSWAHL.privatSonstiges).a)!;
-  assert.ok(!ohne.punkte.some((x) => x.titel.includes("2027")));
+  for (const beruf of ["verbeamtet", "anwaerter"]) assert.ok(E({ beruf, versichert: "privat" }).punkte.some((x) => /Beihilfesatz/.test(x.titel)), beruf);
+  const selbst = E(AUSWAHL.privat_selbststaendig.plan);
+  assert.ok(!selbst.punkte.some((x) => x.titel.includes("2027") || /Beihilfesatz/.test(x.titel)));
 });
 
-test("Statuswechsel entfernt die Antworten der alten Verzweigung, gemeinsame Antworten bleiben", () => {
-  const { a } = durchlaufen({ ...AUSWAHL.beamte, alter: "45-54", familie: "kinderVorhanden" });
+test("Bereits privat: jede Antwort auf „Was möchten Sie klären“ hat einen eigenen Punkt", () => {
+  const titel = { gestiegen: "Wenn Ihr Beitrag gestiegen ist", leistungen: "Wenn Sie andere Leistungen möchten", alter: "Ihr Beitrag im Alter", passt: "Passt Ihr Tarif noch zu Ihnen?" };
+  for (const [klaeren, t] of Object.entries(titel)) assert.ok(E({ beruf: "studium", versichert: "privat", klaeren }).punkte.some((p) => p.titel === t), klaeren);
+});
+
+test("Grund für den Check: eigene Punkte, keine Ersparnis versprochen", () => {
+  const hoch = E({ ...AUSWAHL.angestelltUeber.plan, warum: "beitragHoch" }).punkte.find((p) => p.titel === "Wenn Ihnen Ihr Beitrag hoch vorkommt")!;
+  assert.match(hoch.text, /keine sichere Ersparnis/);
+  assert.match(hoch.text, /Leistungen, Selbstbehalt, Ihre Familie und den Beitrag im Alter/);
+  assert.ok(E({ ...AUSWAHL.selbst.plan, warum: "leistungen" }).punkte.some((p) => /Bedingungen des Tarifs/.test(p.text)));
+  assert.ok(E({ ...AUSWAHL.verbeamtet.plan, warum: "situation" }).punkte.some((p) => /ab welchem Tag/.test(p.text)));
+});
+
+test("Beamte: Beihilfe ja / Heilfürsorge / unsicher getrennt; Frage nach GKV und pauschaler Beihilfe", () => {
+  const ja = E(AUSWAHL.verbeamtet.plan);
+  assert.ok(ja.punkte.some((p) => /Restkostentarif ab, also/.test(p.text)));
+  assert.ok(ja.dafuer.some((z) => /Mit Beihilfe/.test(z.text)));
+  assert.ok(ja.fragen.some((q) => /pauschale Beihilfe/.test(q)));
+  const nein = E({ ...AUSWAHL.verbeamtet.plan, beihilfe: "nein" });
+  assert.ok(nein.punkte.some((p) => p.titel === "Heilfürsorge oder andere Regelung"));
+  assert.ok(!nein.dafuer.some((z) => /Mit Beihilfe/.test(z.text)));
+  assert.doesNotMatch(nein.einleitung, /übernimmt einen Teil/);
+  const unsicher = E({ ...AUSWAHL.verbeamtet.plan, beihilfe: "unsicher" });
+  assert.ok(unsicher.punkte.some((p) => p.titel === "Erst die Beihilfe klären"));
+  const anw = E(AUSWAHL.anwaerter.plan);
+  assert.match(anw.titel, /Anwärter\/in oder im Referendariat/);
+  for (const kinder of ["ja", "nein"]) {
+    const f = E({ ...AUSWAHL.anwaerter.plan, kinder }).fragen;
+    assert.ok(f.length <= 5 && f.some((q) => /pauschale Beihilfe/.test(q)) && f.some((q) => /nach der Anwärterzeit/.test(q)), kinder);
+  }
+});
+
+test("Selbstständige: „in der Regel“ wählen", () => {
+  assert.match(E(AUSWAHL.selbst.plan).einleitung, /in der Regel zwischen/);
+  assert.ok(E({ beruf: "studium", ...G, naechstes: "selbststaendigkeit" }).punkte.some((p) => /in der Regel zwischen/.test(p.text)));
+});
+
+test("Vorteil laut Verbraucherzentrale nur bei „Nein“ zu Kindern, mit Quelle", () => {
+  const vz = (kinder: string) => E({ ...AUSWAHL.angestelltUeber.plan, kinder }).dafuer.find((z) => /Verbraucherzentrale/.test(z.text));
+  assert.ok(vz("nein")?.quelle?.url.startsWith("https://www.verbraucherzentrale.de/"));
+  for (const k of ["ja", "geplant", "keineAngabe"]) assert.equal(vz(k), undefined, k);
+});
+
+test("Kinder: „nicht beitragsfrei mitversichert“", () => {
+  const e = E({ ...AUSWAHL.angestelltUeber.plan, kinder: "ja" });
+  assert.ok(e.punkte.some((p) => /nicht beitragsfrei mitversichert/.test(p.text)));
+  assert.ok(e.dagegen.some((z) => /nicht beitragsfrei mitversichert/.test(z.text)));
+});
+
+test("Studium und nicht berufstätig: keine PKV-Vorteile; nicht berufstätig nur Textlink zum Termin", () => {
+  for (const beruf of ["studium", "nichtBerufstaetig"]) {
+    const e = E({ beruf, ...G, kinder: "nein" });
+    assert.deepEqual(e.dafuer, [], beruf);
+    assert.ok(e.dagegen.length > 0);
+  }
+  const nb = E(AUSWAHL.nichtBerufstaetig.plan);
+  assert.equal(nb.titel, "Ihre Situation ist noch offen: Das sollten Sie im Blick behalten");
+  assert.equal(nb.terminHervorheben, false);
+  const st = E(AUSWAHL.studium.plan);
+  assert.equal(st.titel, "Sie studieren: Das sollten Sie jetzt und später klären");
+  assert.equal(st.terminHervorheben, true);
+});
+
+test("Berufswechsel entfernt die Antworten der alten Verzweigung, gemeinsame Antworten bleiben", () => {
+  const { a } = durchlaufen({ ...AUSWAHL.verbeamtet.plan, kinder: "ja", alter: "45-54" });
   assert.equal(a.beihilfe, "ja");
-  const neu = antworten(a, "status", "angestellt");
+  const neu = antworten(a, "beruf", "angestellt");
   assert.equal(neu.beihilfe, undefined);
-  assert.equal(neu.beamtenstatus, undefined);
+  assert.equal(neu.versichert, "gesetzlich");
+  assert.equal(neu.warum, a.warum);
+  assert.equal(neu.kinder, "ja");
   assert.equal(neu.alter, "45-54");
-  assert.equal(neu.familie, "kinderVorhanden");
-  const p = pfad(neu);
-  assert.equal(p.fertig, false);
-  assert.equal(p.fragen[p.fragen.length - 1].id, "einkommen");
+  assert.equal(pfad(neu).fragen.at(-1)!.id, "einkommen");
 });
 
-test("Zurück und andere Antwort: von „privat versichert“ (selbstständig) zu „gesetzlich“ entfernt die Sorge", () => {
-  const { a } = durchlaufen(AUSWAHL.selbstPrivat);
-  assert.equal(a.sorge, "beitrag");
-  const neu = antworten(a, "versichertJetzt", "gesetzlich");
-  assert.equal(neu.sorge, undefined);
-  assert.equal(pfad(neu).fragen.at(-1)!.id, "einkommenVerlauf");
+test("Wechsel zu „Privat“ entfernt Einkommen und Grund; zurück zu „Gesetzlich“ entfernt „Was möchten Sie klären“", () => {
+  const { a } = durchlaufen(AUSWAHL.angestelltUeber.plan);
+  const privat = antworten(a, "versichert", "privat");
+  assert.equal(privat.einkommen, undefined);
+  assert.equal(privat.warum, undefined);
+  assert.equal(pfad(privat).fragen.at(-1)!.id, "klaeren");
+  const zurueck = antworten({ ...privat, klaeren: "passt" }, "versichert", "gesetzlich");
+  assert.equal(zurueck.klaeren, undefined);
 });
 
-test("Von „unter“ zu „über“: Familie und Wichtigstes werden wieder gefragt", () => {
-  const { a } = durchlaufen(AUSWAHL.angestelltUnter);
-  const neu = antworten(a, "einkommen", "ueber");
-  assert.equal(pfad(neu).fertig, false);
-  assert.equal(pfad(neu).fragen.at(-1)!.id, "familie");
-});
-
-test("Von „über“ zu „unter“: Familie und Wichtigstes werden entfernt", () => {
-  const { a } = durchlaufen(AUSWAHL.angestelltUeber);
-  assert.ok(a.familie && a.wichtig);
-  const neu = antworten(a, "einkommen", "unter");
-  assert.equal(neu.familie, undefined);
-  assert.equal(neu.wichtig, undefined);
-  assert.equal(ergebnis(neu)!.id, "unterGrenze");
+test("Von „Nein“ zu „Ja“ beim Einkommen: Grund, Kinder und Alter werden wieder gefragt; umgekehrt entfernt", () => {
+  const { a } = durchlaufen(AUSWAHL.angestelltUnter.plan);
+  const ja = antworten(a, "einkommen", "ja");
+  assert.equal(pfad(ja).fragen.at(-1)!.id, "warum");
+  const voll = durchlaufen(AUSWAHL.angestelltUeber.plan).a;
+  const nein = antworten(voll, "einkommen", "nein");
+  assert.equal(nein.warum, undefined);
+  assert.equal(nein.kinder, undefined);
+  assert.equal(nein.alter, undefined);
+  assert.equal(ergebnis(nein)!.id, "unterGrenze");
 });
 
 test("Unbekannte Antworten werden ignoriert, bereinigen ist idempotent", () => {
-  assert.deepEqual(antworten({}, "status", "hacker"), {});
-  const a = durchlaufen(AUSWAHL.beamte).a;
+  assert.deepEqual(antworten({}, "beruf", "hacker"), {});
+  const a = durchlaufen(AUSWAHL.verbeamtet.plan).a;
   assert.deepEqual(bereinigen(bereinigen(a)), bereinigen(a));
-  assert.deepEqual(bereinigen({ ...a, sorge: "beitrag" }), a);
+  assert.deepEqual(bereinigen({ ...a, klaeren: "passt" }), a);
 });
 
 test("Kein Ergebnis, solange Fragen offen sind", () => {
   assert.equal(ergebnis({}), null);
-  assert.equal(ergebnis({ status: "beamte" }), null);
+  assert.equal(ergebnis({ beruf: "verbeamtet" }), null);
 });
 
 test("Fortschritt: Schätzung passt am Ende zur tatsächlichen Anzahl", () => {
-  for (const plan of Object.values(AUSWAHL)) {
+  for (const { plan } of Object.values(AUSWAHL)) {
     const { a, ids } = durchlaufen(plan);
     assert.equal(geschaetzteAnzahl(a), ids.length);
   }
   assert.ok(geschaetzteAnzahl({}) >= 5);
-});
-
-test("Kinder: Punkt zum eigenen Beitrag je Kind", () => {
-  const e = ergebnis(durchlaufen({ ...AUSWAHL.angestelltUeber, familie: "kinderGeplant" }).a)!;
-  assert.ok(e.punkte.some((p) => /nicht beitragsfrei mitversichert/.test(p.text)));
-  assert.ok(e.dagegen.some((z) => /nicht beitragsfrei mitversichert/.test(z.text)));
 });
 
 test("Zahl mit Jahr und Quelle", () => {
@@ -198,76 +263,13 @@ test("Zahl mit Jahr und Quelle", () => {
   assert.match(versicherungspflichtgrenze.quelle.url, /^https:\/\/www\.deutsche-rentenversicherung\.de\//);
 });
 
+test("Alte Fragen sind entfernt", () => {
+  const ids = FRAGEN.map((f) => f.id as string);
+  for (const alt of ["status", "taetigkeit", "versichertJetzt", "beamtenstatus", "situation", "familie", "wichtig"]) assert.ok(!ids.includes(alt), alt);
+});
+
 test("Keine verbotenen Wörter in den Texten", async () => {
   const fs = await import("node:fs");
   const src = fs.readFileSync(new URL("./config.ts", import.meta.url), "utf8");
   for (const w of [/makler/i, /unabhängig/i, /kostenlos/i, /freiwillig/i, /\bfrei\b/i, /vergleich/i, /befrei/i, /%/]) assert.doesNotMatch(src, w);
-});
-
-test("Arbeitgeberzuschuss nennt den gesetzlichen Höchstbetrag", () => {
-  const e = ergebnis(durchlaufen(AUSWAHL.angestelltUeber).a)!;
-  assert.match(e.punkte.find((p) => p.titel === "Der Arbeitgeberzuschuss")!.text, /höchstens bis zum gesetzlichen Höchstbetrag/);
-});
-
-test("Selbstständige: „in der Regel“ wählen", () => {
-  assert.match(ergebnis(durchlaufen(AUSWAHL.selbstGesetzlich).a)!.einleitung, /in der Regel zwischen/);
-  const bald = ergebnis(durchlaufen({ status: "sonstige", situation: "baldSelbststaendig" }).a)!;
-  assert.match(bald.punkte[0].text, /in der Regel zwischen/);
-});
-
-test("Beamte ohne Beihilfe: eigener Punkt, eigene Einleitung, kein Vorteil „Mit Beihilfe …“", () => {
-  const nein = ergebnis(durchlaufen({ status: "beamte", beamtenstatus: "verbeamtet", beihilfe: "nein" }).a)!;
-  assert.ok(nein.punkte.some((p) => /Heilfürsorge/.test(p.text)));
-  assert.ok(!nein.punkte.some((p) => p.titel === "Zuerst die Beihilfe klären"));
-  assert.ok(!nein.dafuer.some((z) => /Mit Beihilfe/.test(z.text)));
-  assert.doesNotMatch(nein.einleitung, /übernimmt die Beihilfe/);
-  const wn = ergebnis(durchlaufen(AUSWAHL.beamteWeissNicht).a)!;
-  assert.ok(wn.punkte.some((p) => p.titel === "Zuerst die Beihilfe klären"));
-  assert.ok(!wn.punkte.some((p) => /Heilfürsorge/.test(p.text)));
-  const ja = ergebnis(durchlaufen(AUSWAHL.beamte).a)!;
-  assert.ok(ja.dafuer.some((z) => /Mit Beihilfe/.test(z.text)));
-});
-
-test("Beamte: Frage nach GKV und pauschaler Beihilfe", () => {
-  const e = ergebnis(durchlaufen(AUSWAHL.beamte).a)!;
-  assert.ok(e.fragen.some((q) => /pauschale Beihilfe/.test(q)));
-  assert.ok(e.fragen.length <= 5);
-});
-
-test("Ab 55 und bereits privat versichert: ohne Satz „Entscheidung … dauerhaft“", () => {
-  const e = ergebnis(durchlaufen({ ...AUSWAHL.privatSonstiges, alter: "ab55" }).a)!;
-  assert.equal(e.warnungen.length, 1);
-  assert.doesNotMatch(e.warnungen[0].text, /dauerhaft/);
-  const neu = ergebnis(durchlaufen({ ...AUSWAHL.angestelltUeber, alter: "ab55" }).a)!;
-  assert.match(neu.warnungen[0].text, /dauerhaft/);
-});
-
-test("Bereits privat versichert: keine Frage „Was ist Ihnen am wichtigsten“", () => {
-  for (const plan of [AUSWAHL.privatAngestellt, AUSWAHL.selbstPrivat]) assert.ok(!durchlaufen(plan).ids.includes("wichtig"));
-  assert.ok(durchlaufen(AUSWAHL.angestelltUeber).ids.includes("wichtig"));
-  assert.ok(!durchlaufen(AUSWAHL.angestelltUnter).ids.includes("familie"));
-});
-
-test("Vorteil laut Verbraucherzentrale nur bei Alleinstehenden und Paaren ohne Kinderplanung, mit Quelle", () => {
-  const vz = (familie: string) => ergebnis(durchlaufen({ ...AUSWAHL.angestelltUeber, familie }).a)!.dafuer.find((z) => /Verbraucherzentrale/.test(z.text));
-  assert.ok(vz("allein")?.quelle?.url.startsWith("https://www.verbraucherzentrale.de/"));
-  assert.ok(vz("partner"));
-  for (const f of ["kinderGeplant", "kinderVorhanden", "keineAngabe"]) assert.equal(vz(f), undefined, f);
-});
-
-test("Etwas anderes: keine PKV-Vorteile im Studium und ohne Beschäftigung; offene Situation eigener Titel", () => {
-  for (const situation of ["studium", "ohneBeschaeftigung"]) {
-    const e = ergebnis(durchlaufen({ status: "sonstige", situation, familie: "allein" }).a)!;
-    assert.deepEqual(e.dafuer, [], situation);
-    assert.ok(e.dagegen.length > 0);
-  }
-  const ohne = ergebnis(durchlaufen({ status: "sonstige", situation: "ohneBeschaeftigung" }).a)!;
-  assert.equal(ohne.titel, "Ihre Situation ist noch offen: Das sollten Sie im Blick behalten");
-  assert.equal(ohne.terminHervorheben, false);
-  const wn = ergebnis(durchlaufen({ status: "sonstige", situation: "weissNicht" }).a)!;
-  assert.equal(wn.titel, "Ihre Situation ist noch offen: Das sollten Sie im Blick behalten");
-  assert.equal(wn.terminHervorheben, true);
-  assert.ok(wn.dafuer.length > 0);
-  const bald = ergebnis(durchlaufen({ status: "sonstige", situation: "baldAngestellt" }).a)!;
-  assert.equal(bald.titel, "Ihre Situation ändert sich: Das sollten Sie im Blick behalten");
 });
