@@ -46,7 +46,7 @@ export const besondereGrenzeBestand = {
   proJahr: 80550,
   quelle: { label: "§ 6 SGB V (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/sgb_5/__6.html", stand: "27.12.2026" },
   pruefhinweis:
-    "Am 27.12.2026 im Gesetzestext geprüft: § 6 Abs. 8 SGB V nennt den Stichtag 31. Dezember 2026 und für 2027 80 550 Euro. Daneben gibt es § 6 Abs. 7 SGB V für Angestellte, die schon am 31.12.2002 privat versichert waren: für 2027 72 900 Euro. Diese Gruppe nennt der Text NICHT – bitte entscheiden, ob ein Hinweis nötig ist.",
+    "Am 27.12.2026 im Gesetzestext geprüft: § 6 Abs. 8 SGB V nennt den Stichtag 31. Dezember 2026 und für 2027 80 550 Euro. Daneben gibt es § 6 Abs. 7 SGB V für Angestellte, die schon am 31.12.2002 privat versichert waren: für 2027 72 900 Euro. Diese Gruppe nennt der Text nur allgemein („kann eine andere Grenze gelten“), ohne Zahl. Bitte bestätigen.",
 } as const;
 
 const euro = (n: number) => n.toLocaleString("de-DE", { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });

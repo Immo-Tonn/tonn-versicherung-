@@ -216,7 +216,11 @@ const BEITRAG_STEIGT = "Ihr Beitrag kann mit den Jahren steigen.";
 const DAGEGEN_ALLGEMEIN: readonly Zeile[] = [
   `${BEITRAG_STEIGT} Im Ruhestand richtet er sich nicht nach der Höhe Ihrer Rente.`,
   "Zurück in die gesetzliche Krankenversicherung geht es oft nur schwer oder gar nicht.",
-  "Kinder und Partner ohne eigenes Einkommen sind in der PKV nicht beitragsfrei mitversichert. Wer privat versichert wird, braucht einen eigenen Vertrag.",
+  {
+    // Bei Kindern steht der Hinweis schon in einem eigenen Punkt („Kinder in der PKV“ bzw. „Ehepartner und Kinder“): nur einmal zeigen
+    text: "Kinder und Partner ohne eigenes Einkommen sind in der PKV nicht beitragsfrei mitversichert. Wer privat versichert wird, braucht einen eigenen Vertrag.",
+    wenn: [{ kinder: ["nein", "keineAngabe"] }, { beruf: ["studium", "nichtBerufstaetig"] }],
+  },
   "Bei Vorerkrankungen kann es Zuschläge oder Ausschlüsse geben, oder der Antrag wird abgelehnt.",
 ];
 
@@ -328,7 +332,7 @@ export const ERGEBNISSE: readonly Ergebnis[] = [
       },
       {
         titel: "Was die neue Grenze ab 2027 für Sie bedeutet",
-        text: `Für Angestellte, die am ${besondereGrenzeBestand.stichtag} wegen ihres Einkommens versicherungsfrei und schon privat versichert waren, gilt ${besondereGrenzeBestand.jahr} eine niedrigere Grenze: ${besondereGrenzeJahr} im Jahr statt ${grenzeJahr}. Lassen Sie prüfen, ob das auf Sie zutrifft, zum Beispiel wenn sich Ihr Gehalt ändert.`,
+        text: `Für Angestellte, die am ${besondereGrenzeBestand.stichtag} wegen ihres Einkommens versicherungsfrei und schon privat versichert waren, gilt ${besondereGrenzeBestand.jahr} eine niedrigere Grenze: ${besondereGrenzeJahr} im Jahr statt ${grenzeJahr}. Wer schon seit Ende 2002 privat versichert ist, für den kann eine andere Grenze gelten. Lassen Sie prüfen, ob das auf Sie zutrifft, zum Beispiel wenn sich Ihr Gehalt ändert.`,
         weil: "Sie haben angegeben, dass Sie angestellt und privat versichert sind.",
         wenn: { beruf: ["angestellt"] },
         fuerAndreas:
@@ -485,7 +489,7 @@ export const ERGEBNISSE: readonly Ergebnis[] = [
       },
       {
         titel: "Erst die Beihilfe klären",
-        text: "Ob und wie viel Beihilfe Sie bekommen, regelt Ihr Dienstherr. Davon hängt ab, welchen Teil Sie privat versichern müssen.",
+        text: "Fragen Sie Ihre Beihilfestelle nach Ihrem Beihilfesatz. Erst dann lässt sich sagen, welchen Teil Sie privat versichern müssen.",
         weil: "Sie haben angegeben, dass Sie nicht sicher sind, ob Sie Beihilfe bekommen.",
         wenn: { beihilfe: ["unsicher"] },
       },
@@ -519,8 +523,18 @@ export const ERGEBNISSE: readonly Ergebnis[] = [
       LANGFRISTIG,
     ],
     fragen: [
-      "Welchen Beihilfesatz habe ich, und wie ändert er sich mit Kindern?",
-      "Passt der Tarif genau zu meinem Beihilfesatz?",
+      { text: "Welchen Beihilfesatz habe ich, und wie ändert er sich mit Kindern?", wenn: { beihilfe: ["ja", "unsicher"] } },
+      { text: "Passt der Tarif genau zu meinem Beihilfesatz?", wenn: { beihilfe: ["ja", "unsicher"] } },
+      {
+        text: "Was übernimmt die Heilfürsorge oder meine Regelung, und welche Absicherung brauche ich zusätzlich?",
+        wenn: { beihilfe: ["nein"] },
+        fuerAndreas: "Neu für Heilfürsorge statt der Fragen zum Beihilfesatz: bitte prüfen.",
+      },
+      {
+        text: "Was gilt für mich, wenn die Heilfürsorge endet, zum Beispiel im Ruhestand?",
+        wenn: { beihilfe: ["nein"] },
+        fuerAndreas: "Neu für Heilfürsorge: bitte prüfen, ob der Hinweis auf das Ende der Heilfürsorge (z. B. Ruhestand) so passt.",
+      },
       { text: "Was gilt, wenn ich nach der Anwärterzeit verbeamtet werde?", wenn: { beruf: ["anwaerter"] } },
       {
         text: "Kommt für mich auch die gesetzliche Krankenversicherung infrage, und gibt es bei meinem Dienstherrn eine pauschale Beihilfe?",
@@ -608,6 +622,17 @@ export const ERGEBNISSE: readonly Ergebnis[] = [
 /* ------------------------------------------------------------------ Zusätzliche Punkte (nach den Punkten des Ergebnisses; höchstens 5 Punkte insgesamt) */
 
 export const BAUSTEINE: readonly Punkt[] = [
+  // zuerst: bei mehr als 5 Punkten fällt eher der Grund für den Check weg als der Hinweis zu Kindern
+  {
+    titel: "Kinder in der PKV",
+    text: "Kinder und Partner ohne eigenes Einkommen sind in der PKV nicht beitragsfrei mitversichert. Wird ein Kind privat versichert, braucht es einen eigenen Vertrag mit eigenem Beitrag. In der gesetzlichen Krankenversicherung können Kinder unter bestimmten Voraussetzungen ohne eigenen Beitrag familienversichert sein.",
+    weil: "Sie haben angegeben, dass Sie Kinder haben oder möchten.",
+    // Beamte: steht schon in „Ehepartner und Kinder“; Studium/nicht berufstätig: steht in den Risiken
+    wenn: [
+      { kinder: ["ja", "geplant"], beruf: ["angestellt", "selbststaendig"] },
+      { kinder: ["ja", "geplant"], versichert: ["privat"] },
+    ],
+  },
   {
     titel: "Wenn Ihnen Ihr Beitrag hoch vorkommt",
     text: "Versprechen Sie sich von der PKV keine sichere Ersparnis. Schauen Sie nicht nur auf den ersten Beitrag, sondern auch auf Leistungen, Selbstbehalt, Ihre Familie und den Beitrag im Alter.",
@@ -625,12 +650,6 @@ export const BAUSTEINE: readonly Punkt[] = [
     text: "Klären Sie zuerst, welcher berufliche Status für Sie gilt und ab welchem Tag. Erst danach sollten Sie Ihre Krankenversicherung ändern.",
     weil: "Sie haben angegeben, dass sich Ihre berufliche Situation ändert.",
     wenn: { warum: ["situation"] },
-  },
-  {
-    titel: "Kinder in der PKV",
-    text: "Kinder sind in der PKV nicht beitragsfrei mitversichert. Wird ein Kind privat versichert, braucht es einen eigenen Vertrag mit eigenem Beitrag. In der gesetzlichen Krankenversicherung können Kinder unter bestimmten Voraussetzungen ohne eigenen Beitrag familienversichert sein.",
-    weil: "Sie haben angegeben, dass Sie Kinder haben oder möchten.",
-    wenn: { kinder: ["ja", "geplant"] },
   },
 ];
 

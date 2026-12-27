@@ -135,7 +135,7 @@ test("Angestellt und privat: besondere Grenze 2027 (§ 6 Abs. 8 SGB V); verbeamt
   assert.ok(p);
   assert.equal(
     p.text,
-    "Für Angestellte, die am 31. Dezember 2026 wegen ihres Einkommens versicherungsfrei und schon privat versichert waren, gilt 2027 eine niedrigere Grenze: 80.550 Euro im Jahr statt 84.150 Euro. Lassen Sie prüfen, ob das auf Sie zutrifft, zum Beispiel wenn sich Ihr Gehalt ändert.",
+    "Für Angestellte, die am 31. Dezember 2026 wegen ihres Einkommens versicherungsfrei und schon privat versichert waren, gilt 2027 eine niedrigere Grenze: 80.550 Euro im Jahr statt 84.150 Euro. Wer schon seit Ende 2002 privat versichert ist, für den kann eine andere Grenze gelten. Lassen Sie prüfen, ob das auf Sie zutrifft, zum Beispiel wenn sich Ihr Gehalt ändert.",
   );
   for (const beruf of ["verbeamtet", "anwaerter"]) assert.ok(E({ beruf, versichert: "privat" }).punkte.some((x) => /Beihilfesatz/.test(x.titel)), beruf);
   const selbst = E(AUSWAHL.privat_selbststaendig.plan);
@@ -189,10 +189,47 @@ test("Vorteil laut Verbraucherzentrale nur bei „Nein“ zu Kindern, mit Quelle
   for (const k of ["ja", "geplant", "keineAngabe"]) assert.equal(vz(k), undefined, k);
 });
 
-test("Kinder: „nicht beitragsfrei mitversichert“", () => {
-  const e = E({ ...AUSWAHL.angestelltUeber.plan, kinder: "ja" });
-  assert.ok(e.punkte.some((p) => /nicht beitragsfrei mitversichert/.test(p.text)));
-  assert.ok(e.dagegen.some((z) => /nicht beitragsfrei mitversichert/.test(z.text)));
+test("Kinder: „nicht beitragsfrei mitversichert“ an der richtigen Stelle", () => {
+  for (const plan of [AUSWAHL.angestelltUeber.plan, AUSWAHL.selbst.plan]) {
+    const e = E({ ...plan, kinder: "ja" });
+    const k = e.punkte.find((p) => p.titel === "Kinder in der PKV")!;
+    assert.ok(k.text.startsWith("Kinder und Partner ohne eigenes Einkommen sind in der PKV nicht beitragsfrei mitversichert."));
+    assert.ok(!e.dagegen.some((z) => /nicht beitragsfrei/.test(z.text)));
+  }
+  for (const plan of [AUSWAHL.verbeamtet.plan, AUSWAHL.anwaerter.plan]) {
+    const e = E({ ...plan, kinder: "geplant" });
+    assert.ok(e.punkte.some((p) => p.titel === "Ehepartner und Kinder"));
+    assert.ok(!e.punkte.some((p) => p.titel === "Kinder in der PKV"));
+    assert.ok(!e.dagegen.some((z) => /nicht beitragsfrei/.test(z.text)));
+  }
+  for (const beruf of ["studium", "nichtBerufstaetig"]) {
+    const e = E({ beruf, ...G, kinder: "ja" });
+    assert.ok(!e.punkte.some((p) => p.titel === "Kinder in der PKV"), beruf);
+    assert.ok(e.dagegen.some((z) => /nicht beitragsfrei/.test(z.text)), beruf);
+  }
+  assert.ok(E({ ...AUSWAHL.angestelltUeber.plan, kinder: "nein" }).dagegen.some((z) => /nicht beitragsfrei/.test(z.text)));
+});
+
+test("Jedes Ergebnis nennt „nicht beitragsfrei mitversichert“ höchstens einmal, bei Kindern genau einmal", () => {
+  for (const { a, e } of alleErgebnisse()) {
+    const n = (ganzerText(e).match(/nicht beitragsfrei mitversichert/g) ?? []).length;
+    assert.ok(n <= 1, `${n}x bei ${JSON.stringify(a)}`);
+    if (e.id !== "unterGrenze" && (a.kinder === "ja" || a.kinder === "geplant")) assert.equal(n, 1, JSON.stringify(a));
+  }
+});
+
+test("Heilfürsorge: keine Fragen zum Beihilfesatz, dafür zwei eigene Fragen", () => {
+  for (const beruf of ["verbeamtet", "anwaerter"]) for (const kinder of ["ja", "nein"]) {
+    const e = E({ beruf, ...G, beihilfe: "nein", warum: "informieren", kinder, alter: "u35" });
+    assert.ok(!e.fragen.some((q) => /Beihilfesatz/.test(q)), beruf);
+    assert.ok(e.fragen.includes("Was übernimmt die Heilfürsorge oder meine Regelung, und welche Absicherung brauche ich zusätzlich?"));
+    assert.ok(e.fragen.includes("Was gilt für mich, wenn die Heilfürsorge endet, zum Beispiel im Ruhestand?"));
+  }
+  const ja = E(AUSWAHL.verbeamtet.plan);
+  assert.ok(ja.fragen.some((q) => /Beihilfesatz/.test(q)));
+  assert.ok(!ja.fragen.some((q) => /Heilfürsorge/.test(q)));
+  const u = E({ ...AUSWAHL.verbeamtet.plan, beihilfe: "unsicher" }).punkte.find((p) => p.titel === "Erst die Beihilfe klären")!;
+  assert.equal(u.text, "Fragen Sie Ihre Beihilfestelle nach Ihrem Beihilfesatz. Erst dann lässt sich sagen, welchen Teil Sie privat versichern müssen.");
 });
 
 test("Studium und nicht berufstätig: keine PKV-Vorteile; nicht berufstätig nur Textlink zum Termin", () => {
