@@ -11,7 +11,7 @@
  * Die Antworten werden nur im Browser gehalten und nirgends gespeichert oder gesendet.
  * Keine Fragen zur Gesundheit, kein genaues Einkommen, kein Geburtsdatum.
  */
-import { grenzeAb, grenzeJahr, grenzeText, versicherungspflichtgrenze } from "./rechengroessen.ts";
+import { besondereGrenzeBestand, besondereGrenzeJahr, grenzeAb, grenzeJahr, grenzeText, versicherungspflichtgrenze } from "./rechengroessen.ts";
 
 /* ------------------------------------------------------------------ Typen */
 
@@ -192,8 +192,8 @@ export const FRAGEN: readonly Frage[] = [
 
 /* ------------------------------------------------------------------ Gemeinsame Texte */
 
-/** Erklärung beim ersten Vorkommen im Ergebnis */
-const GRENZE_ERKLAERT = `die Versicherungspflichtgrenze, also die Einkommensgrenze, ab der Angestellte nicht mehr gesetzlich versichert sein müssen`;
+/** Erklärung beim ersten Vorkommen im Ergebnis, als eigener Satz direkt nach dem Begriff */
+const GRENZE_SATZ = "Das ist die Einkommensgrenze, ab der Angestellte nicht mehr gesetzlich versichert sein müssen.";
 
 const VZ_QUELLE = {
   label: "Verbraucherzentrale: Private Krankenversicherung, nicht für jeden sinnvoll",
@@ -211,8 +211,10 @@ const DAFUER_ALLGEMEIN: readonly Zeile[] = [
   },
 ];
 
+const BEITRAG_STEIGT = "Ihr Beitrag kann mit den Jahren steigen.";
+
 const DAGEGEN_ALLGEMEIN: readonly Zeile[] = [
-  "Ihr Beitrag kann mit den Jahren steigen. Im Ruhestand sinkt er nicht von selbst.",
+  `${BEITRAG_STEIGT} Im Ruhestand richtet er sich nicht nach der Höhe Ihrer Rente.`,
   "Zurück in die gesetzliche Krankenversicherung geht es oft nur schwer oder gar nicht.",
   "Kinder und Partner ohne eigenes Einkommen sind in der PKV nicht beitragsfrei mitversichert. Wer privat versichert wird, braucht einen eigenen Vertrag.",
   "Bei Vorerkrankungen kann es Zuschläge oder Ausschlüsse geben, oder der Antrag wird abgelehnt.",
@@ -249,7 +251,7 @@ export const ERGEBNISSE: readonly Ergebnis[] = [
     id: "unterGrenze",
     wenn: { beruf: ["angestellt"], einkommen: ["nein"] },
     titel: "Sie sind angestellt und verdienen unter der Grenze: Das bedeutet es für Sie",
-    einleitung: `Ihr Einkommen liegt unter ${GRENZE_ERKLAERT}. Eine private Vollversicherung ist für Sie deshalb zurzeit in der Regel nicht möglich. Sie bleiben gesetzlich versichert.`,
+    einleitung: `Ihr Einkommen liegt unter der Versicherungspflichtgrenze. ${GRENZE_SATZ} Eine private Vollversicherung ist für Sie deshalb zurzeit in der Regel nicht möglich. Sie bleiben gesetzlich versichert.`,
     punkte: [
       {
         titel: "Die Grenze ändert sich jedes Jahr",
@@ -308,9 +310,15 @@ export const ERGEBNISSE: readonly Ergebnis[] = [
       },
       {
         titel: "Ihr Beitrag im Alter",
-        text: "Im Ruhestand sinkt Ihr Beitrag nicht von selbst. Fragen Sie, wie Sie ihn im Alter entlasten können, und legen Sie Rücklagen an.",
+        text: "Im Ruhestand richtet sich Ihr Beitrag nicht nach der Höhe Ihrer Rente. Fragen Sie, wie Sie ihn im Alter entlasten können, und legen Sie Rücklagen an.",
         weil: "Sie haben angegeben, dass Sie wissen möchten, wie hoch Ihr Beitrag im Alter wird.",
-        wenn: { klaeren: ["alter"] },
+        wenn: { klaeren: ["alter"], beruf: ["angestellt", "selbststaendig", "studium", "nichtBerufstaetig"] },
+      },
+      {
+        titel: "Ihr Beitrag im Alter",
+        text: "Im Ruhestand richtet sich Ihr Beitrag nicht nach der Höhe Ihrer Pension. Fragen Sie, wie Sie ihn im Alter entlasten können, und legen Sie Rücklagen an.",
+        weil: "Sie haben angegeben, dass Sie wissen möchten, wie hoch Ihr Beitrag im Alter wird.",
+        wenn: { klaeren: ["alter"], beruf: ["verbeamtet", "anwaerter"] },
       },
       {
         titel: "Passt Ihr Tarif noch zu Ihnen?",
@@ -320,11 +328,11 @@ export const ERGEBNISSE: readonly Ergebnis[] = [
       },
       {
         titel: "Was die neue Grenze ab 2027 für Sie bedeutet",
-        text: "Die Versicherungspflichtgrenze, also die Einkommensgrenze für Angestellte, steigt 2027 deutlich. Prüfen Sie, ob das für Sie als privat versicherte angestellte Person etwas ändert. Für Menschen, die schon privat versichert sind, können andere Regeln gelten.",
+        text: `Für Angestellte, die am ${besondereGrenzeBestand.stichtag} wegen ihres Einkommens versicherungsfrei und schon privat versichert waren, gilt ${besondereGrenzeBestand.jahr} eine niedrigere Grenze: ${besondereGrenzeJahr} im Jahr statt ${grenzeJahr}. Lassen Sie prüfen, ob das auf Sie zutrifft, zum Beispiel wenn sich Ihr Gehalt ändert.`,
         weil: "Sie haben angegeben, dass Sie angestellt und privat versichert sind.",
         wenn: { beruf: ["angestellt"] },
         fuerAndreas:
-          "Bewusst ohne Zahl und ohne Schlussfolgerung. Bitte prüfen: besondere Jahresarbeitsentgeltgrenze bzw. Bestandsschutz für bereits privat versicherte Angestellte ab 2027.",
+          `${besondereGrenzeBestand.pruefhinweis} Quelle: ${besondereGrenzeBestand.quelle.url}`,
       },
       {
         titel: "Ihr Tarif und Ihr Beihilfesatz",
@@ -366,11 +374,11 @@ export const ERGEBNISSE: readonly Ergebnis[] = [
     titelVarianten: [
       { wenn: { einkommen: ["unsicher"] }, titel: "Sie sind angestellt und nicht sicher, ob Sie über der Grenze liegen: Das sollten Sie zuerst klären" },
     ],
-    einleitung: `Ihr Einkommen liegt über ${GRENZE_ERKLAERT}. Sie können deshalb zwischen gesetzlicher und privater Krankenversicherung wählen. Ob die PKV zu Ihnen passt, hängt aber nicht nur vom ersten Beitrag ab.`,
+    einleitung: `Ihr Einkommen liegt über der Versicherungspflichtgrenze. ${GRENZE_SATZ} Sie können deshalb zwischen gesetzlicher und privater Krankenversicherung wählen. Ob die PKV zu Ihnen passt, hängt aber nicht nur vom ersten Beitrag ab.`,
     einleitungVarianten: [
       {
         wenn: { einkommen: ["unsicher"] },
-        text: `Ob Sie wählen können, hängt von ${GRENZE_ERKLAERT} ab. Klären Sie das zuerst. Ob die PKV zu Ihnen passt, hängt aber nicht nur vom ersten Beitrag ab.`,
+        text: `Ob Sie wählen können, hängt von der Versicherungspflichtgrenze ab. ${GRENZE_SATZ} Klären Sie zuerst, ob Sie darüber liegen. Ob die PKV zu Ihnen passt, hängt aber nicht nur vom ersten Beitrag ab.`,
       },
     ],
     punkte: [
@@ -460,6 +468,10 @@ export const ERGEBNISSE: readonly Ergebnis[] = [
     einleitung: "Die Beihilfe Ihres Dienstherrn übernimmt einen Teil Ihrer Krankheitskosten. Privat versichern müssen Sie in der Regel nur den Rest.",
     einleitungVarianten: [
       {
+        wenn: { beihilfe: ["unsicher"] },
+        text: "Beamtinnen und Beamte bekommen meist Beihilfe: Der Dienstherr übernimmt dann einen Teil der Krankheitskosten. Klären Sie zuerst, ob und in welcher Höhe das für Sie gilt.",
+      },
+      {
         wenn: { beihilfe: ["nein"] },
         text: "Für Beamtinnen und Beamte gelten bei der Krankenversicherung eigene Regeln. Wenn für Sie Heilfürsorge oder eine andere Regelung gilt, klären Sie zuerst, was Ihr Dienstherr genau übernimmt.",
       },
@@ -467,7 +479,7 @@ export const ERGEBNISSE: readonly Ergebnis[] = [
     punkte: [
       {
         titel: "Beihilfe und Restkostentarif",
-        text: "Die Beihilfe zahlt einen festen Anteil Ihrer Krankheitskosten. Den Rest deckt ein Restkostentarif ab, also ein PKV-Tarif, der genau den Teil zahlt, den die Beihilfe nicht übernimmt. Er sollte genau zu Ihrem Beihilfesatz passen.",
+        text: "Die Beihilfe zahlt einen festen Anteil Ihrer Krankheitskosten. Den Rest deckt ein Restkostentarif ab. Das ist ein PKV-Tarif, der genau den Teil zahlt, den die Beihilfe nicht übernimmt. Er sollte genau zu Ihrem Beihilfesatz passen.",
         weil: "Sie haben angegeben, dass Sie Beihilfe bekommen.",
         wenn: { beihilfe: ["ja"] },
       },
@@ -521,7 +533,7 @@ export const ERGEBNISSE: readonly Ergebnis[] = [
       { text: "Mit Beihilfe müssen Sie nur den Rest der Kosten privat versichern.", wenn: { beihilfe: ["ja", "unsicher"] } },
       ...DAFUER_ALLGEMEIN.slice(0, 2),
     ],
-    dagegen: DAGEGEN_ALLGEMEIN,
+    dagegen: [`${BEITRAG_STEIGT} Im Ruhestand richtet er sich nicht nach der Höhe Ihrer Pension.`, ...DAGEGEN_ALLGEMEIN.slice(1)],
     link: { text: "PKV für Beamte: Beihilfe, Restkostenversicherung und Familie", href: "/private-krankenversicherung/beamte" },
     terminHervorheben: true,
   },
@@ -547,7 +559,7 @@ export const ERGEBNISSE: readonly Ergebnis[] = [
       },
       {
         titel: "Als Nächstes eine Anstellung",
-        text: `Als Angestellte oder Angestellter kommt es auf ${GRENZE_ERKLAERT} an. ${grenzeAb} liegt sie bei ${grenzeText}.`,
+        text: `Als Angestellte oder Angestellter kommt es auf die Versicherungspflichtgrenze an. ${GRENZE_SATZ} ${grenzeAb} liegt sie bei ${grenzeText}.`,
         weil: "Sie haben angegeben, dass als Nächstes eine Anstellung kommt.",
         wenn: { naechstes: ["anstellung"] },
       },

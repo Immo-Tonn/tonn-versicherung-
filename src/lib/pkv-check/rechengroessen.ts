@@ -32,8 +32,22 @@ export const versicherungspflichtgrenze: Rechengroesse = {
     stand: "20.11.2026",
   },
   pruefhinweis:
-    "Quelle am 27.12.2026 nicht abrufbar (Wartung der DRV-Website bis 28.12.2026). Die Zahl stimmt mit der Seite „PKV für Angestellte“ (PR #79) und mit Barmer, TK und AOK überein. Für Personen, die schon privat versichert sind, gilt möglicherweise eine andere (besondere) Grenze bzw. eine Bestandsschutz-Regel: bewusst NICHT im PKV-Check genannt, bitte prüfen.",
+    "Bestätigt am 27.12.2026 im Gesetzestext § 6 Abs. 6 Satz 5 SGB V (gesetze-im-internet.de: „gesondert in Höhe von 84 150 Euro fest“). DRV-Meldung selbst am 27.12.2026 nicht abrufbar (Wartung bis 28.12.2026).",
 };
+
+/**
+ * Besondere Grenze 2027 für Angestellte, die am 31.12.2026 wegen ihres Einkommens versicherungsfrei
+ * und schon privat versichert waren (§ 6 Abs. 8 SGB V).
+ */
+export const besondereGrenzeBestand = {
+  name: "Besondere Jahresarbeitsentgeltgrenze (§ 6 Abs. 8 SGB V)",
+  jahr: 2027,
+  stichtag: "31. Dezember 2026",
+  proJahr: 80550,
+  quelle: { label: "§ 6 SGB V (gesetze-im-internet.de)", url: "https://www.gesetze-im-internet.de/sgb_5/__6.html", stand: "27.12.2026" },
+  pruefhinweis:
+    "Am 27.12.2026 im Gesetzestext geprüft: § 6 Abs. 8 SGB V nennt den Stichtag 31. Dezember 2026 und für 2027 80 550 Euro. Daneben gibt es § 6 Abs. 7 SGB V für Angestellte, die schon am 31.12.2002 privat versichert waren: für 2027 72 900 Euro. Diese Gruppe nennt der Text NICHT – bitte entscheiden, ob ein Hinweis nötig ist.",
+} as const;
 
 const euro = (n: number) => n.toLocaleString("de-DE", { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
 
@@ -43,3 +57,6 @@ export const grenzeJahr = `${euro(versicherungspflichtgrenze.proJahr)} Euro`;
 export const grenzeText = `${euro(versicherungspflichtgrenze.proJahr)} Euro im Jahr (${euro(versicherungspflichtgrenze.proMonat)} Euro im Monat)`;
 /** „Ab dem 1. Januar 2027“ */
 export const grenzeAb = `Ab dem 1. Januar ${versicherungspflichtgrenze.jahr}`;
+
+/** „80.550 Euro“ */
+export const besondereGrenzeJahr = `${euro(besondereGrenzeBestand.proJahr)} Euro`;

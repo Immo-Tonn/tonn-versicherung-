@@ -78,7 +78,7 @@ test("Einkommen unter der Grenze: sofort Ergebnis, ohne Kinder und Alter, ohne g
   const e = ergebnis(a)!;
   assert.equal(e.terminHervorheben, false);
   assert.match(e.einleitung, /in der Regel nicht möglich/);
-  assert.match(e.einleitung, /Versicherungspflichtgrenze, also die Einkommensgrenze/);
+  assert.match(e.einleitung, /Versicherungspflichtgrenze\. Das ist die Einkommensgrenze, ab der/);
   assert.deepEqual(e.dafuer, []);
 });
 
@@ -95,14 +95,14 @@ test("Einkommen über der Grenze: regelmäßiges Einkommen, nächstes Jahr, Jahr
   assert.match(text, /Grenze des nächsten Jahres/);
   assert.match(text, /Jahreswechsel/);
   assert.match(text, /84\.150 Euro im Jahr \(7\.012,50 Euro im Monat\)/);
-  assert.match(e.einleitung, /Versicherungspflichtgrenze, also die Einkommensgrenze/);
+  assert.match(e.einleitung, /Versicherungspflichtgrenze\. Das ist die Einkommensgrenze, ab der/);
   assert.equal(e.titel, "Sie sind angestellt und verdienen über der Grenze: Darauf kommt es jetzt an");
 });
 
 test("Knapp an der Grenze oder unsicher: eigener Titel, eigene Einleitung, Punkt „Erst die Grenze prüfen“", () => {
   const e = E(AUSWAHL.angestelltUnsicher.plan);
   assert.match(e.titel, /nicht sicher, ob Sie über der Grenze liegen/);
-  assert.match(e.einleitung, /Klären Sie das zuerst/);
+  assert.match(e.einleitung, /hängt von der Versicherungspflichtgrenze ab\. Das ist die Einkommensgrenze.*Klären Sie zuerst, ob Sie darüber liegen\./);
   assert.equal(e.punkte[0].titel, "Erst die Grenze prüfen");
 });
 
@@ -129,11 +129,14 @@ test("„Privat“ führt immer zum Ergebnis für bereits privat Versicherte, oh
   }
 });
 
-test("Angestellt und privat: Punkt zur Grenze 2027 ohne Zahl; verbeamtet und privat: Beihilfesatz", () => {
+test("Angestellt und privat: besondere Grenze 2027 (§ 6 Abs. 8 SGB V); verbeamtet und privat: Beihilfesatz", () => {
   const ang = E(AUSWAHL.privat_angestellt.plan);
   const p = ang.punkte.find((x) => x.titel.includes("2027"));
   assert.ok(p);
-  assert.doesNotMatch(p.text, /\d{2}\.\d{3}/);
+  assert.equal(
+    p.text,
+    "Für Angestellte, die am 31. Dezember 2026 wegen ihres Einkommens versicherungsfrei und schon privat versichert waren, gilt 2027 eine niedrigere Grenze: 80.550 Euro im Jahr statt 84.150 Euro. Lassen Sie prüfen, ob das auf Sie zutrifft, zum Beispiel wenn sich Ihr Gehalt ändert.",
+  );
   for (const beruf of ["verbeamtet", "anwaerter"]) assert.ok(E({ beruf, versichert: "privat" }).punkte.some((x) => /Beihilfesatz/.test(x.titel)), beruf);
   const selbst = E(AUSWAHL.privat_selbststaendig.plan);
   assert.ok(!selbst.punkte.some((x) => x.titel.includes("2027") || /Beihilfesatz/.test(x.titel)));
@@ -154,7 +157,7 @@ test("Grund für den Check: eigene Punkte, keine Ersparnis versprochen", () => {
 
 test("Beamte: Beihilfe ja / Heilfürsorge / unsicher getrennt; Frage nach GKV und pauschaler Beihilfe", () => {
   const ja = E(AUSWAHL.verbeamtet.plan);
-  assert.ok(ja.punkte.some((p) => /Restkostentarif ab, also/.test(p.text)));
+  assert.ok(ja.punkte.some((p) => /Restkostentarif ab\. Das ist ein PKV-Tarif, der genau den Teil zahlt/.test(p.text)));
   assert.ok(ja.dafuer.some((z) => /Mit Beihilfe/.test(z.text)));
   assert.ok(ja.fragen.some((q) => /pauschale Beihilfe/.test(q)));
   const nein = E({ ...AUSWAHL.verbeamtet.plan, beihilfe: "nein" });
@@ -163,6 +166,10 @@ test("Beamte: Beihilfe ja / Heilfürsorge / unsicher getrennt; Frage nach GKV un
   assert.doesNotMatch(nein.einleitung, /übernimmt einen Teil/);
   const unsicher = E({ ...AUSWAHL.verbeamtet.plan, beihilfe: "unsicher" });
   assert.ok(unsicher.punkte.some((p) => p.titel === "Erst die Beihilfe klären"));
+  assert.equal(
+    unsicher.einleitung,
+    "Beamtinnen und Beamte bekommen meist Beihilfe: Der Dienstherr übernimmt dann einen Teil der Krankheitskosten. Klären Sie zuerst, ob und in welcher Höhe das für Sie gilt.",
+  );
   const anw = E(AUSWAHL.anwaerter.plan);
   assert.match(anw.titel, /Anwärter\/in oder im Referendariat/);
   for (const kinder of ["ja", "nein"]) {
@@ -272,4 +279,49 @@ test("Keine verbotenen Wörter in den Texten", async () => {
   const fs = await import("node:fs");
   const src = fs.readFileSync(new URL("./config.ts", import.meta.url), "utf8");
   for (const w of [/makler/i, /unabhängig/i, /kostenlos/i, /freiwillig/i, /\bfrei\b/i, /vergleich/i, /befrei/i, /%/]) assert.doesNotMatch(src, w);
+});
+
+/** Gesamter sichtbarer Text eines Ergebnisses in Lesereihenfolge */
+const ganzerText = (e: NonNullable<ReturnType<typeof ergebnis>>) =>
+  [e.titel, e.einleitung, ...e.warnungen.flatMap((w) => [w.titel, w.text]), ...e.punkte.flatMap((p) => [p.titel, p.text, p.weil]), ...e.fragen, ...e.dafuer.map((z) => z.text), ...e.dagegen.map((z) => z.text)].join("\n");
+
+function alleErgebnisse(): { a: Antworten; e: NonNullable<ReturnType<typeof ergebnis>> }[] {
+  const out: { a: Antworten; e: NonNullable<ReturnType<typeof ergebnis>> }[] = [];
+  const rec = (a: Antworten) => {
+    const p = pfad(a);
+    if (p.fertig) return void out.push({ a, e: ergebnis(a)! });
+    const f = p.fragen.at(-1)!;
+    for (const o of f.optionen) rec(antworten(a, f.id, o.id));
+  };
+  rec({});
+  return out;
+}
+
+test("Fachbegriffe: beim ersten Vorkommen im Fließtext folgt die Erklärung als eigener Satz", () => {
+  for (const { a, e } of alleErgebnisse()) {
+    const fliess = [e.einleitung, ...e.punkte.map((p) => p.text), ...e.dafuer.map((z) => z.text), ...e.dagegen.map((z) => z.text)].join(" ");
+    const regeln: [string, RegExp][] = [
+      ["Versicherungspflichtgrenze", /^Versicherungspflichtgrenze( an| ab)?\. Das ist die Einkommensgrenze, ab der Angestellte nicht mehr gesetzlich versichert sein müssen\./],
+      ["Restkostentarif", /^Restkostentarif ab\. Das ist ein PKV-Tarif, der genau den Teil zahlt, den die Beihilfe nicht übernimmt\./],
+    ];
+    for (const [wort, re] of regeln) {
+      const i = fliess.indexOf(wort);
+      if (i >= 0) assert.match(fliess.slice(i), re, `${wort} bei ${JSON.stringify(a)}`);
+    }
+    assert.doesNotMatch(ganzerText(e), /, also (die|ein)|(unter|über|von) die Versicherungspflichtgrenze/, JSON.stringify(a));
+  }
+});
+
+test("Ruhestand: Beitrag richtet sich nicht nach Rente bzw. Pension; nirgends „sinkt … nicht von selbst“", () => {
+  for (const { a, e } of alleErgebnisse()) {
+    const t = ganzerText(e);
+    assert.doesNotMatch(t, /nicht von selbst/, JSON.stringify(a));
+    const beamte = a.beruf === "verbeamtet" || a.beruf === "anwaerter";
+    if (beamte) assert.doesNotMatch(t, /Höhe Ihrer Rente/, JSON.stringify(a));
+    else assert.doesNotMatch(t, /Höhe Ihrer Pension/, JSON.stringify(a));
+  }
+  assert.ok(E(AUSWAHL.verbeamtet.plan).dagegen.some((z) => z.text === "Ihr Beitrag kann mit den Jahren steigen. Im Ruhestand richtet er sich nicht nach der Höhe Ihrer Pension."));
+  assert.ok(E(AUSWAHL.selbst.plan).dagegen.some((z) => z.text === "Ihr Beitrag kann mit den Jahren steigen. Im Ruhestand richtet er sich nicht nach der Höhe Ihrer Rente."));
+  assert.ok(E({ beruf: "angestellt", versichert: "privat", klaeren: "alter" }).punkte.some((p) => p.text.startsWith("Im Ruhestand richtet sich Ihr Beitrag nicht nach der Höhe Ihrer Rente.")));
+  assert.ok(E({ beruf: "verbeamtet", versichert: "privat", klaeren: "alter" }).punkte.some((p) => p.text.startsWith("Im Ruhestand richtet sich Ihr Beitrag nicht nach der Höhe Ihrer Pension.")));
 });
