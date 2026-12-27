@@ -17,7 +17,7 @@ import HeroText from "./HeroText";
 import "./hero-mobile-header.css";
 import styles from "./Hero.module.css";
 
-export default function Hero({ content: hero = defaultHero, trust, slides, labels }: { content?: typeof defaultHero; trust?: TrustItem[]; slides?: HeroSlide[]; labels?: Partial<CarouselLabels> } = {}) {
+export default function Hero({ content: hero = defaultHero, trust, slides, labels, replyNote }: { content?: typeof defaultHero; trust?: TrustItem[]; slides?: HeroSlide[]; labels?: Partial<CarouselLabels>; replyNote?: string } = {}) {
   return (
     <section className={styles.hero} aria-labelledby="hero-title" data-home-hero>
       <HeroCarousel locale="de" slides={slides} labels={labels} />
@@ -54,6 +54,7 @@ export default function Hero({ content: hero = defaultHero, trust, slides, label
             </span>
             <span className={styles.secondaryLabel}>{hero.secondaryCta.label}</span>
           </Link>
+          {replyNote && <p className={styles.reply}>{replyNote}</p>}
           {/* Nur Telefon: freier Platz unter dem Hero-Button für die feste Schaltfläche "Anrufen" (CallFab); hält die Hero-Höhe unverändert */}
           <span className={styles.callSlot} aria-hidden="true" />
         </div>

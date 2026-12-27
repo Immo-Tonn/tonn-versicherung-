@@ -1,3 +1,4 @@
+import CtaExtras from "@/components/ui/CtaExtras/CtaExtras";
 import { Fragment } from "react";
 import Link from "next/link";
 import FaqList from "@/components/faq/FaqList";
@@ -158,6 +159,7 @@ export default function SubPage({ content, description }: Props) {
             <Button href={consultHref} size="lg">
               Erstgespräch vereinbaren
             </Button>
+            <CtaExtras locale="de" />
           </div>
 
           <section className={styles.sources} aria-labelledby="pkv-sub-sources">

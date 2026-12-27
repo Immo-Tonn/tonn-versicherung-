@@ -5,7 +5,6 @@ import BackToTop from "@/components/ui/BackToTop/BackToTop";
 import CallFab from "@/components/ui/CallButton/CallFab";
 import { getDictionary } from "@/i18n/dictionaries";
 import GoogleAnalytics from "@/components/consent/GoogleAnalytics";
-import AdminBar from "@/components/admin/AdminBar";
 import VisitNotifier from "@/components/visit/VisitNotifier";
 import Usercentrics from "@/components/consent/Usercentrics";
 import Footer from "@/components/layout/Footer/Footer";
@@ -64,7 +63,6 @@ export default function GlobalNotFound() {
         <CallFab label={getDictionary("de").header.call} ariaLabel={getDictionary("de").header.callAria} />
         <BackToTop label={getDictionary("de").common.backToTop} />
         <GoogleAnalytics />
-        <AdminBar />
         <VisitNotifier />
         <Usercentrics locale={"de"} />
       </body>

@@ -18,6 +18,7 @@ import type { Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { localizedHref } from "@/i18n/links";
 import { homeContent } from "@/i18n/content";
+import { replyNote } from "@/i18n/content/anfragen";
 import aboutStyles from "@/components/home/AboutSection/AboutSection.module.css";
 import ctaStyles from "@/components/home/FinalCTA/FinalCTA.module.css";
 import heroStyles from "@/components/home/Hero/Hero.module.css";
@@ -100,6 +101,7 @@ export default async function LocalizedHome({ locale }: { locale: L }) {
                 {tagFor("/kontakt")}
               </span>
             </Link>
+            <p className={heroStyles.reply}>{replyNote[locale]}</p>
             <span className={heroStyles.callSlot} aria-hidden="true" />
           </div>
         </Container>

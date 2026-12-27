@@ -1578,3 +1578,9 @@
 .existingFlush {
   margin-top: 0;
 }
+
+/* Antwortzeit unter dem Hero-Button: eigene Zeile (wie die Hero-Aktionen mobil ausgeblendet) */
+.heroReply {
+  width: 100%;
+  margin-top: -6px;
+}

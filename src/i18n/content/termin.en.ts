@@ -83,7 +83,7 @@ export const terminEn: TerminContent = {
     submit: "Reserve appointment",
     sending: "Sending …",
     required: "* Required fields",
-    note: "The conversation is non-binding. You receive an e-mail and confirm your appointment within {n} minutes.",
+    note: "The conversation is non-binding. You receive an e-mail and confirm your appointment within {n}.",
     errors: {
       required: "Please fill in this field.",
       email: "Please enter a valid e-mail address.",
@@ -91,6 +91,7 @@ export const terminEn: TerminContent = {
       privacy: "Please confirm that you have taken note of the privacy policy.",
       slot: "Please choose a date and time.",
       taken: "This time has just been taken. Please choose another one.",
+      tooSoon: "This time is too soon for online booking. Please choose a later time or call us.",
       tooMany: "Two appointments are already waiting for your confirmation. Please use the link in the e-mail or try again later.",
       rate: "Too many requests. Please try again in a few minutes.",
       generic: "Your request could not be sent. Please try again or [call us directly].",
@@ -122,9 +123,9 @@ export const terminEn: TerminContent = {
   danke: {
     title: "Thank you | TONN",
     eyebrow: "Almost done",
-    heading: "Please confirm your appointment by e-mail.",
-    lead: "We have just sent you an e-mail with a link. The time you chose is reserved for you until the deadline stated in the e-mail.",
-    next: "The appointment is only fixed once you click the link. Please also check your spam folder.",
+    heading: "Please confirm your appointment in the e-mail",
+    lead: "We have just sent you an e-mail with a link. Please click it within {n}. Until then, the time you chose is reserved for you.",
+    next: "Only then is the appointment confirmed. Please also check your spam folder.",
     home: "To the homepage",
   },
 };

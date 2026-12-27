@@ -1,3 +1,4 @@
+import { replyNote } from "@/i18n/content/anfragen";
 import Link from "next/link";
 import AboutSection from "@/components/home/AboutSection/AboutSection";
 import FinalCTA from "@/components/home/FinalCTA/FinalCTA";
@@ -23,7 +24,7 @@ export default function DuesseldorfPage() {
   return (
     <>
       <PageJsonLd path={PATH} name={meta.name} description={meta.description} crumbs={crumbs} faq={faq.items} />
-      <Hero content={hero} trust={trust} slides={heroSlides} labels={heroLabels} />
+      <Hero content={hero} trust={trust} slides={heroSlides} labels={heroLabels} replyNote={replyNote.de} />
       <p className={styles.credit}>{heroCredit}</p>
       <SituationSection content={situations} />
       <ProcessSection content={process} />

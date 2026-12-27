@@ -1,3 +1,4 @@
+import CtaExtras from "@/components/ui/CtaExtras/CtaExtras";
 import Link from "next/link";
 import Button from "@/components/ui/Button/Button";
 import HeroShine from "@/components/ui/HeroShine/HeroShine";
@@ -49,6 +50,7 @@ export function PkvHero() {
             {hero.secondary.label}
             <Icon name="arrow" size={16} />
           </Link>
+          <CtaExtras locale="de" link={false} className={styles.heroReply} />
         </div>
         <p className={styles.heroExpert}>{hero.expert}</p>
       </div>
@@ -445,6 +447,7 @@ export function PkvFinalCta() {
           </h3>
           <p className={styles.finalText}>{finalCta.text}</p>
           <Button href={finalCta.cta.href}>{finalCta.cta.label}</Button>
+          <CtaExtras locale="de" onDark />
         </div>
         <ul className={styles.finalBox}>
           {finalCta.checks.map((c) => (

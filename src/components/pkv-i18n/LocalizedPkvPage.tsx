@@ -1,3 +1,4 @@
+import CtaExtras from "@/components/ui/CtaExtras/CtaExtras";
 import { Fragment } from "react";
 import Link from "next/link";
 import styles from "@/app/(de)/private-krankenversicherung/_components/Pkv.module.css";
@@ -85,6 +86,7 @@ export default function LocalizedPkvPage({ locale }: { locale: L }) {
               {tag(hero.secondary.href)}
               <Icon name="arrow" size={16} />
             </Link>
+            <CtaExtras locale={locale} link={false} className={styles.heroReply} />
           </div>
         </div>
         <Photo src={hero.image} alt={t.hero.imageAlt} priority sizes="(max-width: 767px) 100vw, 55vw" position="62% 25%" className={styles.heroPhoto} />
@@ -471,6 +473,7 @@ export default function LocalizedPkvPage({ locale }: { locale: L }) {
               {t.finalCta.cta}
               {tag(finalCta.cta.href)}
             </Button>
+            <CtaExtras locale={locale} onDark />
           </div>
           <ul className={styles.finalBox}>
             {finalCta.checks.map((ck, i) => (

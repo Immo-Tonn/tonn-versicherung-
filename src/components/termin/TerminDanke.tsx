@@ -1,13 +1,18 @@
 import Link from "next/link";
+import { connection } from "next/server";
 import styles from "@/app/(de)/kontakt/danke/Danke.module.css";
 import CallText from "@/components/kontakt-i18n/CallText";
 import Icon from "@/components/ui/Icon/Icon";
 import { terminContent, terminDe } from "@/i18n/content";
 import type { Locale } from "@/i18n/config";
+import { holdLabel } from "@/lib/termin/hold";
+import { shownHoldMinutes } from "@/lib/termin/service";
 
 /** „Danke“-Seite nach der Terminanfrage (immer noindex; keine Personendaten, keine Angaben aus der Anfrage). */
-export default function TerminDanke({ locale }: { locale: Locale }) {
+export default async function TerminDanke({ locale }: { locale: Locale }) {
+  await connection(); // Frist kommt aus den Einstellungen: nicht beim Build festschreiben
   const t = (locale === "de" ? terminDe : terminContent[locale]).danke;
+  const hold = holdLabel(shownHoldMinutes(), locale);
   const home = locale === "de" ? "/" : `/${locale}`;
   const call = locale === "de" ? "Sie möchten direkt mit uns sprechen? [Jetzt anrufen]." : locale === "en" ? "Would you like to speak to us directly? [Call now]." : "Хотите поговорить с нами сразу? [Позвонить].";
   return (
@@ -23,7 +28,7 @@ export default function TerminDanke({ locale }: { locale: Locale }) {
           <h1 id="danke-title" className={styles.title}>
             {t.heading}
           </h1>
-          <p className={styles.lead}>{t.lead}</p>
+          <p className={styles.lead}>{t.lead.replace("{n}", hold)}</p>
           <p className={styles.note}>{t.next}</p>
           <p className={styles.note}>
             <CallText text={call} linkClassName={styles.callLink} />

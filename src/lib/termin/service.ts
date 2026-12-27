@@ -1,5 +1,6 @@
 // Ablauf der Terminbuchung: Slots, Reservierung, Bestätigung durch den Kunden, Absage/Verschiebung, Erinnerungen, Aufräumen. Keine Personendaten in Logs oder URLs.
 import { MEETING_TYPES, BLOCKED_DATES, TERMIN_CONFIG, TIME_ZONE, type MeetingType } from "./config.ts";
+import { guaranteedHoldMinutes } from "./hold.ts";
 import { readSettings } from "./settings.ts";
 import { whenText, mailCancelled, mailDigest, mailConfirmed, mailOfficeCancelled, mailOwnCancel, mailPleaseConfirm, mailReminder, mailReschedule, mailToOffice, SITE } from "./mails.ts";
 import { runBackup } from "./backup.ts";
@@ -28,6 +29,11 @@ export function slotConfig(): SlotConfig {
   };
 }
 
+/** Reservierungsdauer für die Anzeige (Formular, Danke-Seite): nie länger als die tatsächliche Dauer jeder neuen Reservierung. */
+export function shownHoldMinutes(): number {
+  return guaranteedHoldMinutes(readSettings(getDb()).holdMinutes, TERMIN_CONFIG.minLeadHours);
+}
+
 /** Buchbare Zeiten je Tag für die Terminart; Zeitraum auf das Buchungsfenster begrenzt. */
 export function getSlots(type: string, now = Date.now()): { days: Record<string, string[]>; grid: Record<string, string[]>; from: string; to: string; holdMinutes: number } | null {
   if (!Object.prototype.hasOwnProperty.call(MEETING_TYPES, type)) return null;
@@ -36,10 +42,10 @@ export function getSlots(type: string, now = Date.now()): { days: Record<string,
   const to = addDays(from, TERMIN_CONFIG.maxDaysAhead + 1);
   const busy = busyIntervals(zonedToUtc(from, "00:00", TIME_ZONE), zonedToUtc(to, "23:59", TIME_ZONE), now);
   const cfg = slotConfig();
-  return { days: availableSlots(from, to, minutes, busy, now, cfg), grid: daySlotGrid(from, to, minutes, cfg), from, to, holdMinutes: readSettings(getDb()).holdMinutes };
+  return { days: availableSlots(from, to, minutes, busy, now, cfg), grid: daySlotGrid(from, to, minutes, cfg), from, to, holdMinutes: shownHoldMinutes() };
 }
 
-export type SubmitResult = { ok: true } | { ok: false; error: "invalid"; fields: BookingErrors } | { ok: false; error: "taken" | "too_many" | "send_failed" | "not_configured" };
+export type SubmitResult = { ok: true } | { ok: false; error: "invalid"; fields: BookingErrors } | { ok: false; error: "taken" | "too_many" | "too_soon" | "send_failed" | "not_configured" };
 
 export function parseBooking(body: Record<string, unknown>): BookingInput & { locale: string } {
   const s = (v: unknown, max: number) => (typeof v === "string" ? v.slice(0, max + 1) : "");

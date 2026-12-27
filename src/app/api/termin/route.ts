@@ -25,6 +25,8 @@ export async function POST(req: Request) {
       return json({ ok: false, error: "invalid", fields: result.fields }, 400);
     case "taken":
       return json({ ok: false, error: "taken" }, 409);
+    case "too_soon":
+      return json({ ok: false, error: "too_soon" }, 409);
     case "too_many":
       return json({ ok: false, error: "too_many" }, 429);
     case "not_configured":

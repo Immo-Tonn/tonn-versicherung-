@@ -1,3 +1,4 @@
+import { replyNote } from "@/i18n/content/anfragen";
 import AboutSection from "@/components/home/AboutSection/AboutSection";
 import FinalCTA from "@/components/home/FinalCTA/FinalCTA";
 import Hero from "@/components/home/Hero/Hero";
@@ -20,7 +21,7 @@ export default function HomePage() {
   return (
     <>
       <PageJsonLd path="/" name="Andreas Tonn Versicherungen – Startseite" description={description} />
-      <Hero />
+      <Hero replyNote={replyNote.de} />
       <SituationSection />
       <ProcessSection />
       <AboutSection />

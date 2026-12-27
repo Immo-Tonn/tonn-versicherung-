@@ -1,3 +1,5 @@
+import ContactAside from "@/components/ui/ContactPerson/ContactAside";
+import ContactPerson from "@/components/ui/ContactPerson/ContactPerson";
 import styles from "@/app/(de)/kontakt/_components/Kontakt.module.css";
 import LocalizedPageJsonLd from "@/components/seo/LocalizedPageJsonLd";
 import Container from "@/components/ui/Container/Container";
@@ -24,7 +26,7 @@ function Chat() {
 }
 
 /** Kontaktseite für EN/RU: gleiche CSS-Module, Fotos, Reihenfolge und Struktur wie (de)/kontakt; Texte aus src/i18n/content. */
-export default function LocalizedKontaktPage({ locale }: { locale: L }) {
+export default async function LocalizedKontaktPage({ locale }: { locale: L }) {
   const t = kontaktContent[locale];
   const { contact } = siteConfig;
   return (
@@ -112,8 +114,10 @@ export default function LocalizedKontaktPage({ locale }: { locale: L }) {
               </h2>
               <span className={styles.cardLine} aria-hidden="true" />
               <p className={styles.formLead}>{t.formIntro.lead}</p>
+              <ContactAside locale={locale} />
             </div>
             <div className={styles.panel}>
+              <ContactPerson locale={locale} hideFrom768 />
               <LocalizedContactForm locale={locale} />
             </div>
           </div>

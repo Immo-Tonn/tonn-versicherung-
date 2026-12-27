@@ -84,7 +84,11 @@ export const HOLIDAY_NAMES: Record<string, { de: string; ru: string }> = {
 };
 
 /** So lange (Minuten) ist ein Zeitraum nach dem Absenden reserviert; in dieser Zeit muss der Kunde den Link in seiner E-Mail anklicken. */
-export const HOLD_MINUTES = 30;
+export const HOLD_MINUTES = 120;
+/** Die Reservierung endet spätestens so viele Minuten vor Beginn des Termins (sie hält nie bis zur Terminzeit). */
+export const HOLD_BEFORE_START_MINUTES = 60;
+/** Bleibt nach dieser Regel weniger als diese Zeit zum Bestätigen, wird gar keine Reservierung angelegt. */
+export const MIN_HOLD_MINUTES = 15;
 
 export const TERMIN_CONFIG = {
   /** Raster der angebotenen Startzeiten in Minuten */

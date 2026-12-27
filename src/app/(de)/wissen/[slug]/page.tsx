@@ -1,3 +1,7 @@
+import { Fragment } from "react";
+import CtaExtras from "@/components/ui/CtaExtras/CtaExtras";
+import ShortCallBlock, { shortCallIndex } from "@/components/ui/CtaExtras/ShortCallBlock";
+import { hasShortCall } from "@/i18n/content/anfragen";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -194,7 +198,14 @@ export default async function Page({ params }: Props) {
             <p className={styles.answerLabel}>Kurz beantwortet</p>
             <p>{a.answer}</p>
           </div>
-          <div className={styles.body}>{a.blocks.map((b, i) => render(b, i, ctaTo))}</div>
+          <div className={styles.body}>
+            {a.blocks.map((b, i) => (
+              <Fragment key={i}>
+                {i === shortCallIndex(a.blocks) && <ShortCallBlock slug={a.slug} locale="de" />}
+                {render(b, i, ctaTo)}
+              </Fragment>
+            ))}
+          </div>
 
           {a.faq?.length ? <FaqList items={a.faq} locale="de" id="art-faq" /> : null}
 
@@ -242,6 +253,7 @@ export default async function Page({ params }: Props) {
                 </a>
               </p>
             </div>
+            {hasShortCall(a.slug) && <CtaExtras locale="de" reply={false} />}
           </div>
         </div>
       </Container>

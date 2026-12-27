@@ -2,6 +2,7 @@
 import { buildIcs } from "./ics.ts";
 import { typeName, type L } from "./labels.ts";
 import { TIME_ZONE } from "./config.ts";
+import { holdLabel } from "./hold.ts";
 import { officeCc, type Mail } from "./mail.ts";
 import type { Termin } from "./store.ts";
 import { createToken } from "./token.ts";
@@ -66,7 +67,7 @@ const T = {
     ics: "Im Anhang finden Sie eine Kalenderdatei (.ics).",
     verifySubject: "Bitte bestätigen Sie Ihren Termin",
     verifyHello: "Guten Tag,",
-    verifyIntro: (n: number) => `Sie haben auf unserer Website einen Termin ausgewählt. Bitte bestätigen Sie ihn innerhalb von ${n} Minuten. So lange ist die Zeit für Sie reserviert.`,
+    verifyIntro: (n: number) => `Sie haben auf unserer Website einen Termin ausgewählt. Bitte bestätigen Sie ihn innerhalb von ${holdLabel(n, "de")}. So lange ist die Zeit für Sie reserviert.`,
     verifyButton: "Termin bestätigen",
     verifyNote: "Der Link kann nur einmal genutzt werden. Wenn Sie keinen Termin ausgewählt haben, müssen Sie nichts tun.",
     cancelledSubject: "Ihr Termin muss leider entfallen",
@@ -93,7 +94,7 @@ const T = {
     ics: "A calendar file (.ics) is attached.",
     verifySubject: "Please confirm your appointment",
     verifyHello: "Hello,",
-    verifyIntro: (n: number) => `you selected an appointment on our website. Please confirm it within ${n} minutes. The time is reserved for you for that long.`,
+    verifyIntro: (n: number) => `you selected an appointment on our website. Please confirm it within ${holdLabel(n, "en")}. The time is reserved for you for that long.`,
     verifyButton: "Confirm appointment",
     verifyNote: "The link can only be used once. If you did not select an appointment, you do not need to do anything.",
     cancelledSubject: "Your appointment has to be cancelled",
@@ -120,7 +121,7 @@ const T = {
     ics: "Файл календаря (.ics) приложен к письму.",
     verifySubject: "Пожалуйста, подтвердите вашу встречу",
     verifyHello: "Здравствуйте!",
-    verifyIntro: (n: number) => `Вы выбрали время встречи на нашем сайте. Пожалуйста, подтвердите его в течение ${n} минут: на этот срок время зарезервировано за вами.`,
+    verifyIntro: (n: number) => `Вы выбрали время встречи на нашем сайте. Пожалуйста, подтвердите его в течение ${holdLabel(n, "ru")}: на этот срок время зарезервировано за вами.`,
     verifyButton: "Подтвердить встречу",
     verifyNote: "Ссылкой можно воспользоваться только один раз. Если вы не выбирали встречу, ничего делать не нужно.",
     cancelledSubject: "Вашу встречу, к сожалению, пришлось отменить",
@@ -172,7 +173,7 @@ export function mailConfirmed(t: Termin): Mail {
 export function mailPleaseConfirm(t: Termin, link: string): Mail {
   const l = lang(t);
   const x = T[l];
-  const m = wrap(t.email, x.verifySubject, [x.verifyHello, x.verifyIntro(Math.round((t.hold_until - t.created_at) / 60_000)), details(t, l), `${x.verifyButton}: ${link}`, x.verifyNote, x.sign]);
+  const m = wrap(t.email, x.verifySubject, [x.verifyHello, x.verifyIntro(Math.floor((t.hold_until - t.created_at) / 60_000)), details(t, l), `${x.verifyButton}: ${link}`, x.verifyNote, x.sign]);
   return { ...m, html: m.html!.replace(esc(`${x.verifyButton}: ${link}`), button(link, x.verifyButton, "#1f6f43")) };
 }
 
