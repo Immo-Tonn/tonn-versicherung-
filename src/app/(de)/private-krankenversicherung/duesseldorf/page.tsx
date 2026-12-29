@@ -1,3 +1,4 @@
+import CtaExtras from "@/components/ui/CtaExtras/CtaExtras";
 import Link from "next/link";
 import PageJsonLd from "@/components/seo/PageJsonLd";
 import Button from "@/components/ui/Button/Button";
@@ -39,6 +40,7 @@ export default function Page() {
               {hero.secondary.label}
               <Icon name="arrow" size={16} />
             </Link>
+            <CtaExtras locale="de" link={false} className={styles.heroReply} />
           </div>
           <p className={styles.heroExpert}>{hero.expert}</p>
         </div>
@@ -169,6 +171,7 @@ export default function Page() {
           <Button href={finalCta.cta.href} variant="light">
             {finalCta.cta.label}
           </Button>
+          <CtaExtras locale="de" onDark />
         </Container>
       </section>
     </>

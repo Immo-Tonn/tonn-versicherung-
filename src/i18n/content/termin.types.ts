@@ -45,7 +45,7 @@ export type TerminContent = {
     sending: string;
     required: string;
     note: string;
-    errors: { required: string; email: string; phone: string; privacy: string; slot: string; taken: string; tooMany: string; rate: string; generic: string };
+    errors: { required: string; email: string; phone: string; privacy: string; slot: string; taken: string; tooSoon: string; tooMany: string; rate: string; generic: string };
   };
   /** Seite hinter dem Bestätigungslink aus der E-Mail */
   confirm: Record<"pending" | "ok" | "already" | "expired" | "inactive" | "invalid" | "rate", { title: string; text: string }> & { button: string; again: string };

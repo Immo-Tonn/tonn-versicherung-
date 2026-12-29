@@ -171,6 +171,16 @@
   display: none;
 }
 
+/* Antwortzeit unter den Schaltflächen: eigene Zeile, klein, ohne Einfluss auf Reihenfolge und Aussehen der Schaltflächen */
+.reply {
+  width: 100%; /* eigene Zeile (nicht flex-basis: mobil ist .actions eine Spalte) */
+  margin: -10px 0 0;
+  font-size: 14px;
+  line-height: 1.35;
+  color: var(--navy-900);
+  opacity: 0.8;
+}
+
 /* Online-Termin: Textlink mit Pfeil neben "So läuft die Beratung ab" (nur Tablet/Desktop, mobil ausgeblendet) */
 .mobileCta {
   display: inline-flex;
@@ -250,7 +260,10 @@
     inset: auto;
     z-index: 1;
     pointer-events: none;
-    background: linear-gradient(180deg, rgba(6, 38, 63, 0.94) 0, rgba(6, 38, 63, 0.8) 240px, rgba(6, 38, 63, 0.64) 440px, rgba(6, 38, 63, 0.28) 540px, rgba(6, 38, 63, 0) 640px);
+    /* oben wie bisher; zusätzlich ein Verlauf von unten, damit die helle Antwortzeit unter dem Hero-Button auf jedem Foto lesbar bleibt */
+    background:
+      linear-gradient(0deg, rgba(6, 38, 63, 0.82) 0, rgba(6, 38, 63, 0.7) 150px, rgba(6, 38, 63, 0.4) 230px, rgba(6, 38, 63, 0) 320px),
+      linear-gradient(180deg, rgba(6, 38, 63, 0.94) 0, rgba(6, 38, 63, 0.8) 240px, rgba(6, 38, 63, 0.64) 440px, rgba(6, 38, 63, 0.28) 540px, rgba(6, 38, 63, 0) 640px);
   }
 
   /* Erster Bildschirm: mindestens so hoch wie der sichtbare Viewport (svh berücksichtigt die Browserleisten), bei Bedarf höher */
@@ -344,6 +357,19 @@
     height: 56px;
   }
 
+  /* Antwortzeit unter dem Hero-Button (nur Telefon): hell wie die übrigen Texte, 12 px unter der Schaltfläche (11 px sichtbar).
+     Die Bedienelemente des Foto-Karussells (Punkte, Pfeile) rücken um die Höhe der Zeile (2 Zeilen = 38 px + Luft) nach oben und liegen so über dem Hero-Button. */
+  .hero:has(.reply) {
+    --hero-actions-h: 194px;
+  }
+
+  .reply {
+    margin: 1px 0 0; /* Spalten-Abstand 14 px + 1 px − 4 px (Hero-Button sitzt 4 px tiefer) = 11 px sichtbarer Abstand */
+    color: rgba(255, 255, 255, 0.95);
+    opacity: 1;
+    text-shadow: 0 1px 6px rgba(6, 38, 63, 0.7);
+  }
+
   /* Der Textlink "Online-Termin vereinbaren" führt auf dieselbe Seite wie der Button und entfällt mobil (Basisregel: display: none) */
 
   /* Niedrige Bildschirme (z. B. 320 x 640): kein reservierter Platz für das Foto-Motiv unter dem Text und kompaktere Schrift,
@@ -369,6 +395,10 @@
 
     .actions {
       gap: 10px;
+    }
+
+    .reply {
+      margin-top: 5px; /* hier nur 10 px Spalten-Abstand: wieder 11 px sichtbarer Abstand zur Schaltfläche */
     }
   }
 

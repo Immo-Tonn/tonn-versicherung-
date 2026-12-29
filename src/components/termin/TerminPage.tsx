@@ -1,6 +1,7 @@
 import k from "@/app/(de)/kontakt/_components/Kontakt.module.css";
 import LocalizedPageJsonLd from "@/components/seo/LocalizedPageJsonLd";
 import PageJsonLd from "@/components/seo/PageJsonLd";
+import ContactPerson from "@/components/ui/ContactPerson/ContactPerson";
 import Container from "@/components/ui/Container/Container";
 import SectionLabel from "@/components/ui/SectionLabel/SectionLabel";
 import { terminContent, terminDe } from "@/i18n/content";
@@ -12,7 +13,7 @@ import styles from "./Termin.module.css";
 const PATH = "/termin";
 
 /** Seite „Online-Termin“ (DE/EN/RU): links Überschrift, Begrüßung und eingeklappte Infos, rechts sofort die Buchung (mobil darunter). */
-export default function TerminPage({ locale }: { locale: Locale }) {
+export default async function TerminPage({ locale }: { locale: Locale }) {
   const t = locale === "de" ? terminDe : terminContent[locale];
   const crumbs = [{ name: t.meta.crumb, path: PATH }];
   return (
@@ -40,6 +41,7 @@ export default function TerminPage({ locale }: { locale: Locale }) {
 
             <div id="termin-buchen" className={`${k.panel} ${styles.book}`}>
               <h2 className={styles.bookTitle}>{t.page.blockTitle}</h2>
+              <ContactPerson locale={locale} />
               <BookingForm locale={locale} t={t.form} welcome={false} />
             </div>
 

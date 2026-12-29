@@ -83,7 +83,7 @@ export const terminDe: TerminContent = {
     submit: "Termin reservieren",
     sending: "Wird gesendet …",
     required: "* Pflichtfelder",
-    note: "Das Gespräch ist unverbindlich. Sie erhalten eine E-Mail und bestätigen Ihren Termin innerhalb von {n} Minuten.",
+    note: "Das Gespräch ist unverbindlich. Sie erhalten eine E-Mail und bestätigen Ihren Termin innerhalb von {n}.",
     errors: {
       required: "Bitte füllen Sie dieses Feld aus.",
       email: "Bitte geben Sie eine gültige E-Mail-Adresse an.",
@@ -91,6 +91,7 @@ export const terminDe: TerminContent = {
       privacy: "Bitte bestätigen Sie, dass Sie die Datenschutzerklärung zur Kenntnis genommen haben.",
       slot: "Bitte wählen Sie Datum und Uhrzeit.",
       taken: "Dieser Zeitpunkt wurde soeben vergeben. Bitte wählen Sie einen anderen.",
+      tooSoon: "Dieser Termin liegt zu kurzfristig für die Online-Buchung. Bitte wählen Sie einen späteren Zeitpunkt oder rufen Sie uns an.",
       tooMany: "Es warten bereits zwei Termine auf Ihre Bestätigung. Bitte nutzen Sie den Link in der E-Mail oder versuchen Sie es später erneut.",
       rate: "Zu viele Anfragen. Bitte versuchen Sie es in einigen Minuten erneut.",
       generic: "Ihre Anfrage konnte nicht gesendet werden. Bitte versuchen Sie es erneut oder [rufen Sie uns direkt an].",
@@ -122,8 +123,8 @@ export const terminDe: TerminContent = {
   danke: {
     title: "Vielen Dank | TONN",
     eyebrow: "Fast geschafft",
-    heading: "Bitte bestätigen Sie Ihren Termin per E-Mail.",
-    lead: "Wir haben Ihnen soeben eine E-Mail mit einem Link geschickt. Die gewählte Zeit ist bis zum Ablauf der Frist in der E-Mail für Sie reserviert.",
+    heading: "Bitte bestätigen Sie Ihren Termin in der E-Mail",
+    lead: "Wir haben Ihnen soeben eine E-Mail mit einem Link geschickt. Bitte klicken Sie innerhalb von {n} darauf. Bis dahin ist die gewählte Zeit für Sie reserviert.",
     next: "Erst mit Ihrem Klick auf den Link steht der Termin fest. Bitte schauen Sie auch in den Spam-Ordner.",
     home: "Zur Startseite",
   },

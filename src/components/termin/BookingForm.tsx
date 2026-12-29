@@ -9,6 +9,7 @@ import CallText from "@/components/kontakt-i18n/CallText";
 import Icon from "@/components/ui/Icon/Icon";
 import type { TerminContent } from "@/i18n/content/termin.types";
 import { addMonth, monthCells, monthOf } from "@/lib/termin/calendar";
+import { holdLabel } from "@/lib/termin/hold";
 import { LIMITS, MEETING_TYPE_KEYS, HOLD_MINUTES, MEETING_TYPES } from "@/lib/termin/config";
 import { typeLabels, type L } from "@/lib/termin/labels";
 import { validateBooking, type BookingErrors } from "@/lib/termin/validate";
@@ -144,6 +145,10 @@ export default function BookingForm({ locale, t, onDone, welcome = true }: Props
         focusFirst(data.fields);
       } else if (data?.error === "taken") {
         setFormError(t.errors.taken);
+        setTime("");
+        setReload((n) => n + 1);
+      } else if (data?.error === "too_soon") {
+        setFormError(t.errors.tooSoon);
         setTime("");
         setReload((n) => n + 1);
       } else if (data?.error === "too_many") setFormError(t.errors.tooMany);
@@ -358,7 +363,7 @@ export default function BookingForm({ locale, t, onDone, welcome = true }: Props
           </button>
           <p className={k.req}>{t.required}</p>
         </div>
-        <p className={k.hint}>{t.note.replace("{n}", String(holdMinutes))}</p>
+        <p className={k.hint}>{t.note.replace("{n}", holdLabel(holdMinutes, locale))}</p>
       </div>
     </form>
   );

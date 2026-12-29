@@ -1,10 +1,16 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { siteConfig } from "@/data/site";
+import type { Locale } from "@/i18n/config";
+import { barTerminAria, barTerminLabel } from "@/i18n/content/anfragen";
 import Icon from "../Icon/Icon";
 import { backgroundTone, type Tone } from "./fab-tone";
 import styles from "./CallFab.module.css";
+
+/** Seiten mit eigenem Formular samt Unterseiten (danke, bestätigen, absagen): dort bleibt die Leiste weg */
+const NO_BAR = /^\/(?:(?:en|ru)\/)?(?:termin|kontakt)(?:\/|$)/;
 
 const FIELD = "input:not([type=checkbox]):not([type=radio]):not([type=button]):not([type=submit]), textarea, select";
 
@@ -56,11 +62,12 @@ function heroCtaBottom(cta: HTMLElement): number {
  * diese Links über die Zone hinausgescrollt sind, und verschwindet beim Zurückscrollen wieder. Mit 12 px Hysterese, damit sie an der Grenze nicht flackert.
  * Ohne JavaScript bleibt sie sichtbar. Wie der Header-Button ein normaler tel:-Link (Zählung click_phone über GoogleAnalytics.tsx).
  */
-export default function CallFab({ label, ariaLabel }: { label: string; ariaLabel: string }) {
+export default function CallFab({ label, ariaLabel, locale = "de" }: { label: string; ariaLabel: string; locale?: Locale }) {
+  const onForm = NO_BAR.test(usePathname() ?? "");
   const [hidden, setHidden] = useState(false);
   const [shifted, setShifted] = useState(false);
   const [tone, setTone] = useState<Tone>(null);
-  const ref = useRef<HTMLAnchorElement>(null);
+  const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     let frame = 0;
@@ -140,10 +147,18 @@ export default function CallFab({ label, ariaLabel }: { label: string; ariaLabel
     return () => window.clearTimeout(t);
   }, [hidden]);
 
+  const off = hidden || onForm;
+  const terminHref = locale === "de" ? "/termin" : `/${locale}/termin`;
   return (
-    <a ref={ref} href={siteConfig.contact.phoneHref} className={styles.fab} data-hidden={hidden || undefined} data-uc-button={shifted || undefined} data-tone={tone ?? undefined} aria-label={`${ariaLabel}, ${siteConfig.contact.phone}`} tabIndex={hidden ? -1 : undefined}>
-      <Icon name="phone" size={20} strokeWidth={1.6} />
-      <span>{label}</span>
-    </a>
+    <div ref={ref} className={styles.fab} data-hidden={off || undefined} data-uc-button={shifted || undefined} data-tone={tone ?? undefined}>
+      <a href={siteConfig.contact.phoneHref} className={styles.btn} aria-label={`${ariaLabel}, ${siteConfig.contact.phone}`} tabIndex={off ? -1 : undefined}>
+        <Icon name="phone" size={20} strokeWidth={1.6} />
+        <span>{label}</span>
+      </a>
+      <a href={terminHref} className={styles.btn} aria-label={barTerminAria[locale]} tabIndex={off ? -1 : undefined}>
+        <Icon name="clock" size={20} strokeWidth={1.6} />
+        <span>{barTerminLabel[locale]}</span>
+      </a>
+    </div>
   );
 }

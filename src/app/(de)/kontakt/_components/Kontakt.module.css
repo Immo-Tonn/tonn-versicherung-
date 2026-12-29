@@ -279,6 +279,122 @@
   }
 }
 
+/* Tablet (768–1023 px): drei Kontaktblöcke in einer Reihe, gleich breit, kompakt. Handy und ab 1024 px bleiben unverändert. */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .cardsSection {
+    padding-block: 20px 12px;
+  }
+
+  .cards {
+    --cg: 28px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: auto auto 1fr auto; /* Symbol, Titel, Inhalt, Aktion: Aktionen stehen auf einer Linie */
+    column-gap: var(--cg);
+  }
+
+  .card {
+    grid-row: span 4;
+    grid-template-rows: subgrid;
+    grid-template-columns: minmax(0, 1fr);
+    column-gap: 0;
+    padding-block: 4px;
+  }
+
+  .card:first-child {
+    padding-top: 4px;
+  }
+
+  .card > :not(.cardIcon) {
+    grid-column: 1;
+  }
+
+  /* dünne senkrechte Trennlinie zwischen den Spalten (wie am Computer); keine waagerechten Linien */
+  .card + .card::before {
+    left: calc(var(--cg) / -2);
+    top: 50%;
+    width: 1px;
+    height: 112px;
+    transform: translateY(-50%);
+  }
+
+  .cardIcon {
+    grid-column: 1;
+    grid-row: 1;
+    margin-bottom: 6px;
+  }
+
+  .cardIcon svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .card .cardLine {
+    display: none;
+  }
+
+  .card h2 {
+    grid-row: 2;
+    margin: 0 0 6px;
+    font-size: 21px;
+    line-height: 1.2;
+  }
+
+  .card p {
+    grid-row: 3;
+    margin: 0 0 10px;
+    font-size: 14px;
+    line-height: 1.4;
+  }
+
+  .cardMail {
+    grid-row: 3;
+    align-self: start;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-bottom: 4px;
+    font-size: 14px;
+    white-space: nowrap;
+    overflow-wrap: normal;
+  }
+
+  .phoneOffice {
+    grid-row: 3;
+    margin-bottom: 8px;
+    padding-bottom: 0;
+    font-size: 14px;
+    white-space: nowrap;
+  }
+
+  .phoneOfficeLink {
+    gap: 8px;
+  }
+
+  .cardAction {
+    grid-row: 4;
+    align-self: end;
+    align-items: stretch;
+    gap: 0;
+  }
+
+  .cardBtn {
+    justify-content: space-between;
+    min-height: 44px;
+    padding: 8px 14px;
+    font-size: 16px;
+    white-space: nowrap;
+  }
+
+  .cardLink {
+    min-height: 44px;
+    padding-bottom: 0;
+    font-size: 14px;
+    white-space: nowrap;
+    align-self: flex-start;
+  }
+}
+
 /* ===== Formular ===== */
 .formSection {
   position: relative;
@@ -345,7 +461,26 @@
   text-wrap: balance;
 }
 
-@media (max-width: 1023px) {
+/* Zwei Spalten schon ab 768 px (links Überschrift, Porträt, Foto; rechts das Formular); 768–1023 px mit breiterer linker Spalte */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .formGrid {
+    grid-template-columns: minmax(0, 30%) minmax(0, 66%); /* breiteres Formular: auch lange russische Themen passen in eine Zeile */
+  }
+}
+
+@media (min-width: 768px) {
+  .formIntro {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .formIntro .cardLine {
+    align-self: flex-start;
+  }
+}
+
+@media (max-width: 767px) {
   .formGrid {
     grid-template-columns: minmax(0, 1fr);
     row-gap: 28px;
@@ -841,4 +976,33 @@
     -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 68%, transparent 100%);
     mask-image: linear-gradient(to bottom, #000 0, #000 68%, transparent 100%);
   }
+}
+
+/* Tablet (768–1023 px): das Formular steht in einer schmalen Spalte. Themen untereinander, Name/E-Mail und "Antwort per"/Telefon jeweils untereinander;
+   nichts überlappt oder bricht innerhalb der Schaltflächen um. */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .formSection {
+    padding-top: 16px; /* kleinerer Abstand zur Kontaktreihe */
+  }
+
+  .topicGrid,
+  .row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .topic {
+    padding-inline: 14px;
+    gap: 10px;
+    font-size: 14px;
+    white-space: nowrap; /* kein Umbruch in den Themen-Schaltflächen */
+  }
+}
+
+/* Antwortwege ("E-Mail" / "Rückruf"): ganze Schaltflächen rücken in die nächste Zeile, statt in der Schaltfläche umzubrechen oder das Telefonfeld zu überdecken */
+.replyOpts {
+  flex-wrap: wrap;
+}
+
+.replyOpt {
+  white-space: nowrap;
 }

@@ -52,7 +52,7 @@ test("Testmodus: es wird nie echt versendet", () => {
 });
 
 test("Reservierung: nur der Kunde bekommt die Bitte um Bestätigung; Zeitraum samt Pause ist belegt", async () => {
-  assert.equal(HOLD_MINUTES, 30);
+  assert.equal(HOLD_MINUTES, 120);
   assert.deepEqual(await book(), OK);
   assert.equal(outbox().length, 1);
   const m = outbox()[0];
@@ -106,7 +106,7 @@ test("Bestätigung: Status, .ics und Anrufhinweis an den Kunden, Daten und zwei 
   assert.doesNotMatch(office.text, /Bestätigen:|Ablehnen:/);
   assert.ok(tokenIn(office.text, "Verschieben") && tokenIn(office.text, "Absagen"));
   assert.ok(!office.subject.includes("Erika"));
-  // bleibt auch nach Ablauf der 30 Minuten belegt
+  // bleibt auch nach Ablauf der Reservierungszeit belegt
   assert.equal(free("10:00", now + 5 * 3_600_000), false);
 });
 

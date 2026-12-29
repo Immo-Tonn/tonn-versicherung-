@@ -1,0 +1,37 @@
+.box {
+  margin-top: 18px;
+  color: inherit;
+}
+
+.box .link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding-block: 12px; /* Tippfläche mindestens 44 px */
+  font-size: 15px;
+  font-weight: 500;
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+}
+
+.link svg {
+  transition: transform var(--ease);
+}
+
+.link:hover svg {
+  transform: translateX(3px);
+}
+
+.box .note {
+  margin: 4px 0 0;
+  font-size: 14px;
+  line-height: 1.4;
+  color: inherit;
+  opacity: 0.8;
+}
+
+.dark {
+  color: var(--white);
+}

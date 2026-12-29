@@ -6,6 +6,7 @@ import { dirname } from "node:path";
 import type { DatabaseSync as Db } from "node:sqlite";
 import { ADMIN_SCHEMA } from "../admin/account.ts";
 import { MEETING_TYPES, TERMIN_CONFIG, TIME_ZONE, type MeetingType } from "./config.ts";
+import { holdUntil } from "./hold.ts";
 import { readSettings } from "./settings.ts";
 import { addDays, conflicts, utcToZoned, zonedToUtc, type Busy } from "./slots.ts";
 
@@ -127,7 +128,7 @@ export function busyIntervals(from: number, to: number, now = Date.now(), except
 
 export type NewTermin = Pick<Termin, "start_utc" | "name" | "phone" | "email" | "comment" | "ui_locale"> & { type: MeetingType; ip_hash?: string };
 
-export type CreateResult = { ok: true; termin: Termin } | { ok: false; reason: "taken" | "too_many" };
+export type CreateResult = { ok: true; termin: Termin } | { ok: false; reason: "taken" | "too_many" | "too_soon" };
 
 function transaction<R>(run: (d: Db) => R): R {
   const d = open();
@@ -155,6 +156,8 @@ export function createTermin(input: NewTermin, now = Date.now(), validateFree?: 
   const ipHash = input.ip_hash ?? "";
   const id = newId();
   const settings = readSettings(open());
+  const until = holdUntil(now, input.start_utc, settings.holdMinutes);
+  if (until === null) return { ok: false, reason: "too_soon" }; // zu kurzfristig: nie eine schon abgelaufene Reservierung anlegen
   const result = transaction<"ok" | "taken" | "too_many">((d) => {
     const holds = (where: string, value: string) =>
       Number((d.prepare(`SELECT COUNT(*) AS n FROM termin WHERE ${where} AND status = 'wartet_auf_bestaetigung' AND hold_until > ?`).get(value, now) as Row).n);
@@ -164,7 +167,7 @@ export function createTermin(input: NewTermin, now = Date.now(), validateFree?: 
     if (conflicts(input.start_utc, end, busy, settings.bufferMinutes) || (validateFree && !validateFree(busy))) return "taken";
     d.prepare(
       "INSERT INTO termin (id, created_at, status, start_utc, end_utc, type, name, phone, email, comment, ui_locale, ip_hash, hold_until) VALUES (?, ?, 'wartet_auf_bestaetigung', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
-    ).run(id, now, input.start_utc, end, input.type, input.name, input.phone, input.email, input.comment, input.ui_locale, ipHash, now + settings.holdMinutes * 60_000);
+    ).run(id, now, input.start_utc, end, input.type, input.name, input.phone, input.email, input.comment, input.ui_locale, ipHash, until);
     return "ok";
   });
   return result === "ok" ? { ok: true, termin: getTermin(id)! } : { ok: false, reason: result };

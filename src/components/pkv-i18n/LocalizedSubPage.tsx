@@ -1,3 +1,4 @@
+import CtaExtras from "@/components/ui/CtaExtras/CtaExtras";
 import { Fragment } from "react";
 import Link from "next/link";
 import styles from "@/app/(de)/private-krankenversicherung/_sub/Sub.module.css";
@@ -169,6 +170,7 @@ export default function LocalizedSubPage({ content, description, locale }: { con
               {labels.ctaButton}
               {tag(consultHref)}
             </Button>
+            <CtaExtras locale={locale} />
           </div>
 
           <section className={styles.sources} aria-labelledby="pkv-sub-sources">

@@ -1,0 +1,78 @@
+/* Kompakter Vertrauensblock: auf dem Telefon eine einzige niedrige Zeile, damit das Formular nicht nach unten rutscht. */
+.box {
+  --s: 56px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0 0 20px;
+  padding: 0 0 18px;
+  border-bottom: 1px solid var(--gray-100);
+}
+
+.photo {
+  position: relative;
+  flex: none;
+  width: var(--s);
+  height: var(--s);
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--gray-100);
+}
+
+/* Foto zeigt nur den Kopf: Bild 2,34 × so hoch wie der Kreis, Gesicht mittig */
+.img {
+  position: absolute;
+  height: calc(var(--s) * 2.34);
+  width: auto;
+  max-width: none;
+  left: calc(var(--s) * -1.14);
+  top: calc(var(--s) * -0.1);
+}
+
+.text {
+  min-width: 0;
+}
+
+.name {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--navy-900);
+}
+
+.role {
+  margin: 2px 0 0;
+  font-size: 14px;
+  line-height: 1.3;
+  color: var(--text-muted);
+}
+
+.rating {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 8px;
+  margin: 4px 0 0;
+  font-size: 14px;
+  line-height: 1.3;
+  color: var(--text-muted);
+}
+
+.stars {
+  color: var(--navy-900);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+@media (min-width: 768px) {
+  .box {
+    --s: 64px;
+    gap: 18px;
+  }
+}
+
+@media (min-width: 768px) {
+  .hideFrom768 {
+    display: none;
+  }
+}

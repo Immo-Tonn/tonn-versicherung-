@@ -1,3 +1,5 @@
+import ContactAside from "@/components/ui/ContactPerson/ContactAside";
+import ContactPerson from "@/components/ui/ContactPerson/ContactPerson";
 import Container from "@/components/ui/Container/Container";
 import Icon from "@/components/ui/Icon/Icon";
 import Photo from "@/components/ui/Photo/Photo";
@@ -86,7 +88,7 @@ export function KtCards() {
             </span>
             <span className={styles.cardLine} aria-hidden="true" />
             <h2>Termin anfragen</h2>
-            <p>Wählen Sie online einen passenden Termin aus. Andreas Tonn bestätigt ihn persönlich.</p>
+            <p>Wählen Sie online einen passenden Termin aus. Sie bestätigen ihn per Link in der E-Mail.</p>
             <div className={styles.cardAction}>
               <a href="/termin" className={styles.cardLink}>
                 Online-Termin vereinbaren
@@ -100,7 +102,7 @@ export function KtCards() {
   );
 }
 
-export function KtForm() {
+export async function KtForm() {
   return (
     <section id="formular" className={styles.formSection} aria-labelledby="kt-form">
       <div className={styles.bg} aria-hidden="true" />
@@ -113,8 +115,10 @@ export function KtForm() {
             </h2>
             <span className={styles.cardLine} aria-hidden="true" />
             <p className={styles.formLead}>Wählen Sie ein Thema und hinterlassen Sie Ihre Kontaktdaten.</p>
+            <ContactAside locale="de" />
           </div>
           <div className={styles.panel}>
+            <ContactPerson locale="de" hideFrom768 />
             <ContactForm />
           </div>
         </div>

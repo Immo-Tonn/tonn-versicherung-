@@ -1,3 +1,7 @@
+import { Fragment } from "react";
+import CtaExtras from "@/components/ui/CtaExtras/CtaExtras";
+import ShortCallBlock, { shortCallIndex } from "@/components/ui/CtaExtras/ShortCallBlock";
+import { hasShortCall } from "@/i18n/content/anfragen";
 import FaqList from "@/components/faq/FaqList";
 import Link from "next/link";
 import styles from "@/app/(de)/wissen/[slug]/Article.module.css";
@@ -151,7 +155,14 @@ export default function LocalizedArticlePage({ slug, locale }: { slug: string; l
             <p className={styles.answerLabel}>{labels.answerLabel}</p>
             <p>{tr.answer}</p>
           </div>
-          <div className={styles.body}>{tr.blocks.map(render)}</div>
+          <div className={styles.body}>
+            {tr.blocks.map((b, i) => (
+              <Fragment key={i}>
+                {i === shortCallIndex(tr.blocks) && <ShortCallBlock slug={slug} locale={locale} />}
+                {render(b, i)}
+              </Fragment>
+            ))}
+          </div>
 
           {tr.faq?.length ? <FaqList items={tr.faq} locale={locale} id="art-faq" /> : null}
 
@@ -208,6 +219,7 @@ export default function LocalizedArticlePage({ slug, locale }: { slug: string; l
                 </a>
               </p>
             </div>
+            {hasShortCall(slug) && <CtaExtras locale={locale} reply={false} />}
           </div>
         </div>
       </Container>

@@ -63,7 +63,7 @@ test("Einstellungen werden geprüft", () => {
 test("Eingestellte Reservierungsdauer gilt für neue Buchungen und steht in der E-Mail", async () => {
   writeSettings(store.getDb(), { windows: OPENING_HOURS, pause: ["13:00", "14:30"], bufferMinutes: 15, holdMinutes: 60 });
   await service.submitBooking({ type: "kurz", date: day, time: "10:00", name: "A", phone: "0251 123456", email: "a@example.org", comment: "", privacy: true, locale: "de" }, now);
-  assert.match(outbox()[0].text, /innerhalb von 60 Minuten/);
+  assert.match(outbox()[0].text, /innerhalb von 1 Stunde/);
   assert.ok(!service.getSlots("kurz", now + 59 * 60_000)!.days[day].includes("10:00"));
   assert.ok(service.getSlots("kurz", now + 61 * 60_000)!.days[day].includes("10:00"));
 });
