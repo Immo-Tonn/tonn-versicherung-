@@ -127,5 +127,7 @@ export const terminDe: TerminContent = {
     lead: "Wir haben Ihnen soeben eine E-Mail mit einem Link geschickt. Bitte klicken Sie innerhalb von {n} darauf. Bis dahin ist die gewählte Zeit für Sie reserviert.",
     next: "Erst mit Ihrem Klick auf den Link steht der Termin fest. Bitte schauen Sie auch in den Spam-Ordner.",
     home: "Zur Startseite",
+    sentTo: "Gesendet an:",
+    close: "Fenster schließen",
   },
 };

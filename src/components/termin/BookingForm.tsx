@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { useEffect, useId, useMemo, useRef, useState, type FormEvent } from "react";
 import k from "@/app/(de)/kontakt/_components/Kontakt.module.css";
 import { trackEvent } from "@/components/consent/track";
@@ -13,18 +12,17 @@ import { holdLabel } from "@/lib/termin/hold";
 import { LIMITS, MEETING_TYPE_KEYS, HOLD_MINUTES, MEETING_TYPES } from "@/lib/termin/config";
 import { typeLabels, type L } from "@/lib/termin/labels";
 import { validateBooking, type BookingErrors } from "@/lib/termin/validate";
+import BookingDone from "./BookingDone";
 import styles from "./Termin.module.css";
 
-type Props = { locale: L; t: TerminContent["form"]; /** Begrüßung über den Karten anzeigen (im Fenster ja, auf der Seite steht sie links) */ welcome?: boolean; /** wird nach erfolgreichem Absenden aufgerufen (z. B. Fenster schließen) */ onDone?: () => void };
+type Props = { locale: L; t: TerminContent["form"]; /** Begrüßung über den Karten anzeigen (im Fenster ja, auf der Seite steht sie links) */ welcome?: boolean; /** Schließt das Fenster (nur im Fenster): Schaltfläche im Hinweis nach dem Absenden */ onClose?: () => void };
 type SlotsResponse = { ok: boolean; holdMinutes?: number; days?: Record<string, string[]>; grid?: Record<string, string[]>; from?: string; to?: string };
 
 const INTL: Record<L, string> = { de: "de-DE", en: "en-GB", ru: "ru-RU" };
 const asDate = (d: string) => new Date(`${d}T00:00:00Z`);
-export default function BookingForm({ locale, t, onDone, welcome = true }: Props) {
-  const router = useRouter();
+export default function BookingForm({ locale, t, onClose, welcome = true }: Props) {
   const uid = useId();
   const id = (x: string) => `${uid}-${x}`;
-  const prefix = locale === "de" ? "" : `/${locale}`;
 
   const [type, setType] = useState<string>("kurz");
   const [more, setMore] = useState(false); // Begrüßung: zweiter Absatz mobil eingeklappt
@@ -39,6 +37,7 @@ export default function BookingForm({ locale, t, onDone, welcome = true }: Props
   const [errors, setErrors] = useState<BookingErrors>({});
   const [formError, setFormError] = useState("");
   const [sending, setSending] = useState(false);
+  const [done, setDone] = useState(false); // abgesendet: Hinweis „Bitte in der E-Mail bestätigen“ statt Formular
   const lock = useRef(false);
   const formRef = useRef<HTMLFormElement>(null);
 
@@ -136,8 +135,7 @@ export default function BookingForm({ locale, t, onDone, welcome = true }: Props
       const data = (await res.json().catch(() => null)) as { ok?: boolean; error?: string; fields?: BookingErrors } | null;
       if (res.ok && data?.ok) {
         if (website.trim() === "") trackEvent("termin_angefragt"); // nur mit Einwilligung, ohne Personendaten
-        onDone?.();
-        router.push(`${prefix}/termin/danke`);
+        setDone(true);
         return;
       }
       if (data?.fields) {
@@ -163,6 +161,8 @@ export default function BookingForm({ locale, t, onDone, welcome = true }: Props
 
   const selectedDay = date ? dayFmt.format(asDate(date)) : "";
   const whenValue = date && time ? `${selectedDay}, ${time}` : t.summary.empty;
+
+  if (done) return <BookingDone locale={locale} email={email.trim()} holdMinutes={holdMinutes} onClose={onClose} />;
 
   return (
     <form ref={formRef} className={k.form} onSubmit={onSubmit} noValidate>
