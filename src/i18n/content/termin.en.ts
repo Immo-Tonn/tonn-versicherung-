@@ -127,5 +127,7 @@ export const terminEn: TerminContent = {
     lead: "We have just sent you an e-mail with a link. Please click it within {n}. Until then, the time you chose is reserved for you.",
     next: "Only then is the appointment confirmed. Please also check your spam folder.",
     home: "To the homepage",
+    sentTo: "Sent to:",
+    close: "Close window",
   },
 };

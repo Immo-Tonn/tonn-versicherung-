@@ -838,3 +838,72 @@
   margin-bottom: 4px;
   font-size: 16px;
 }
+
+/* Hinweis nach dem Absenden (ersetzt das Formular im Fenster und auf /termin) */
+.done {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: clamp(24px, 5vw, 48px) 0 clamp(16px, 3vw, 32px);
+  text-align: center;
+  scroll-margin-top: calc(var(--header-h) + 24px);
+}
+
+.doneEyebrow {
+  margin: 0 0 8px;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+.doneTitle {
+  max-width: 18em;
+  margin: 0 0 14px;
+  font-size: clamp(24px, 3vw, 32px);
+  line-height: 1.2;
+  color: var(--navy-900);
+  outline: none;
+}
+
+.doneLead,
+.doneMail,
+.doneNote {
+  max-width: 34em;
+  margin: 0 0 12px;
+  line-height: 1.55;
+  color: var(--text);
+}
+
+.doneMail {
+  overflow-wrap: anywhere;
+}
+
+.doneBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  margin-top: 12px;
+  padding: 0 24px;
+  font: inherit;
+  font-weight: 600;
+  color: var(--white);
+  background: var(--navy-900);
+  border: 0;
+  border-radius: var(--radius);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.doneBtn:focus-visible {
+  outline: 2px solid var(--navy-900);
+  outline-offset: 3px;
+}
+
+/* Überschrift „Termin auswählen“, Einleitung und Ansprechpartner sind nach dem Absenden nicht mehr nötig */
+.modalBody:has([data-booking-done]) .modalTitle,
+.modalBody:has([data-booking-done]) .modalLead,
+.book:has([data-booking-done]) > :not([data-booking-done]) {
+  display: none;
+}

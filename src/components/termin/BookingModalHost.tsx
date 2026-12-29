@@ -73,7 +73,7 @@ export default function BookingModalHost() {
         <button type="button" className={styles.modalClose} onClick={close} aria-label={CLOSE[locale]}>
           <span aria-hidden="true">×</span>
         </button>
-        {open && <Content locale={locale} titleId={titleId} onDone={close} />}
+        {open && <Content locale={locale} titleId={titleId} onClose={close} />}
       </div>
     </dialog>
   );
