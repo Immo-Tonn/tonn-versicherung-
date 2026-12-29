@@ -1,4 +1,4 @@
-// Kleine Texte rund um Anfragen (DE/EN/RU): Antwortzeit, Kurzgespräch-Link, Termin-Schaltfläche der Leiste am Telefon.
+// Kleine Texte rund um Anfragen (DE/EN/RU): Antwortzeit, Kurzgespräch-Link.
 // Die Antwortzeit meint die Antwort auf eine Nachricht, nicht die Bestätigung eines Termins.
 import type { Locale } from "../config";
 
@@ -12,14 +12,6 @@ export const shortCallLabel: Record<Locale, string> = {
   de: "15-Minuten-Kurzgespräch vereinbaren",
   en: "Book a 15-minute call",
   ru: "Записаться на 15-минутную беседу",
-};
-
-/** Zweite Schaltfläche der festen Leiste am Telefon (die erste ist „Anrufen“ aus dem Wörterbuch) */
-export const barTerminLabel: Record<Locale, string> = { de: "Termin", en: "Appointment", ru: "Запись" };
-export const barTerminAria: Record<Locale, string> = {
-  de: "Online-Termin vereinbaren",
-  en: "Book an online appointment",
-  ru: "Записаться онлайн",
 };
 
 /** Artikel ohne Kurzgespräch-Hinweis (Kapitalanlage): weder Block im Text noch Link am Ende. */

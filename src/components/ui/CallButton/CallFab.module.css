@@ -11,12 +11,11 @@
     bottom: calc(10px + env(safe-area-inset-bottom));
     z-index: 40; /* unter Kopfzeile (50), Menü (48/49) und Cookie-Banner (60) */
     display: flex;
-    gap: 10px;
     height: 48px;
     transition: opacity 160ms ease;
   }
 
-  /* Zwei gleich breite Schaltflächen "Anrufen" und "Termin" in einer Leiste */
+  /* Eine Schaltfläche "Anrufen" über die volle Breite */
   .btn {
     flex: 1 1 0;
     min-width: 0;

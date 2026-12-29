@@ -61,7 +61,7 @@ export const selbststaendige: SubPageContent = {
     { t: "h2", text: "Beiträge bei schwankendem Einkommen" },
     {
       t: "p",
-      text: "In der gesetzlichen Krankenversicherung richtet sich der Beitrag nach den beitragspflichtigen Einnahmen bis zur Beitragsbemessungsgrenze (2026: 69.750 Euro im Jahr). In der PKV zahlen Sie dagegen einen vertraglich vereinbarten Beitrag, unabhängig davon, wie gut ein Jahr läuft. Das schafft Planbarkeit, bedeutet aber auch: Der Beitrag fällt in einem schwachen Jahr genauso an wie in einem starken.",
+      text: "In der gesetzlichen Krankenversicherung richtet sich der Beitrag nach den beitragspflichtigen Einnahmen bis zur Beitragsbemessungsgrenze (ab 1. Januar 2027: 76.500 Euro im Jahr). In der PKV zahlen Sie dagegen einen vertraglich vereinbarten Beitrag, unabhängig davon, wie gut ein Jahr läuft. Das schafft Planbarkeit, bedeutet aber auch: Der Beitrag fällt in einem schwachen Jahr genauso an wie in einem starken.",
     },
     {
       t: "note",
@@ -85,7 +85,7 @@ export const selbststaendige: SubPageContent = {
     { t: "link", text: "PKV für Beamte: Beihilfe, Restkostenversicherung und Familie", href: "/private-krankenversicherung/beamte" },
     {
       t: "p",
-      text: "Diese Seite ist eine allgemeine Information und ersetzt keine persönliche Beratung. Zahlen wie die Beitragsbemessungsgrenze ändern sich jedes Jahr, die genannten Werte gelten für 2026.",
+      text: "Diese Seite ist eine allgemeine Information und ersetzt keine persönliche Beratung. Zahlen wie die Beitragsbemessungsgrenze ändern sich jedes Jahr, die genannten Werte gelten ab dem 1. Januar 2027.",
     },
   ],
   firstTalk: { title: "Was wir im Erstgespräch klären", text: "Im PKV-Erstgespräch ordnen wir Ihre Situation als Selbstständige oder Selbstständiger ein.", points: ["Ihre berufliche Situation und die Entwicklung Ihres Einkommens", "Ihre bisherige Absicherung und Ihre Fragen zu den Beiträgen", "Welche Unterlagen für eine weitere Prüfung nötig sind"], cta: "PKV-Erstgespräch anfragen" },
