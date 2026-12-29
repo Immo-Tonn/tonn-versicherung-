@@ -181,7 +181,7 @@ export const selbststaendigeEn: SubPageContent = {
     { t: "h2", text: "Contributions with fluctuating income" },
     {
       t: "p",
-      text: "In statutory health insurance the contribution is based on income subject to contributions up to the contribution assessment ceiling (Beitragsbemessungsgrenze; 2026: €69,750 per year). In PKV, by contrast, you pay a contractually agreed contribution, regardless of how well a year goes. This gives you predictability, but it also means: the contribution is due in a weak year just as in a strong one.",
+      text: "In statutory health insurance the contribution is based on income subject to contributions up to the contribution assessment ceiling (Beitragsbemessungsgrenze; from 1 January 2027: €76,500 per year). In PKV, by contrast, you pay a contractually agreed contribution, regardless of how well a year goes. This gives you predictability, but it also means: the contribution is due in a weak year just as in a strong one.",
     },
     {
       t: "note",
@@ -205,7 +205,7 @@ export const selbststaendigeEn: SubPageContent = {
     { t: "link", text: "PKV for civil servants (Beamte): Beihilfe, residual-cost insurance and family", href: "/private-krankenversicherung/beamte" },
     {
       t: "p",
-      text: "This page is general information and does not replace personal advice. Figures such as the contribution assessment ceiling change every year; the values given apply to 2026.",
+      text: "This page is general information and does not replace personal advice. Figures such as the contribution assessment ceiling change every year; the values given apply from 1 January 2027.",
     },
   ],
   firstTalk: { title: "What we clarify in the initial consultation", text: "In the PKV initial consultation we put your situation as a self-employed person into context.", points: ["Your professional situation and how your income develops", "Your current coverage and your questions about premiums", "Which documents are needed for a further review"], cta: "Request a PKV initial consultation" },

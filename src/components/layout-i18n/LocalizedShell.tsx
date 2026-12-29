@@ -26,7 +26,7 @@ export default function LocalizedShell({ locale, children }: { locale: Exclude<L
       <JsonLd locale={locale} />
       <LocalizedConsentBanner locale={locale} />
       <BookingModalHost />
-      <CallFab label={getDictionary(locale).header.call} ariaLabel={getDictionary(locale).header.callAria} locale={locale} />
+      <CallFab label={getDictionary(locale).header.call} ariaLabel={getDictionary(locale).header.callAria} />
       <BackToTop label={getDictionary(locale).common.backToTop} />
       <GoogleAnalytics />
       <VisitNotifier />

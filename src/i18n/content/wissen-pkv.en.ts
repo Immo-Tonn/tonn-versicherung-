@@ -1,6 +1,6 @@
 import type { ArticleLabels, ArticleTranslation } from "./wissen.types";
 
-/** ENTWURF – nicht fachlich/rechtlich geprüft, nicht veröffentlicht. Quelle der Aussagen: deutsche Beiträge. Werte für 2026 vor Veröffentlichung prüfen. */
+/** ENTWURF – nicht fachlich/rechtlich geprüft, nicht veröffentlicht. Quelle der Aussagen: deutsche Beiträge. Werte für 2027 vor Veröffentlichung prüfen. */
 
 export const articleLabelsEn: ArticleLabels = {
   home: "Home",
@@ -37,7 +37,7 @@ export const pkvOderGkvEn: ArticleTranslation = {
     { t: "h2", text: "Can you choose at all?" },
     {
       t: "p",
-      text: "The choice between statutory and private health insurance is not open to everyone. For employees, compulsory insurance in statutory health insurance ends when regular annual earnings exceed the annual earnings threshold (Jahresarbeitsentgeltgrenze, § 6 para. 1 no. 1 SGB V). For 2026 this compulsory insurance threshold (Versicherungspflichtgrenze) is €77,400 per year, which is €6,450 per month. If it is exceeded, compulsory insurance ends in principle at the end of the calendar year (§ 6 para. 4 SGB V).",
+      text: "The choice between statutory and private health insurance is not open to everyone. For employees, compulsory insurance in statutory health insurance ends when regular annual earnings exceed the annual earnings threshold (Jahresarbeitsentgeltgrenze, § 6 para. 1 no. 1 SGB V). From 1 January 2027 this compulsory insurance threshold (Versicherungspflichtgrenze) is €84,150 per year, which is €7,012.50 per month. If it is exceeded, compulsory insurance ends in principle at the end of the calendar year, provided that earnings also exceed the threshold for the following year (§ 6 para. 4 SGB V).",
     },
     {
       t: "p",
@@ -50,7 +50,7 @@ export const pkvOderGkvEn: ArticleTranslation = {
     { t: "h2", text: "How contributions differ" },
     {
       t: "p",
-      text: "In statutory health insurance, the contribution is based on income subject to contributions. Income is only taken into account up to the contribution assessment ceiling (Beitragsbemessungsgrenze); in 2026 this is €69,750 per year. The general contribution rate is 14.6 percent, plus an additional contribution set by each health insurance fund (on average 2.9 percent). Employees and employers each bear half of the contributions. Children, spouses and registered partners can be covered free of charge through family insurance (Familienversicherung).",
+      text: "In statutory health insurance, the contribution is based on income subject to contributions. Income is only taken into account up to the contribution assessment ceiling (Beitragsbemessungsgrenze); from 1 January 2027 this is €76,500 per year. The general contribution rate is 14.6 percent, plus an additional contribution set by each health insurance fund (on average 2.9 percent). Employees and employers each bear half of the contributions. Children, spouses and registered partners can be covered free of charge through family insurance (Familienversicherung).",
     },
     {
       t: "p",
@@ -76,11 +76,11 @@ export const pkvOderGkvEn: ArticleTranslation = {
     { t: "h2", text: "Limits of this overview" },
     {
       t: "p",
-      text: "This article does not replace advice. Calculation figures such as the compulsory insurance threshold and the contribution assessment ceiling are adjusted every year; the values given apply to 2026. Whether a switch makes sense for you depends on your professional, health and financial situation. A later switch back to statutory health insurance is not possible in every case.",
+      text: "This article does not replace advice. Calculation figures such as the compulsory insurance threshold and the contribution assessment ceiling are adjusted every year; the values given apply from 1 January 2027. Whether a switch makes sense for you depends on your professional, health and financial situation. A later switch back to statutory health insurance is not possible in every case.",
     },
   ],
   sourceLabels: [
-    "Federal Government: contribution assessment ceilings 2026 (compulsory insurance threshold, contribution assessment ceiling)",
+    "Federal Government: contribution assessment ceilings 2027 (compulsory insurance threshold, contribution assessment ceiling)",
     "Gesetze im Internet: § 6 SGB V, exemption from compulsory insurance",
     "Federal Ministry of Health: contributions to statutory health insurance",
     "BaFin: private health and long-term care insurance",
