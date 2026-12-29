@@ -1,0 +1,640 @@
+/* PKV-Check: Farben, Schriften und Linien wie auf der übrigen Website (variables.css). Erst Telefon, dann größer. */
+
+.page {
+  padding: calc(var(--header-h) + clamp(28px, 5vw, 64px)) 0 var(--section-y);
+  background: var(--off-white);
+}
+
+.engine {
+  scroll-margin-top: calc(var(--header-h) + 16px);
+}
+
+/* Lange deutsche Wörter nur auf sehr schmalen Bildschirmen trennen */
+@media (max-width: 479px) {
+  .title,
+  .qTitle,
+  .rTitle {
+    hyphens: auto;
+  }
+}
+
+/* ===== Start ===== */
+.start {
+  display: grid;
+  gap: 32px;
+}
+
+@media (min-width: 768px) {
+  .start {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: clamp(32px, 5vw, 80px);
+    align-items: start;
+  }
+}
+
+.title {
+  margin: 14px 0 18px;
+  font-family: var(--font-serif);
+  font-size: clamp(32px, 4.4vw, 54px);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.012em;
+  color: var(--text);
+  overflow-wrap: break-word;
+}
+
+.lead {
+  max-width: 60ch;
+  margin: 0 0 28px;
+  font-size: clamp(16px, 1.3vw, 18px);
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+.startBtn,
+.next,
+.ctaBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 14px 26px;
+  border: 1px solid var(--navy-900);
+  border-radius: var(--radius);
+  background: var(--navy-900);
+  color: var(--white);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.25;
+  text-align: center;
+  cursor: pointer;
+  transition: background-color var(--ease), border-color var(--ease);
+}
+
+.startBtn:hover,
+.next:hover:not(:disabled),
+.ctaBtn:hover {
+  background: var(--navy-700);
+  border-color: var(--navy-700);
+}
+
+.startBtn svg,
+.next svg,
+.ctaBtn svg,
+.textLink svg {
+  flex-shrink: 0;
+  transition: transform var(--ease);
+}
+
+.startBtn:hover svg,
+.next:hover:not(:disabled) svg,
+.ctaBtn:hover svg,
+.textLink:hover svg {
+  transform: translateX(3px);
+}
+
+.startNote {
+  margin: 14px 0 0;
+  font-size: 14px;
+  color: var(--text);
+}
+
+.startPrivacy {
+  margin: 6px 0 0;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+/* Ansprechpartner */
+.person {
+  max-width: 420px;
+}
+
+.personPhoto {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--gray-100);
+}
+
+.personImg {
+  object-fit: cover;
+  object-position: 50% 20%;
+}
+
+.personName {
+  margin: 14px 0 2px;
+  font-family: var(--font-serif);
+  font-size: 22px;
+  color: var(--text);
+}
+
+.personRole,
+.personRating {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.personRating {
+  margin-top: 4px;
+}
+
+.stars {
+  color: var(--red);
+  letter-spacing: 1px;
+}
+
+/* ===== Frage ===== */
+.stage {
+  max-width: 760px;
+  margin: 0 auto;
+  animation: pkvIn 220ms ease-out both;
+}
+
+@keyframes pkvIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.kicker {
+  margin: 0 0 10px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.progress {
+  margin-bottom: 24px;
+}
+
+.progressText {
+  margin: 0 0 8px;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.progressBar {
+  height: 4px;
+  background: var(--gray-100);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.progressBar span {
+  display: block;
+  height: 100%;
+  background: var(--red);
+  transition: width 240ms ease;
+}
+
+.question {
+  margin: 0;
+}
+
+.fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.legend {
+  padding: 0;
+  margin-bottom: 8px;
+  width: 100%;
+}
+
+.qTitle {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(26px, 3.2vw, 38px);
+  font-weight: 500;
+  line-height: 1.15;
+  color: var(--text);
+  overflow-wrap: break-word;
+}
+
+.qTitle:focus,
+.rTitle:focus {
+  outline: none;
+}
+
+.qTitle:focus-visible,
+.rTitle:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 4px;
+}
+
+.qHint {
+  margin: 8px 0 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.options {
+  display: grid;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.option {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  min-height: 60px;
+  padding: 16px 18px;
+  background: var(--white);
+  border: 1px solid var(--gray-300);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: border-color var(--ease), background-color var(--ease), box-shadow var(--ease);
+}
+
+.option:hover {
+  border-color: var(--navy-700);
+}
+
+.option:has(.radio:checked) {
+  border-color: var(--navy-900);
+  box-shadow: inset 0 0 0 1px var(--navy-900);
+  background: var(--warm-white);
+}
+
+.option:has(.radio:focus-visible) {
+  outline: 2px solid var(--text);
+  outline-offset: 3px;
+}
+
+/* echtes Radio-Feld, nur größer und in Website-Farbe */
+.radio {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  margin: 1px 0 0;
+  accent-color: var(--navy-900);
+  cursor: pointer;
+}
+
+.radio:focus-visible {
+  outline: none;
+}
+
+.optionText {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.optionLabel {
+  font-size: 17px;
+  line-height: 1.35;
+  color: var(--text);
+  overflow-wrap: break-word;
+}
+
+.optionHint {
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--text-muted);
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.back,
+.ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 10px 16px;
+  background: transparent;
+  border: 1px solid var(--gray-300);
+  border-radius: var(--radius);
+  color: var(--text);
+  font: inherit;
+  font-size: 15px;
+  cursor: pointer;
+  transition: border-color var(--ease), background-color var(--ease);
+}
+
+.back:hover,
+.ghost:hover {
+  border-color: var(--navy-900);
+  background: var(--white);
+}
+
+.next:disabled {
+  background: var(--gray-300);
+  border-color: var(--gray-300);
+  color: var(--white);
+  cursor: not-allowed;
+}
+
+.navHint {
+  margin: 10px 0 0;
+  font-size: 14px;
+  color: var(--text-muted);
+  text-align: end;
+}
+
+.startBtn:focus-visible,
+.next:focus-visible,
+.ctaBtn:focus-visible,
+.back:focus-visible,
+.ghost:focus-visible,
+.textLink:focus-visible,
+.inlineLink:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 3px;
+}
+
+/* ===== Ergebnis ===== */
+.result {
+  color: var(--text);
+}
+
+.rTitle {
+  margin: 0 0 14px;
+  font-family: var(--font-serif);
+  font-size: clamp(28px, 3.6vw, 44px);
+  font-weight: 500;
+  line-height: 1.12;
+  overflow-wrap: break-word;
+}
+
+.rIntro {
+  margin: 0;
+  font-size: clamp(16px, 1.3vw, 18px);
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+.warn {
+  margin-top: 24px;
+  padding: 18px 20px;
+  background: var(--white);
+  border: 1px solid var(--gray-300);
+  border-inline-start: 3px solid var(--red);
+  border-radius: var(--radius);
+}
+
+.warnTitle {
+  margin: 0 0 6px;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.warn p {
+  margin: 0;
+  line-height: 1.55;
+}
+
+.rSection {
+  margin-top: 40px;
+}
+
+.rH2 {
+  margin: 0 0 16px;
+  padding-bottom: 10px;
+  font-family: var(--font-serif);
+  font-size: clamp(22px, 2.4vw, 28px);
+  font-weight: 500;
+  line-height: 1.2;
+  border-bottom: 1px solid var(--gray-300);
+}
+
+.points {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.point {
+  padding: 18px 20px;
+  background: var(--white);
+  border: 1px solid var(--gray-100);
+  border-radius: var(--radius);
+}
+
+.pointTitle {
+  margin: 0 0 6px;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.point p {
+  margin: 0;
+  line-height: 1.6;
+}
+
+.point .why {
+  margin-top: 10px;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.why span {
+  font-weight: 600;
+}
+
+.questions {
+  margin: 0;
+  padding-inline-start: 22px;
+  display: grid;
+  gap: 8px;
+  line-height: 1.55;
+}
+
+.proCon {
+  display: grid;
+  gap: 24px;
+}
+
+@media (min-width: 768px) {
+  .proCon {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.pcTitle {
+  margin: 0 0 10px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.pcList {
+  margin: 0;
+  padding-inline-start: 20px;
+  display: grid;
+  gap: 8px;
+  line-height: 1.55;
+}
+
+.source {
+  display: inline-block;
+  margin-top: 2px;
+  font-size: 14px;
+  color: var(--text-muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.source:hover {
+  color: var(--red-dark);
+}
+
+.health {
+  margin-top: 40px;
+  padding: 18px 20px;
+  background: var(--gray-50);
+  border: 1px solid var(--gray-100);
+  border-radius: var(--radius);
+}
+
+.healthTitle {
+  margin: 0 0 6px;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.health p {
+  margin: 0 0 8px;
+  line-height: 1.55;
+}
+
+.cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 28px;
+  margin-top: 40px;
+}
+
+.ctaBtn {
+  white-space: normal;
+}
+
+.ctaQuiet {
+  margin: 0;
+  line-height: 1.55;
+}
+
+.textLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  color: var(--text);
+  border-bottom: 1px solid var(--text);
+  transition: border-color var(--ease);
+}
+
+.textLink:hover {
+  border-bottom-color: var(--red);
+}
+
+.inlineLink {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.inlineLink:hover {
+  color: var(--red-dark);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 28px;
+}
+
+.disclaimer {
+  margin: 32px 0 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--gray-300);
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+@media (max-width: 479px) {
+  .startBtn,
+  .ctaBtn {
+    width: 100%;
+  }
+
+  .next {
+    flex: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage {
+    animation: none;
+  }
+
+  .progressBar span,
+  .option,
+  .startBtn svg,
+  .next svg,
+  .ctaBtn svg,
+  .textLink svg {
+    transition: none;
+  }
+}
+
+/* Drucken: nur das Ergebnis */
+@media print {
+  .actions,
+  .cta {
+    display: none !important;
+  }
+
+  .page {
+    padding: 0;
+    background: none;
+  }
+
+  .stage {
+    animation: none;
+    max-width: none;
+  }
+
+  .point,
+  .warn,
+  .health {
+    break-inside: avoid;
+  }
+
+  .rTitle:focus,
+  .rTitle:focus-visible {
+    outline: none;
+  }
+}
